@@ -875,18 +875,32 @@ fn run_self_test() {
         .expect("MLT5 binary/edge decode failed");
     assert_eq!(dec5_bin, edge_cases, "MLT5 arbitrary binary/edge roundtrip mismatch!");
 
+    // Also verify Phase 50 Global-WRT6 + 49-Macro + PAQ MatchModel + 12-Expert + ISSE256 MoL-LTCB-CM6 (MLT6) roundtrip!
+    let mut edge_cases6 = edge_cases.clone();
+    edge_cases6.extend_from_slice(&[0x7F, 0x40, 0x7F, 0x57, 0x7F, 0x00, 0xFE, 0xFF]);
+    edge_cases6.extend_from_slice(b"<timestamp>2006-03-03T12:34:56Z</timestamp>\n[[Category:Computer science]]\n== External links ==\n");
+    let (arc6, _st6) = lut6_core::cm6_codec::compress_mol_ltcb_cm6_slice(&corpus);
+    let (dec6, _dec6_ms) =
+        lut6_core::cm6_codec::decompress_mol_ltcb_cm6_to_vec(&arc6).expect("MLT6 XML decode failed");
+    assert_eq!(dec6, corpus, "MLT6 XML roundtrip mismatch!");
+    let (arc6_bin, _) = lut6_core::cm6_codec::compress_mol_ltcb_cm6_slice(&edge_cases6);
+    let (dec6_bin, _) = lut6_core::cm6_codec::decompress_mol_ltcb_cm6_to_vec(&arc6_bin)
+        .expect("MLT6 binary/edge decode failed");
+    assert_eq!(dec6_bin, edge_cases6, "MLT6 arbitrary binary/edge roundtrip mismatch!");
+
     let (desync_step, c_seq, c_tree) = probe_float_cdf_desync();
     assert!(desync_step < 4096 && c_seq != c_tree);
     let (adamw_flip_step, ttt_flips_mismatch) = probe_online_adamw_vs_ttt_lut6_desync();
     assert!(adamw_flip_step < 4096 && ttt_flips_mismatch == 0);
     println!(
-        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"cm4_compressed_bytes\": {}, \"cm5_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
+        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"cm4_compressed_bytes\": {}, \"cm5_compressed_bytes\": {}, \"cm6_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
         st.raw_bytes,
         st.compressed_bytes,
         arc2.len(),
         arc3.len(),
         arc4.len(),
         arc5.len(),
+        arc6.len(),
         (st.compressed_bytes as f64) * 8.0 / (st.raw_bytes as f64),
         100.0 * (st.rung0_skip_bytes as f64) / (st.raw_bytes as f64),
         st.elapsed_ms,
@@ -5804,6 +5818,7 @@ fn main() {
     let mut use_cm3 = false;
     let mut use_cm4 = false;
     let mut use_cm5 = false;
+    let mut use_cm6 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -5821,6 +5836,10 @@ fn main() {
             }
             "--cm5" => {
                 use_cm5 = true;
+                i += 1;
+            }
+            "--cm6" => {
+                use_cm6 = true;
                 i += 1;
             }
             "--input" => {
@@ -5841,7 +5860,28 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm5 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm6 {
+        let (arc, st6, raw_sha) = lut6_core::cm6_codec::compress_mol_ltcb_cm6_file(&inp, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            lut6_core::cm6_codec::decompress_mol_ltcb_cm6_streaming_sha256(&arc, None)
+                .expect("Lossless MLT6 decode failed");
+        (
+            raw_sha,
+            CompressStats {
+                raw_bytes: st6.raw_bytes,
+                compressed_bytes: st6.compressed_bytes,
+                rung0_skip_bytes: st6.rung0_skip_bytes,
+                elapsed_ms: st6.elapsed_ms,
+            },
+            arc_sha,
+            dec_sha,
+            dec_ms,
+            "MLT6_GlobalWRT6_ISSE256_MatchModel_StateSMix6",
+        )
+    } else if use_cm5 {
         let (arc, st5, raw_sha) = lut6_core::cm5_codec::compress_mol_ltcb_cm5_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();
         arc_hasher.update(&arc);

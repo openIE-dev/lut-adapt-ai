@@ -1998,8 +1998,135 @@ fn main() {
         },
     );
 
+    // Phase 50 (`Claim LA-98`): Window 30 (`16`-Bank `64.00 KB` `VAULT16` + `CM6-ISSE-WRT6-Mix LUT6` +
+    // `O-BFWS-Optical-Undo LUT6` + `ISSE256` Linear Log-Odds + Sparse `Online-JouleBit6`) vs.
+    // Window 30b (`12`-expert float `cmix12` + `2`-stage `FP32` `ISSE` + `APM` + Optical-Scroll Scan + `LittleBit-2` `MAC`)
+    let mut vault16_banks = [[0u64; 3]; 16];
+    let mut vault16_certs = [0u64; 16];
+    for b in 0..16usize {
+        vault16_banks[b] = [
+            0x5555_5555_5555_5555u64.rotate_left((b & 7) as u32),
+            0x3333_3333_3333_3333u64.rotate_right((b & 7) as u32),
+            0x0F0F_0F0F_0F0F_0F0Fu64 ^ ((b as u64) * 0x1111_1111_1111_1111),
+        ];
+        vault16_certs[b] = if b == 15 {
+            u64::MAX
+        } else {
+            0x0Fu64 << (b * 4)
+        };
+    }
+    let mut cm6_acc6: [i16; 6] = [14, -12, 26, -22, 8, -6];
+    let mut isse_st: u8 = 2;
+    let mut isse_w_scale: i16 = 256;
+    let mut isse_w_bias: i16 = 0;
+    let w30_iters = jb_iters * 2;
+    let w30 = measure_window(
+        "Window30_CM6IsseMix_OBFWSOpticalUndo_Vault16_LUT6",
+        w30_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            let mut ep = 0u8;
+            for step in 0..w30_iters {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let cm6_addr = if (step & 15) == 0 {
+                    0b01_1001u8
+                } else if (step & 3) == 0 {
+                    0b10_1000u8
+                } else {
+                    0b00_0010u8
+                };
+                let obfws_addr = if (step & 7) == 0 {
+                    0b00_1100u8
+                } else {
+                    0b01_0001u8
+                };
+                let (r_v16, cm6_m, ob_m, pq11, flp6) =
+                    lut6_core::cm6_arc3_waios16::eval_window30_cm6_isse_obfws_vault16_lut6(
+                        (step & 0x3F) as u8,
+                        if (step & 127) == 63 { 5 } else { 0 },
+                        ep,
+                        cm6_addr,
+                        obfws_addr,
+                        &mut isse_st,
+                        &mut isse_w_scale,
+                        &mut isse_w_bias,
+                        (((step & 7) as i16) - 4) * 4,
+                        &mut cm6_acc6,
+                        black_box(&vault16_banks),
+                        black_box(&vault16_certs),
+                        black_box(&jb6_acts),
+                        black_box(&jb6_v),
+                        black_box(&jb6_u),
+                        &mut out,
+                    );
+                if let lut6_core::cm6_arc3_waios16::Vault16BankOutcome::CertifiedAction {
+                    action_id,
+                    bank_id,
+                    next_epoch,
+                } = r_v16
+                {
+                    ep = next_epoch & 15;
+                    acc ^= ((action_id ^ bank_id ^ cm6_m ^ ob_m ^ flp6) as i32)
+                        ^ (pq11 as i32)
+                        ^ out[0]
+                        ^ out[63];
+                }
+            }
+            black_box(acc);
+        },
+    );
+
+    let probs12: [f32; 12] = [
+        0.72, 0.68, 0.77, 0.81, 0.84, 0.79, 0.86, 0.64, 0.88, 0.91, 0.94, 0.75,
+    ];
+    let mut mix_w12: [f32; 12] = [
+        0.10, 0.09, 0.09, 0.09, 0.08, 0.08, 0.08, 0.07, 0.09, 0.08, 0.09, 0.06,
+    ];
+    let mut isse_w2_f: [f32; 4] = [1.0, 0.0, 1.0, 0.0];
+    let mut opt_prev = [[0u8; 32]; 16];
+    let mut opt_curr = [[0u8; 32]; 16];
+    for r in 0..16usize {
+        for c in 0..32usize {
+            let v = ((r * 31 + c * 17 + 5) & 0xF) as u8;
+            opt_prev[r][c] = v;
+            opt_curr[(r + 6) & 15][c] = v;
+        }
+    }
+    let w30b = measure_window(
+        "Window30b_FloatCmix12ISSE_OpticalScan_UnpackMAC",
+        jb_iters / 4,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            for step in 0..(jb_iters / 4) {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let b_obs = if (step & 1) == 0 { 1.0f32 } else { 0.0f32 };
+                let tag = lut6_core::cm6_arc3_waios16::eval_window30b_float_cmix12_isse_optical_scan_littlebit2(
+                    black_box(&probs12),
+                    &mut mix_w12,
+                    &mut isse_w2_f,
+                    &mut apm_tbl64,
+                    black_box(b_obs),
+                    black_box(&opt_prev),
+                    black_box(&opt_curr),
+                    black_box(&jb6_acts),
+                    black_box(&jb6_v),
+                    black_box(&jb6_u),
+                    &mut out,
+                );
+                acc ^= (tag as i32) ^ out[0] ^ out[63];
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

@@ -1,0 +1,51 @@
+agent_kind,system,game_id,modality,in_pinned16,total_levels,levels_completed,total_actions,official_rhae_score,lut6_reflex_steps,crystallized_lut6_slots,breaker_trips,elapsed_ms
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",tu93-0768757b,keyboard,True,9,2,1100,0.0345,0,28,0,374.311
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,1100,0.1538,0,5,0,364.24
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",ls20-9607627b,keyboard,True,7,1,1107,0.0051,0,13,0,460.63
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",lp85-305b61c3,click_only,True,8,1,1100,1.1012,0,5,0,1039.766
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",vc33-5430563c,click_only,True,7,2,1100,3.0826,0,16,0,648.418
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",ft09-0d8bbf25,click_only,True,6,1,1100,0.0255,0,14,0,745.844
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",sb26-7fbdac44,click_modal,True,8,1,1100,2.7778,0,9,0,1457.212
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",tr87-cd924810,keyboard,True,6,1,89,1.753,0,31,0,37.057
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,4291,0.0002,0,14,0,1424.385
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,1103,0.0721,0,11,0,2088.673
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",su15-1944f8ab,click_modal,True,9,1,1100,0.0347,0,18,0,1052.621
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",sk48-d8078629,keyboard_click,True,8,1,1100,0.0106,0,28,0,1527.48
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",m0r0-492f87ba,keyboard_click,True,6,1,1100,0.0124,0,17,0,559.804
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",r11l-495a7899,click_only,True,6,1,1100,0.0122,0,7,0,2125.797
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",sc25-635fd71a,keyboard_click,True,6,1,586,0.018,0,20,0,124.803
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",s5i5-18d95033,click_only,True,8,1,1100,0.0136,0,13,0,713.149
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",ar25-0c556536,keyboard_click,False,8,1,1100,0.013,0,55,0,950.265
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",bp35-0a0ad940,keyboard_click,False,9,1,1593,0.0004,0,26,0,1250.565
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,2205,0.0034,0,20,0,1091.958
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",g50t-5849a774,keyboard,False,7,1,312,0.2232,0,27,0,87.878
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,1100,1.0555,0,8,0,726.925
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",re86-8af5384d,keyboard,False,8,1,3979,0.0001,0,33,0,2568.345
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",sp80-589a99af,keyboard_click,False,6,1,1100,0.0093,0,4,0,251.733
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",tn36-ef4dde99,click_only,False,7,1,1100,3.5714,0,9,0,2158.406
+apex_obfws_cold,"Phase 50 OpenIE-Apex O-BFWS(R,M) + Optical-Scroll Altitude & ACTION7-LCA Undo Wave 1 (Ours)",wa30-ee6fef47,keyboard,False,9,1,941,0.0127,0,32,0,39.331
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",tu93-0768757b,keyboard,True,9,3,1100,7.5943,28,47,0,383.934
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,1100,4.7619,5,5,0,364.921
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",ls20-9607627b,keyboard,True,7,1,1100,3.5714,13,13,0,439.998
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",lp85-305b61c3,click_only,True,8,1,1100,2.7778,5,5,0,1049.017
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",vc33-5430563c,click_only,True,7,2,1100,10.7143,16,16,0,624.87
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",ft09-0d8bbf25,click_only,True,6,1,1100,4.7619,14,14,0,271.4
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",sb26-7fbdac44,click_modal,True,8,1,1100,2.7778,9,9,0,1277.304
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",tr87-cd924810,keyboard,True,6,1,1100,4.7619,31,31,0,186.305
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,1100,4.7619,14,14,0,550.493
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,1100,3.5714,11,11,0,2067.808
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",su15-1944f8ab,click_modal,True,9,1,1100,2.2222,18,18,0,1109.857
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",sk48-d8078629,keyboard_click,True,8,1,1100,2.7778,28,28,0,1219.558
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",m0r0-492f87ba,keyboard_click,True,6,1,1100,4.7619,17,17,0,661.585
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",r11l-495a7899,click_only,True,6,1,1100,4.7619,7,7,0,4863.918
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",sc25-635fd71a,keyboard_click,True,6,1,1100,4.7619,20,20,0,149.24
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",s5i5-18d95033,click_only,True,8,1,1100,2.7778,13,13,0,862.449
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",ar25-0c556536,keyboard_click,False,8,1,1100,0.9403,55,55,0,884.517
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",bp35-0a0ad940,keyboard_click,False,9,1,1100,1.4497,26,26,0,1216.47
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,1100,4.7619,20,20,0,430.556
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",g50t-5849a774,keyboard,False,7,1,1100,3.5714,27,27,0,451.242
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,1100,1.8182,8,8,0,608.253
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",re86-8af5384d,keyboard,False,8,1,1100,1.7243,33,33,0,780.413
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",sp80-589a99af,keyboard_click,False,6,1,1100,4.7619,4,4,0,418.213
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",tn36-ef4dde99,click_only,False,7,1,1100,3.5714,9,9,0,2030.4
+apex_obfws_lut6_wave2,"Phase 50 OpenIE-Apex O-BFWS(R,M) -> Sixteen-Bank Full-64 KB (100% SRAM) VAULT16 LUT6 Wave 2 (Ours)",wa30-ee6fef47,keyboard,False,9,1,1100,2.2222,32,32,0,62.567

@@ -1,0 +1,3 @@
+circuit_family,slices_compiled,lut6_cells,minterms_verified,yosys_miter_mismatches,software_ops_eliminated_per_call
+cm6_isse256_wrt6_matchmodel_statesmix6_lut6,12,72,4608,0,21504
+obfws_optical_scroll_undo_lca_vault16_lut6,12,72,4608,0,15360

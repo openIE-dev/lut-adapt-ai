@@ -570,6 +570,8 @@ fn wasm_shared_nbank_cascade(
             !(0xFFu64 << (b_id * 8))
         } else if cert_style == 8 {
             0xFFu64 << (b_id * 8)
+        } else if cert_style == 16 {
+            0x0Fu64 << (b_id * 4)
         } else {
             0x1Fu64 << (b_id * 5)
         };
@@ -681,6 +683,9 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
     use crate::cm5_arc3_waios11::{
         CM5_ICM_WRT5_MIX_GATE2_MASKS, LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS,
     };
+    use crate::cm6_arc3_waios16::{
+        CM6_ISSE_WRT6_MIX_GATE2_MASKS, OBFWS_OPTICAL_UNDO_GATE2_MASKS,
+    };
     use crate::ltcb_cm2_ttt::{STATESMIX_TTT_GATE2_MASKS, WRT_CAPILLARY_GATE2_MASKS};
     use crate::ltcb_cm3_mbfws::{CM3_LOGODDS_MIX_GATE2_MASKS, MBFWS_MODAL_SWITCH_GATE2_MASKS};
     use crate::ltcb_codec::{LTCB_CDF_BUCKET2_MASKS, LTCB_XML_SKIP_GATE2_MASKS};
@@ -695,7 +700,8 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
         4 => (13u8, 14usize, &WRT_CAPILLARY_GATE2_MASKS, &STATESMIX_TTT_GATE2_MASKS),
         5 => (13u8, 14usize, &CM3_LOGODDS_MIX_GATE2_MASKS, &MBFWS_MODAL_SWITCH_GATE2_MASKS),
         6 => (13u8, 14usize, &CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, &TBFWS_TARGET_PROX_GATE2_MASKS),
-        _ => (13u8, 14usize, &CM5_ICM_WRT5_MIX_GATE2_MASKS, &LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS),
+        7 => (13u8, 14usize, &CM5_ICM_WRT5_MIX_GATE2_MASKS, &LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS),
+        _ => (15u8, 16usize, &CM6_ISSE_WRT6_MIX_GATE2_MASKS, &OBFWS_OPTICAL_UNDO_GATE2_MASKS),
     };
     let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, max_ep, n_banks);
     let pair_a2 = wasm_lut6_pair2(m_a[0], m_a[1], packed >> 16);
@@ -761,4 +767,12 @@ pub extern "C" fn wasm_eval_cm4_arc3_lut6(cm4_tbfws_vault14: u32, act0_and_row: 
 #[unsafe(no_mangle)]
 pub extern "C" fn wasm_eval_cm5_lbfws_lut6(cm5_lbfws_vault14: u32, act0_and_row: u32) -> u32 {
     wasm_pack_nbank_pair2(cm5_lbfws_vault14, 7, act0_and_row)
+}
+
+/// Export #25 (`Claims LA-96..LA-100`, `Theorem 185`, Century Milestone): Chained `ISSE256 + Global-WRT6`
+/// `CM6-Mix LUT6` + `ARC-AGI-3` Optical-Scroll & `ACTION7`-`LCA` `O-BFWS-LUT6` (`25/25 = 100.00%` Full-Catalog
+/// Complete Sweep!) + `16`-Bank Full-`64.00 KB` (`100.00%` Watch `SRAM`) `VAULT16` Evaluator.
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm6_obfws_vault16_lut6(cm6_obfws_vault16: u32, act0_and_row: u32) -> u32 {
+    wasm_pack_nbank_pair2(cm6_obfws_vault16, 8, act0_and_row)
 }

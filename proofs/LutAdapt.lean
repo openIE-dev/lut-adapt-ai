@@ -21,3 +21,4 @@ import LutAdapt.LtcbCm2OnlineTtt
 import LutAdapt.LtcbCm3Arc3Supermajority
 import LutAdapt.LtcbCm4Nrf52Arc3ThreeQuarters
 import LutAdapt.LtcbCm5Arc3Complete16Waios11
+import LutAdapt.LtcbCm6Arc3Complete25Waios16
