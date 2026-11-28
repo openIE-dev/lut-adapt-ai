@@ -678,6 +678,9 @@ fn wasm_lut6_pair2(m0: u64, m1: u64, sh: u32) -> u32 {
 fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
     use crate::cbfws_term_math::{CYBENCH_TERM_GUARD2_MASKS, SCICODE_MATH_SHIELD2_MASKS};
     use crate::cm4_nrf52_tbfws::{CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, TBFWS_TARGET_PROX_GATE2_MASKS};
+    use crate::cm5_arc3_waios11::{
+        CM5_ICM_WRT5_MIX_GATE2_MASKS, LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS,
+    };
     use crate::ltcb_cm2_ttt::{STATESMIX_TTT_GATE2_MASKS, WRT_CAPILLARY_GATE2_MASKS};
     use crate::ltcb_cm3_mbfws::{CM3_LOGODDS_MIX_GATE2_MASKS, MBFWS_MODAL_SWITCH_GATE2_MASKS};
     use crate::ltcb_codec::{LTCB_CDF_BUCKET2_MASKS, LTCB_XML_SKIP_GATE2_MASKS};
@@ -691,7 +694,8 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
         3 => (13u8, 14usize, &LTCB_XML_SKIP_GATE2_MASKS, &LTCB_CDF_BUCKET2_MASKS),
         4 => (13u8, 14usize, &WRT_CAPILLARY_GATE2_MASKS, &STATESMIX_TTT_GATE2_MASKS),
         5 => (13u8, 14usize, &CM3_LOGODDS_MIX_GATE2_MASKS, &MBFWS_MODAL_SWITCH_GATE2_MASKS),
-        _ => (13u8, 14usize, &CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, &TBFWS_TARGET_PROX_GATE2_MASKS),
+        6 => (13u8, 14usize, &CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, &TBFWS_TARGET_PROX_GATE2_MASKS),
+        _ => (13u8, 14usize, &CM5_ICM_WRT5_MIX_GATE2_MASKS, &LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS),
     };
     let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, max_ep, n_banks);
     let pair_a2 = wasm_lut6_pair2(m_a[0], m_a[1], packed >> 16);
@@ -750,4 +754,11 @@ pub extern "C" fn wasm_eval_cm3_mbfws_lut6(cm3_mbfws_vault14: u32, act0_and_row:
 #[unsafe(no_mangle)]
 pub extern "C" fn wasm_eval_cm4_arc3_lut6(cm4_tbfws_vault14: u32, act0_and_row: u32) -> u32 {
     wasm_pack_nbank_pair2(cm4_tbfws_vault14, 6, act0_and_row)
+}
+
+/// Export #24 (`Claims LA-92..LA-95`, `Theorem 177`): Indirect Context `ICM256 + Global-WRT5` `CM5-Mix LUT6` +
+/// `ARC-AGI-3` Temporal-Subframe & Serialized-Landmark `L-BFWS-LUT6` (`16/16` & `24/25`) + `14`-Bank Vault Evaluator.
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm5_lbfws_lut6(cm5_lbfws_vault14: u32, act0_and_row: u32) -> u32 {
+    wasm_pack_nbank_pair2(cm5_lbfws_vault14, 7, act0_and_row)
 }

@@ -865,17 +865,28 @@ fn run_self_test() {
     let (dec4_bin, _) = decompress_mol_ltcb_cm4_to_vec(&arc4_bin).expect("MLT4 binary/edge decode failed");
     assert_eq!(dec4_bin, edge_cases, "MLT4 arbitrary binary/edge roundtrip mismatch!");
 
+    // Also verify Phase 49 Global-WRT5 + 10-Expert ICM256 MoL-LTCB-CM5 (MLT5) roundtrip!
+    let (arc5, _st5) = lut6_core::cm5_codec::compress_mol_ltcb_cm5_slice(&corpus);
+    let (dec5, _dec5_ms) =
+        lut6_core::cm5_codec::decompress_mol_ltcb_cm5_to_vec(&arc5).expect("MLT5 XML decode failed");
+    assert_eq!(dec5, corpus, "MLT5 XML roundtrip mismatch!");
+    let (arc5_bin, _) = lut6_core::cm5_codec::compress_mol_ltcb_cm5_slice(&edge_cases);
+    let (dec5_bin, _) = lut6_core::cm5_codec::decompress_mol_ltcb_cm5_to_vec(&arc5_bin)
+        .expect("MLT5 binary/edge decode failed");
+    assert_eq!(dec5_bin, edge_cases, "MLT5 arbitrary binary/edge roundtrip mismatch!");
+
     let (desync_step, c_seq, c_tree) = probe_float_cdf_desync();
     assert!(desync_step < 4096 && c_seq != c_tree);
     let (adamw_flip_step, ttt_flips_mismatch) = probe_online_adamw_vs_ttt_lut6_desync();
     assert!(adamw_flip_step < 4096 && ttt_flips_mismatch == 0);
     println!(
-        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"cm4_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
+        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"cm4_compressed_bytes\": {}, \"cm5_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
         st.raw_bytes,
         st.compressed_bytes,
         arc2.len(),
         arc3.len(),
         arc4.len(),
+        arc5.len(),
         (st.compressed_bytes as f64) * 8.0 / (st.raw_bytes as f64),
         100.0 * (st.rung0_skip_bytes as f64) / (st.raw_bytes as f64),
         st.elapsed_ms,
@@ -5792,6 +5803,7 @@ fn main() {
     let mut use_cm2 = false;
     let mut use_cm3 = false;
     let mut use_cm4 = false;
+    let mut use_cm5 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -5805,6 +5817,10 @@ fn main() {
             }
             "--cm4" => {
                 use_cm4 = true;
+                i += 1;
+            }
+            "--cm5" => {
+                use_cm5 = true;
                 i += 1;
             }
             "--input" => {
@@ -5825,7 +5841,28 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm4 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm5 {
+        let (arc, st5, raw_sha) = lut6_core::cm5_codec::compress_mol_ltcb_cm5_file(&inp, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            lut6_core::cm5_codec::decompress_mol_ltcb_cm5_streaming_sha256(&arc, None)
+                .expect("Lossless MLT5 decode failed");
+        (
+            raw_sha,
+            CompressStats {
+                raw_bytes: st5.raw_bytes,
+                compressed_bytes: st5.compressed_bytes,
+                rung0_skip_bytes: st5.rung0_skip_bytes,
+                elapsed_ms: st5.elapsed_ms,
+            },
+            arc_sha,
+            dec_sha,
+            dec_ms,
+            "MLT5_GlobalWRT5_ICM256_StateSMix5",
+        )
+    } else if use_cm4 {
         let (arc, st, raw_sha) = compress_mol_ltcb_cm4_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();
         arc_hasher.update(&arc);

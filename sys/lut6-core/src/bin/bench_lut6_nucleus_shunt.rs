@@ -1895,8 +1895,111 @@ fn main() {
         },
     );
 
+    // Phase 49 (`Claim LA-94`): Window 29 (`14`-Bank `L-BFWS` + `CM5-ICM-WRT5-Mix LUT6` +
+    // `L-BFWS-Temporal-Landmark LUT6` + `ICM256` Automaton + Sparse `Online-JouleBit6`) vs.
+    // Window 29b (`8`-expert float `cmix8` + `3`-stage `FP32` `APM` + `22`-subframe `D4` scan + `LittleBit-2` `MAC`)
+    let mut cm5_acc6: [i16; 6] = [12, -10, 24, -20, 6, -5];
+    let mut icm_st: u8 = 2;
+    let w29_iters = jb_iters * 2;
+    let w29 = measure_window(
+        "Window29_CM5IcmMix_LBFWSLandmark_Vault14_LUT6",
+        w29_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            let mut ep = 0u8;
+            for step in 0..w29_iters {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let cm5_addr = if (step & 15) == 0 {
+                    0b10_1001u8
+                } else if (step & 3) == 0 {
+                    0b01_0101u8
+                } else {
+                    0b00_1010u8
+                };
+                let lbfws_addr = if (step & 7) == 0 {
+                    0b00_0110u8
+                } else {
+                    0b01_0001u8
+                };
+                let (r_v14, cm5_m, lb_m, pq11, flp6) =
+                    lut6_core::cm5_arc3_waios11::eval_window29_cm5_icm_lbfws_waios11_lut6(
+                        (step & 0x3F) as u8,
+                        if (step & 127) == 63 { 5 } else { 0 },
+                        ep,
+                        cm5_addr,
+                        lbfws_addr,
+                        &mut icm_st,
+                        (((step & 7) as i16) - 4) * 4,
+                        &mut cm5_acc6,
+                        black_box(&vault14_banks),
+                        black_box(&vault14_certs),
+                        black_box(&jb6_acts),
+                        black_box(&jb6_v),
+                        black_box(&jb6_u),
+                        &mut out,
+                    );
+                if let lut6_core::mag_mcp_freetoken::Vault14BankOutcome::CertifiedAction {
+                    action_id,
+                    bank_id,
+                    next_epoch,
+                } = r_v14
+                {
+                    ep = next_epoch % 14;
+                    acc ^= ((action_id ^ bank_id ^ cm5_m ^ lb_m ^ flp6) as i32)
+                        ^ (pq11 as i32)
+                        ^ out[0]
+                        ^ out[63];
+                }
+            }
+            black_box(acc);
+        },
+    );
+
+    let probs8: [f32; 8] = [0.72, 0.68, 0.77, 0.81, 0.84, 0.79, 0.86, 0.64];
+    let mut mix_w8: [f32; 8] = [0.16, 0.14, 0.14, 0.14, 0.12, 0.12, 0.10, 0.08];
+    let mut apm_tbl64 = [0.5f32; 64];
+    for (idx, av) in apm_tbl64.iter_mut().enumerate() {
+        *av = ((idx as f32) + 0.5) / 64.0;
+    }
+    let mut subframes22 = [[0u8; 16]; 22];
+    for sf in 0..22usize {
+        for d in 0..16usize {
+            subframes22[sf][d] = ((sf * 29 + d * 13 + 7) & 0xFF) as u8;
+        }
+    }
+    let w29b = measure_window(
+        "Window29b_FloatCmix8APM3_Temporal22D4Scan_UnpackMAC",
+        jb_iters / 4,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            for step in 0..(jb_iters / 4) {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let b_obs = if (step & 1) == 0 { 1.0f32 } else { 0.0f32 };
+                let tag = lut6_core::cm5_arc3_waios11::eval_window29b_float_cmix8_temporal_d4_scan_littlebit2(
+                    black_box(&probs8),
+                    &mut mix_w8,
+                    &mut apm_tbl64,
+                    black_box(b_obs),
+                    black_box(&subframes22),
+                    black_box(&jb6_acts),
+                    black_box(&jb6_v),
+                    black_box(&jb6_u),
+                    &mut out,
+                );
+                acc ^= (tag as i32) ^ out[0] ^ out[63];
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

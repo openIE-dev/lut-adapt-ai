@@ -1,0 +1,21 @@
+{
+  "claim_id": "LA-94",
+  "board_name": "Nicla Voice CMSIS-DAP Adapter (DAP 2.0.0, DP=0x2ba01477, CPUID=0x410fc241)",
+  "mcu_silicon": "Nordic nRF52832 (AAE0), 64 KB SRAM, 512 KB Flash",
+  "zero_flash_nvmc_writes": true,
+  "clean_sysresetreq_restored": true,
+  "sram_loadable_bytes": 29948,
+  "sram_total_used_bytes": 30332,
+  "waios_full_256bit_clean_blake3": "a541323b13653ed36515ff24ef08deb7dfa771e570a434712708fb72552f46f0",
+  "waios_full_256bit_row77_fault_blake3": "4ac7c4fbc2f2a031ac4f3c0e485867fb689d24d4872bdb1b0a6bc80cf88b69dc",
+  "waios_dwt_cycles": 1740231,
+  "waios_latency_us_at_64mhz": 27191.109,
+  "w29_cm5_icm_lbfws_cycles_per_op": 1279.367,
+  "w29b_float_cmix8_temporal_d4_cycles_per_op": 217464.062,
+  "w29_ns_per_op_at_64mhz": 19990.11,
+  "w29b_ns_per_op_at_64mhz": 3397875.97,
+  "w29_vs_w29b_dwt_cycle_speedup_x": 169.978,
+  "sink_xor_hex": "0xffe7cb7b",
+  "board_metered": false,
+  "measured_j": null
+}
