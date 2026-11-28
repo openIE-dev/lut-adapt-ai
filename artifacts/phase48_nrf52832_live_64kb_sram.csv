@@ -1,0 +1,7 @@
+kernel_id,ops_executed,dwt_cyccnt_total,cycles_per_op,ns_per_op_at_64mhz,verified_digest_hex,board_metered,measured_j
+Operon_4KB_CRC32_Verify,1,203224,203224.0,3175375.0,0xd1cc025a,False,
+Operon_EvalRaw_Unrolled4,256,1135168,4434.25,69285.16,0xfff6c325,False,
+Operon_BitSliced_EvalBatch64,1024,1183165,1155.435,18053.67,0xfff6c325,False,
+waiOS_256x128_Antisym40_BLAKE3,1,1740231,1740231.0,27191109.38,0xa541323b,False,
+Window28_Vault14_CM4Sub1Bit_TBFWS_LUT6_ABBA,256,283215,1106.309,17286.08,0xfff6c325,False,
+Window28b_FloatCmix6APM_ResetScan64_LittleBit2_ABBA,256,52583697,205405.066,3209454.16,0xfff6c325,False,

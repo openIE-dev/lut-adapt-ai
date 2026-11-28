@@ -48,6 +48,8 @@ def test_apple_silicon_dual_channel_reported_j_receipt() -> None:
         b = torch.randn((2048, 2048), device=dev)
         for _ in range(48):
             a = a @ b * 0.01
+        if dev.type == "mps":
+            torch.mps.synchronize()
 
     assert rec.measured_j is None, "Unmetered host must strictly report `measured_j = None`!"
     assert rec.est_j > 0.0

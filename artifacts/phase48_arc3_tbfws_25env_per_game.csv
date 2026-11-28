@@ -1,0 +1,51 @@
+agent_kind,system,game_id,modality,in_pinned16,total_levels,levels_completed,total_actions,official_rhae_score,lut6_reflex_steps,crystallized_lut6_slots,breaker_trips,elapsed_ms
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",tu93-0768757b,keyboard,True,9,2,1100,0.0345,0,28,0,354.684
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,1100,0.1538,0,5,0,334.507
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",ls20-9607627b,keyboard,True,7,1,1100,0.0051,0,13,0,471.109
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",lp85-305b61c3,click_only,True,8,1,1100,1.1012,0,5,0,1053.311
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",vc33-5430563c,click_only,True,7,2,1100,3.0826,0,16,0,604.535
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",ft09-0d8bbf25,click_only,True,6,1,1100,0.0255,0,14,0,696.09
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",sb26-7fbdac44,click_modal,True,8,1,1100,2.7778,0,9,0,1297.518
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",tr87-cd924810,keyboard,True,6,0,4400,0.0,0,0,0,5042.87
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,4291,0.0002,0,14,0,1726.971
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,1100,0.0721,0,11,0,3118.588
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",su15-1944f8ab,click_modal,True,9,1,1100,0.0347,0,18,0,1159.026
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",sk48-d8078629,keyboard_click,True,8,1,1100,0.0106,0,28,0,1677.907
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",m0r0-492f87ba,keyboard_click,True,6,1,1100,0.0124,0,17,0,590.234
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",r11l-495a7899,click_only,True,6,1,1100,0.0122,0,7,0,2295.763
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",sc25-635fd71a,keyboard_click,True,6,0,1144,0.0,0,0,0,2309.637
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",s5i5-18d95033,click_only,True,8,1,1100,0.0136,0,13,0,833.817
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",ar25-0c556536,keyboard_click,False,8,1,1100,0.013,0,55,0,1343.508
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",bp35-0a0ad940,keyboard_click,False,9,0,1100,0.0,0,0,0,3146.555
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,2202,0.0034,0,20,0,1380.609
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",g50t-5849a774,keyboard,False,7,0,1215,0.0,0,0,0,202.759
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,1100,1.0555,0,8,0,1131.939
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",re86-8af5384d,keyboard,False,8,1,3978,0.0001,0,33,0,5458.447
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",sp80-589a99af,keyboard_click,False,6,1,1100,0.0093,0,4,0,730.064
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",tn36-ef4dde99,click_only,False,7,1,1100,3.5714,0,9,0,3096.169
+apex_tbfws_cold,"Phase 48 OpenIE-Apex T-BFWS(R,M) + Target-Proximity & Causal-Toggle Wave 1 (Ours)",wa30-ee6fef47,keyboard,False,9,0,4400,0.0,0,0,0,1254.773
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",tu93-0768757b,keyboard,True,9,3,1100,7.5943,28,47,0,401.088
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,1100,4.7619,5,5,0,373.736
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",ls20-9607627b,keyboard,True,7,1,1100,3.5714,13,13,0,442.338
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",lp85-305b61c3,click_only,True,8,1,1100,2.7778,5,5,0,1043.586
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",vc33-5430563c,click_only,True,7,2,1100,10.7143,16,16,0,593.053
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",ft09-0d8bbf25,click_only,True,6,1,1100,4.7619,14,14,0,307.39
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",sb26-7fbdac44,click_modal,True,8,1,1100,2.7778,9,9,0,1278.213
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",tr87-cd924810,keyboard,True,6,0,1100,0.0,0,0,0,1256.942
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,1100,4.7619,14,14,0,551.073
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,1100,3.5714,11,11,0,2258.161
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",su15-1944f8ab,click_modal,True,9,1,1100,2.2222,18,18,0,1168.785
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",sk48-d8078629,keyboard_click,True,8,1,1100,2.7778,28,28,0,1278.484
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",m0r0-492f87ba,keyboard_click,True,6,1,1100,4.7619,17,17,0,699.635
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",r11l-495a7899,click_only,True,6,1,1100,4.7619,7,7,0,7138.614
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",sc25-635fd71a,keyboard_click,True,6,0,1100,0.0,0,0,0,1987.418
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",s5i5-18d95033,click_only,True,8,1,1100,2.7778,13,13,0,915.886
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",ar25-0c556536,keyboard_click,False,8,1,1100,0.9403,55,55,0,926.417
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",bp35-0a0ad940,keyboard_click,False,9,0,1100,0.0,0,0,0,2894.752
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,1100,4.7619,20,20,0,458.069
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",g50t-5849a774,keyboard,False,7,0,1100,0.0,0,0,0,112.571
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,1100,1.8182,8,8,0,617.898
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",re86-8af5384d,keyboard,False,8,1,1100,1.7243,33,33,0,786.609
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",sp80-589a99af,keyboard_click,False,6,1,1100,4.7619,4,4,0,430.517
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",tn36-ef4dde99,click_only,False,7,1,1100,3.5714,9,9,0,2197.489
+apex_tbfws_lut6_wave2,"Phase 48 OpenIE-Apex T-BFWS(R,M) -> Fourteen-Bank 56 KB System-0 LUT6 Wave 2 (Ours)",wa30-ee6fef47,keyboard,False,9,0,1100,0.0,0,0,0,440.632

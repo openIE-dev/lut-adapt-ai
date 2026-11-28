@@ -12,6 +12,7 @@ pub mod apex_harness;
 pub mod bfws_well;
 pub mod bootstrap;
 pub mod cbfws_term_math;
+pub mod cm4_nrf52_tbfws;
 pub mod enigma_horizon;
 pub mod generated_proof_vectors;
 pub mod hadamard_bonsai;

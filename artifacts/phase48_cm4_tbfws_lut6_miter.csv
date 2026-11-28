@@ -1,0 +1,3 @@
+circuit_family,slices_compiled,lut6_cells,minterms_verified,yosys_miter_mismatches,software_ops_eliminated_per_call
+cm4_wrt4_sub1bit_statesmix4_lut6,12,72,4608,0,15360
+tbfws_target_prox_causal_toggle_lut6,12,72,4608,0,11520

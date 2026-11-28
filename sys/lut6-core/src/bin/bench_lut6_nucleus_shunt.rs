@@ -1805,8 +1805,98 @@ fn main() {
         },
     );
 
+    let mut cm4_acc6 = [22i16, -16, 104, -88, 6, -5];
+    let w28 = measure_window(
+        "Window28_Vault14_CM4Sub1Bit_TBFWS_LUT6_JouleBit6",
+        jb_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            let mut ep = 0u8;
+            for step in 0..jb_iters {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let cm4_addr = if (step & 15) == 0 {
+                    0b11_1101u8
+                } else if (step & 3) == 0 {
+                    0b00_1101u8
+                } else {
+                    0b01_0010u8
+                };
+                let tbfws_addr = if (step & 7) == 0 {
+                    0b00_1001u8
+                } else {
+                    0b01_0100u8
+                };
+                let (r_v14, cm4_m, tb_m, pq11, flp6) =
+                    lut6_core::cm4_nrf52_tbfws::eval_window28_cm4_sub1bit_tbfws_nrf52_lut6(
+                        (step & 0x3F) as u8,
+                        if (step & 127) == 63 { 5 } else { 0 },
+                        ep,
+                        cm4_addr,
+                        tbfws_addr,
+                        (((step & 7) as i16) - 4) * 4,
+                        &mut cm4_acc6,
+                        black_box(&vault14_banks),
+                        black_box(&vault14_certs),
+                        black_box(&jb6_acts),
+                        black_box(&jb6_v),
+                        black_box(&jb6_u),
+                        &mut out,
+                    );
+                if let lut6_core::mag_mcp_freetoken::Vault14BankOutcome::CertifiedAction {
+                    action_id,
+                    bank_id,
+                    next_epoch,
+                } = r_v14
+                {
+                    ep = next_epoch % 14;
+                    acc ^= ((action_id ^ bank_id ^ cm4_m ^ tb_m ^ flp6) as i32)
+                        ^ (pq11 as i32)
+                        ^ out[0]
+                        ^ out[63];
+                }
+            }
+            black_box(acc);
+        },
+    );
+
+    let mut apm_tbl32 = [0.5f32; 32];
+    for (idx, av) in apm_tbl32.iter_mut().enumerate() {
+        *av = ((idx as f32) + 0.5) / 32.0;
+    }
+    let w28b = measure_window(
+        "Window28b_FloatCmix6APM_ResetReplayScan64_UnpackMAC",
+        jb_iters / 4,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            for step in 0..(jb_iters / 4) {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let b_obs = if (step & 1) == 0 { 1.0f32 } else { 0.0f32 };
+                let tag =
+                    lut6_core::cm4_nrf52_tbfws::eval_window28b_float_cmix6_reset_replay_littlebit2(
+                        black_box(&probs6),
+                        &mut mix_w6,
+                        &mut apm_tbl32,
+                        black_box(b_obs),
+                        black_box(&cand_coords64),
+                        black_box(&jb6_acts),
+                        black_box(&jb6_v),
+                        black_box(&jb6_u),
+                        &mut out,
+                    );
+                acc ^= (tag as i32) ^ out[0] ^ out[63];
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

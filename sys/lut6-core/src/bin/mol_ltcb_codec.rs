@@ -15,6 +15,7 @@ use std::io::Read;
 use std::path::PathBuf;
 use std::time::Instant;
 
+use lut6_core::cm4_nrf52_tbfws::eval_cm4_wrt4_sub1bit_mix_gate2_lut6;
 use lut6_core::ltcb_cm2_ttt::{
     eval_statesmix_ttt_gate2_lut6, eval_wrt_capillary_gate2_lut6, mix3_probs_q12,
     step_online_ttt_joulebit6_i16,
@@ -27,6 +28,7 @@ use lut6_core::ltcb_codec::eval_ltcb_xml_skip_gate2_lut6;
 const MAGIC: [u8; 4] = *b"MLTC";
 const MAGIC_CM2: [u8; 4] = *b"MLT2";
 const MAGIC_CM3: [u8; 4] = *b"MLT3";
+const MAGIC_CM4: [u8; 4] = *b"MLT4";
 const PROB_INIT: u16 = 1024;
 const TOP_VALUE: u32 = 0x0100_0000;
 const WIN_MASK: usize = (1 << 24) - 1; // 16 MiB sliding window
@@ -853,16 +855,27 @@ fn run_self_test() {
     let (dec3_bin, _) = decompress_mol_ltcb_cm3_to_vec(&arc3_bin).expect("MLT3 arbitrary binary decode failed");
     assert_eq!(dec3_bin, arb_bin, "MLT3 arbitrary binary roundtrip mismatch!");
 
+    // Also verify Phase 48 Dynamic Three-Tier WRT4 + 6-Expert Sub1Bit-LUT6 MoL-LTCB-CM4 (MLT4) roundtrip!
+    let mut edge_cases = arb_bin.clone();
+    edge_cases.extend_from_slice(b"The MediaWiki XMLParser HTTPServer and the . foo123 ISBN USA! the ");
+    let (arc4, _st4) = compress_mol_ltcb_cm4_slice(&corpus);
+    let (dec4, _dec4_ms) = decompress_mol_ltcb_cm4_to_vec(&arc4).expect("MLT4 XML self-test decode failed");
+    assert_eq!(dec4, corpus, "MLT4 XML roundtrip mismatch!");
+    let (arc4_bin, _) = compress_mol_ltcb_cm4_slice(&edge_cases);
+    let (dec4_bin, _) = decompress_mol_ltcb_cm4_to_vec(&arc4_bin).expect("MLT4 binary/edge decode failed");
+    assert_eq!(dec4_bin, edge_cases, "MLT4 arbitrary binary/edge roundtrip mismatch!");
+
     let (desync_step, c_seq, c_tree) = probe_float_cdf_desync();
     assert!(desync_step < 4096 && c_seq != c_tree);
     let (adamw_flip_step, ttt_flips_mismatch) = probe_online_adamw_vs_ttt_lut6_desync();
     assert!(adamw_flip_step < 4096 && ttt_flips_mismatch == 0);
     println!(
-        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
+        "{{\"self_test\": \"PASS\", \"raw_bytes\": {}, \"compressed_bytes\": {}, \"cm2_compressed_bytes\": {}, \"cm3_compressed_bytes\": {}, \"cm4_compressed_bytes\": {}, \"bpb\": {:.4}, \"rung0_skip_pct\": {:.2}, \"enc_ms\": {:.3}, \"dec_ms\": {:.3}, \"float_desync_first_step\": {}, \"cdf_seq\": {}, \"cdf_tree\": {}, \"adamw_sign_desync_step\": {}, \"ttt_i16_mismatches\": {}}}",
         st.raw_bytes,
         st.compressed_bytes,
         arc2.len(),
         arc3.len(),
+        arc4.len(),
         (st.compressed_bytes as f64) * 8.0 / (st.raw_bytes as f64),
         100.0 * (st.rung0_skip_bytes as f64) / (st.raw_bytes as f64),
         st.elapsed_ms,
@@ -1594,7 +1607,7 @@ pub fn compress_mol_ltcb_cm2(raw_src: &[u8]) -> (Vec<u8>, CompressStats) {
         let (mut best_len, best_off, best_kind) =
             find_best_cm2_match(s, pos, &reps, &head3, &head4, &prev4, &head8, &prev8);
 
-        // 1-step lazy match lookahead on short matches (`< 12`)
+        // 1-step lazy match lookahead on short matches (`< 24`)
         if best_len >= 2 && best_len < 24 && pos + 1 < n {
             let (next_len, _next_off, next_kind) =
                 find_best_cm2_match(s, pos + 1, &reps, &head3, &head4, &prev4, &head8, &prev8);
@@ -3800,6 +3813,1973 @@ pub fn decompress_mol_ltcb_cm3_to_vec(archive: &[u8]) -> Result<(Vec<u8>, f64), 
     Ok((out, ms))
 }
 
+// ============================================================================
+// Phase 48 (`Claim LA-88`): `MoL-LTCB-CM4` (`MLT4`)
+//   1. Self-Contained Per-Segment Dynamic Three-Tier `WRT4` (`112` `1B` + `3,328` `2B` +
+//      `32,768` `3B` front-coded corpus words + Bijective Auto-Space + `0x01` Title / `0x03`
+//      ALL-CAPS + `25` `1B` MediaWiki XML Boilerplate Macros + `[0xFE, raw]` universal escape)
+//   2. `256 MiB` Streaming Segment Window (`enwik8` = 1 block, `enwik9` = 4 blocks) + `LZ-Rep6`
+//      (`6` repeat offsets) + `256K HASH3` + `8M HASH4/6/8`
+//   3. `6`-Expert Zero-Dilution Stretched Log-Odds + Lockstep `Sub1Bit-LUT6` `StateSMix4`
+//      (`Order-1 Shadow` + `Order-2` + `524K Order-3` + `524K Order-4` + `262K Word-Bigram` +
+//       `131K Sparse + Sub1Bit-LUT6` + Dual-Stage `SSE/APM`, `0` floating-point ops!)
+// ============================================================================
+
+const WRT4_FLAG_TITLE: u8 = 0x01;
+const WRT4_FLAG_GLUE: u8 = 0x02;
+const WRT4_FLAG_UPPER: u8 = 0x03;
+const WRT4_EXT3_PREFIX: u8 = 0xFD;
+const CM4_RAW_BLOCK_CAP: usize = 268_435_456; // 256 MiB (`enwik8` = 1 block, `enwik9` = 4 blocks)
+const CM4_HASH4_BITS: usize = 23;
+const CM4_HASH4_SIZE: usize = 1 << CM4_HASH4_BITS; // 8M buckets
+const CM4_HASH6_BITS: usize = 23;
+const CM4_HASH6_SIZE: usize = 1 << CM4_HASH6_BITS; // 8M buckets
+const CM4_HASH8_BITS: usize = 23;
+const CM4_HASH8_SIZE: usize = 1 << CM4_HASH8_BITS; // 8M buckets
+const CM4_CHAIN4_DEPTH: usize = 28;
+const CM4_CHAIN6_DEPTH: usize = 24;
+const CM4_CHAIN8_DEPTH: usize = 28;
+
+const WRT4_XML_CODES: [u8; 25] = [
+    0x04, 0x05, 0x06, 0x07, 0x08, 0x0B, 0x0C, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+    0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
+];
+
+#[inline(always)]
+fn is_wrt4_passthrough_byte(b: u8) -> bool {
+    b == 0x00 || b == b'\t' || b == b'\n' || b == b'\r' || (0x20..=0x7F).contains(&b)
+}
+
+#[inline(always)]
+fn is_wrt4_no_autospace_token(tok0: u8) -> bool {
+    matches!(
+        tok0,
+        b'\n'
+            | b'\r'
+            | b'\t'
+            | b'.'
+            | b','
+            | b';'
+            | b':'
+            | b'!'
+            | b'?'
+            | b')'
+            | b'>'
+            | b']'
+            | b'}'
+            | b'\''
+            | b'"'
+            | b'/'
+            | b'-'
+            | b'='
+            | b'&'
+            | b'|'
+            | b'_'
+            | b'\\'
+            | b'<'
+            | 0x04..=0x08
+            | 0x0B..=0x0C
+            | 0x0E..=0x1F
+    )
+}
+
+#[derive(Clone, Copy)]
+enum Wrt4WordCode {
+    Tier1(u8),
+    Tier2(u8, u8),
+    Tier3(u8, u8),
+}
+
+struct Wrt4LookupSlot {
+    hash: u64,
+    off: u32,
+    len: u8,
+    code: Wrt4WordCode,
+}
+
+struct Wrt4Dict {
+    tier1: Vec<Vec<u8>>,
+    tier2: Vec<Vec<u8>>,
+    tier3: Vec<Vec<u8>>,
+    arena: Vec<u8>,
+    lookup: Vec<Option<Wrt4LookupSlot>>,
+    lookup_mask: usize,
+    xml_by_first: Vec<Vec<(&'static [u8], u8)>>,
+    xml_dec: [Option<&'static [u8]>; 32],
+}
+
+#[inline(always)]
+fn wrt4_fnv1a(bytes: &[u8]) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for &b in bytes {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x0100_0000_01b3);
+    }
+    h
+}
+
+#[inline(always)]
+fn scan_wrt4_alpha_subrun(src: &[u8], i: usize) -> Option<(usize, u8, [u8; 24])> {
+    let n = src.len();
+    let b0 = src[i];
+    if !b0.is_ascii_alphabetic() {
+        return None;
+    }
+    let mut low = [0u8; 24];
+    if b0.is_ascii_lowercase() {
+        low[0] = b0;
+        let mut l = 1usize;
+        while i + l < n && l < 24 && src[i + l].is_ascii_lowercase() {
+            low[l] = src[i + l];
+            l += 1;
+        }
+        if l >= 2 {
+            return Some((l, 0, low));
+        }
+        return None;
+    }
+    // b0 is ASCII uppercase
+    if i + 1 >= n {
+        return None;
+    }
+    let b1 = src[i + 1];
+    if b1.is_ascii_lowercase() {
+        low[0] = b0 + 32;
+        low[1] = b1;
+        let mut l = 2usize;
+        while i + l < n && l < 24 && src[i + l].is_ascii_lowercase() {
+            low[l] = src[i + l];
+            l += 1;
+        }
+        return Some((l, 1, low));
+    }
+    if b1.is_ascii_uppercase() {
+        low[0] = b0 + 32;
+        low[1] = b1 + 32;
+        let mut l = 2usize;
+        while i + l < n && l < 24 && src[i + l].is_ascii_uppercase() {
+            low[l] = src[i + l] + 32;
+            l += 1;
+        }
+        // If immediately followed by lowercase (e.g. "HTMLParser"), leave last capital for "Parser"!
+        if i + l < n && src[i + l].is_ascii_lowercase() && l > 2 {
+            l -= 1;
+        }
+        return Some((l, 2, low));
+    }
+    None
+}
+
+impl Wrt4Dict {
+    fn xml_tables() -> (Vec<Vec<(&'static [u8], u8)>>, [Option<&'static [u8]>; 32]) {
+        let mut by_first: Vec<Vec<(&'static [u8], u8)>> = (0..256).map(|_| Vec::new()).collect();
+        let mut dec: [Option<&'static [u8]>; 32] = [None; 32];
+        for (idx, &code) in WRT4_XML_CODES.iter().enumerate() {
+            let ph = WRT_PHRASES[idx];
+            dec[code as usize] = Some(ph);
+            by_first[ph[0] as usize].push((ph, code));
+        }
+        for bkt in &mut by_first {
+            bkt.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        }
+        (by_first, dec)
+    }
+
+    fn from_tiers(tier1: Vec<Vec<u8>>, tier2: Vec<Vec<u8>>, tier3: Vec<Vec<u8>>) -> Self {
+        let total = tier1.len() + tier2.len() + tier3.len();
+        let mut cap = 256usize;
+        while cap < total.saturating_mul(4).max(256) {
+            cap <<= 1;
+        }
+        let mask = cap - 1;
+        let mut lookup: Vec<Option<Wrt4LookupSlot>> = (0..cap).map(|_| None).collect();
+        let mut arena = Vec::with_capacity(total * 8);
+
+        let mut insert = |w: &[u8], code: Wrt4WordCode| {
+            let h = wrt4_fnv1a(w);
+            let off = arena.len() as u32;
+            arena.extend_from_slice(w);
+            let mut slot = (h as usize) & mask;
+            while lookup[slot].is_some() {
+                slot = (slot + 1) & mask;
+            }
+            lookup[slot] = Some(Wrt4LookupSlot {
+                hash: h,
+                off,
+                len: w.len() as u8,
+                code,
+            });
+        };
+
+        for (i, w) in tier1.iter().enumerate() {
+            insert(w, Wrt4WordCode::Tier1(0x80 + (i as u8)));
+        }
+        for (i, w) in tier2.iter().enumerate() {
+            insert(
+                w,
+                Wrt4WordCode::Tier2(0xF0 + ((i >> 8) as u8), (i & 0xFF) as u8),
+            );
+        }
+        for (i, w) in tier3.iter().enumerate() {
+            insert(w, Wrt4WordCode::Tier3(((i >> 8) & 0x7F) as u8, (i & 0xFF) as u8));
+        }
+        let (xml_by_first, xml_dec) = Self::xml_tables();
+        Self {
+            tier1,
+            tier2,
+            tier3,
+            arena,
+            lookup,
+            lookup_mask: mask,
+            xml_by_first,
+            xml_dec,
+        }
+    }
+
+    #[inline(always)]
+    fn find_word(&self, w: &[u8]) -> Option<Wrt4WordCode> {
+        if self.lookup.is_empty() {
+            return None;
+        }
+        let h = wrt4_fnv1a(w);
+        let wlen = w.len() as u8;
+        let mut slot = (h as usize) & self.lookup_mask;
+        while let Some(ref entry) = self.lookup[slot] {
+            if entry.hash == h && entry.len == wlen {
+                let start = entry.off as usize;
+                if &self.arena[start..start + (wlen as usize)] == w {
+                    return Some(entry.code);
+                }
+            }
+            slot = (slot + 1) & self.lookup_mask;
+        }
+        None
+    }
+
+    fn build_from_segment(src: &[u8]) -> Self {
+        if src.len() < 4096 {
+            return Self::from_tiers(Vec::new(), Vec::new(), Vec::new());
+        }
+        // Deterministic open-addressed word counter (`1,048,576` slots = `2^20`)
+        const CNT_CAP: usize = 1 << 20;
+        const CNT_MASK: usize = CNT_CAP - 1;
+        let mut hashes = vec![0u64; CNT_CAP];
+        let mut offs = vec![0u32; CNT_CAP];
+        let mut lens = vec![0u8; CNT_CAP];
+        let mut counts = vec![0u32; CNT_CAP];
+        let mut word_arena = Vec::with_capacity(2 * 1024 * 1024);
+        let mut used_slots = Vec::with_capacity(131_072);
+
+        let (xml_by_first, _) = Self::xml_tables();
+        let n = src.len();
+        let mut i = 0usize;
+        while i < n {
+            let b = src[i];
+            let mut xml_skip = 0usize;
+            for (ph, _) in &xml_by_first[b as usize] {
+                if i + ph.len() <= n && &src[i..i + ph.len()] == *ph {
+                    xml_skip = ph.len();
+                    break;
+                }
+            }
+            if xml_skip > 0 {
+                i += xml_skip;
+                continue;
+            }
+            if let Some((wlen, _case_kind, low_buf)) = scan_wrt4_alpha_subrun(src, i) {
+                let w = &low_buf[..wlen];
+                let h = wrt4_fnv1a(w) | 1; // non-zero sentinel
+                let mut s = (h as usize) & CNT_MASK;
+                let mut probes = 0usize;
+                while probes < 64 {
+                    if counts[s] == 0 {
+                        if word_arena.len() + wlen <= (u32::MAX as usize) {
+                            hashes[s] = h;
+                            offs[s] = word_arena.len() as u32;
+                            lens[s] = wlen as u8;
+                            counts[s] = 1;
+                            word_arena.extend_from_slice(w);
+                            used_slots.push(s);
+                        }
+                        break;
+                    } else if hashes[s] == h && (lens[s] as usize) == wlen {
+                        let st = offs[s] as usize;
+                        if &word_arena[st..st + wlen] == w {
+                            counts[s] = counts[s].saturating_add(1);
+                            break;
+                        }
+                    }
+                    s = (s + 1) & CNT_MASK;
+                    probes += 1;
+                }
+                i += wlen;
+            } else {
+                i += 1;
+            }
+        }
+
+        // Rank candidates deterministically (`(score_desc, word_bytes_asc)`)
+        let mut cands1: Vec<(usize, &[u8], usize)> = Vec::new();
+        for &s in &used_slots {
+            let cnt = counts[s] as usize;
+            let wl = lens[s] as usize;
+            if cnt >= 16 && wl >= 2 {
+                let st = offs[s] as usize;
+                let w = &word_arena[st..st + wl];
+                let gain1 = cnt * wl;
+                cands1.push((gain1, w, s));
+            }
+        }
+        cands1.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(b.1)));
+        let mut chosen_slot = vec![false; CNT_CAP];
+        let mut tier1 = Vec::with_capacity(112);
+        for &(_, w, s) in cands1.iter().take(112) {
+            tier1.push(w.to_vec());
+            chosen_slot[s] = true;
+        }
+
+        let mut cands2: Vec<(usize, &[u8], usize)> = Vec::new();
+        for &s in &used_slots {
+            if chosen_slot[s] {
+                continue;
+            }
+            let cnt = counts[s] as usize;
+            let wl = lens[s] as usize;
+            if cnt >= 10 && wl >= 2 {
+                let gross = cnt * wl.saturating_sub(1);
+                let hdr_cost = wl + 18;
+                if gross > hdr_cost {
+                    let st = offs[s] as usize;
+                    cands2.push((gross - hdr_cost, &word_arena[st..st + wl], s));
+                }
+            }
+        }
+        cands2.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(b.1)));
+        let mut tier2 = Vec::with_capacity(13 * 256);
+        for &(_, w, s) in cands2.iter().take(13 * 256) {
+            tier2.push(w.to_vec());
+            chosen_slot[s] = true;
+        }
+        // Sort Tier-2 lexicographically for maximal front-coding dictionary compression!
+        tier2.sort();
+
+        let mut cands3: Vec<(usize, &[u8])> = Vec::new();
+        for &s in &used_slots {
+            if chosen_slot[s] {
+                continue;
+            }
+            let cnt = counts[s] as usize;
+            let wl = lens[s] as usize;
+            if cnt >= 12 && wl >= 4 {
+                let gross = cnt * wl.saturating_sub(2);
+                let hdr_cost = wl + 28;
+                if gross > hdr_cost {
+                    let st = offs[s] as usize;
+                    cands3.push((gross - hdr_cost, &word_arena[st..st + wl]));
+                }
+            }
+        }
+        cands3.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(b.1)));
+        let mut tier3: Vec<Vec<u8>> = cands3.iter().take(32_768).map(|&(_, w)| w.to_vec()).collect();
+        tier3.sort();
+
+        Self::from_tiers(tier1, tier2, tier3)
+    }
+
+    fn serialize_front_coded(&self) -> Vec<u8> {
+        let mut raw = Vec::with_capacity(
+            12 + (self.tier1.len() + self.tier2.len() + self.tier3.len()) * 5,
+        );
+        raw.extend_from_slice(&(self.tier1.len() as u16).to_le_bytes());
+        raw.extend_from_slice(&(self.tier2.len() as u16).to_le_bytes());
+        raw.extend_from_slice(&(self.tier3.len() as u16).to_le_bytes());
+        for tier in [&self.tier1, &self.tier2, &self.tier3] {
+            let mut prev: &[u8] = b"";
+            for w in tier {
+                let mut lcp = 0usize;
+                let max_l = prev.len().min(w.len()).min(15);
+                while lcp < max_l && prev[lcp] == w[lcp] {
+                    lcp += 1;
+                }
+                let rem = w.len() - lcp; // 0..=24
+                raw.push(((lcp as u8) << 4) | ((rem.min(15)) as u8));
+                if rem >= 15 {
+                    raw.push((rem - 15) as u8);
+                }
+                raw.extend_from_slice(&w[lcp..]);
+                prev = w;
+            }
+        }
+        // Losslessly range-compress the front-coded dictionary with MolLtcbModels (`MLTC` core)!
+        let (comp_dict, _) = compress_mol_ltcb(&raw);
+        comp_dict
+    }
+
+    fn deserialize_front_coded(comp_dict: &[u8]) -> Result<Self, &'static str> {
+        let (raw, _) = decompress_mol_ltcb(comp_dict)?;
+        if raw.len() < 6 {
+            return Err("Invalid WRT4 dictionary header");
+        }
+        let n1 = u16::from_le_bytes([raw[0], raw[1]]) as usize;
+        let n2 = u16::from_le_bytes([raw[2], raw[3]]) as usize;
+        let n3 = u16::from_le_bytes([raw[4], raw[5]]) as usize;
+        let mut cur = 6usize;
+        let mut decode_tier = |count: usize| -> Result<Vec<Vec<u8>>, &'static str> {
+            let mut out = Vec::with_capacity(count);
+            let mut prev = Vec::<u8>::new();
+            for _ in 0..count {
+                if cur >= raw.len() {
+                    return Err("Truncated WRT4 front-coded word");
+                }
+                let hdr = raw[cur];
+                cur += 1;
+                let lcp = ((hdr >> 4) & 0xF) as usize;
+                let mut rem = (hdr & 0xF) as usize;
+                if rem == 15 {
+                    if cur >= raw.len() {
+                        return Err("Truncated WRT4 ext len");
+                    }
+                    rem += raw[cur] as usize;
+                    cur += 1;
+                }
+                if lcp > prev.len() || cur + rem > raw.len() {
+                    return Err("Corrupt WRT4 front-coded prefix");
+                }
+                let mut w = Vec::with_capacity(lcp + rem);
+                w.extend_from_slice(&prev[..lcp]);
+                w.extend_from_slice(&raw[cur..cur + rem]);
+                cur += rem;
+                prev.clone_from(&w);
+                out.push(w);
+            }
+            Ok(out)
+        };
+        let t1 = decode_tier(n1)?;
+        let t2 = decode_tier(n2)?;
+        let t3 = decode_tier(n3)?;
+        Ok(Self::from_tiers(t1, t2, t3))
+    }
+}
+
+#[inline(always)]
+fn wrt4_flush_before_token(out: &mut Vec<u8>, pending_after_word: &mut Option<bool>, first_byte: u8) {
+    if let Some(had_space) = *pending_after_word {
+        let no_as = is_wrt4_no_autospace_token(first_byte);
+        if had_space {
+            if no_as {
+                out.push(WRT4_FLAG_GLUE);
+                out.push(b' ');
+            }
+        } else if !no_as {
+            out.push(WRT4_FLAG_GLUE);
+        }
+        *pending_after_word = None;
+    }
+}
+
+fn encode_wrt4_dynamic(src: &[u8], dict: &Wrt4Dict) -> (Vec<u8>, usize) {
+    let n = src.len();
+    let mut out = Vec::with_capacity((n * 2) / 3 + 64);
+    let mut pending_after_word: Option<bool> = None;
+    let mut wrt4_hits = 0usize;
+    let mut i = 0usize;
+
+    while i < n {
+        let b = src[i];
+        // 1. Check static MediaWiki XML structural phrases first
+        let mut matched_xml: Option<(u8, usize)> = None;
+        for &(ph, code) in &dict.xml_by_first[b as usize] {
+            if i + ph.len() <= n && &src[i..i + ph.len()] == ph {
+                matched_xml = Some((code, ph.len()));
+                break;
+            }
+        }
+        if let Some((code, plen)) = matched_xml {
+            wrt4_flush_before_token(&mut out, &mut pending_after_word, code);
+            out.push(code);
+            wrt4_hits += plen;
+            i += plen;
+            continue;
+        }
+
+        // 2. Check dynamic corpus word (Lower / Title / ALL-CAPS)
+        if let Some((wlen, case_kind, low_buf)) = scan_wrt4_alpha_subrun(src, i) {
+            if let Some(wcode) = dict.find_word(&low_buf[..wlen]) {
+                let first_b = match (case_kind, wcode) {
+                    (1, _) => WRT4_FLAG_TITLE,
+                    (2, _) => WRT4_FLAG_UPPER,
+                    (_, Wrt4WordCode::Tier1(c)) => c,
+                    (_, Wrt4WordCode::Tier2(p, _)) => p,
+                    (_, Wrt4WordCode::Tier3(_, _)) => WRT4_EXT3_PREFIX,
+                };
+                wrt4_flush_before_token(&mut out, &mut pending_after_word, first_b);
+                if case_kind == 1 {
+                    out.push(WRT4_FLAG_TITLE);
+                } else if case_kind == 2 {
+                    out.push(WRT4_FLAG_UPPER);
+                }
+                match wcode {
+                    Wrt4WordCode::Tier1(c) => out.push(c),
+                    Wrt4WordCode::Tier2(p, idx) => {
+                        out.push(p);
+                        out.push(idx);
+                    }
+                    Wrt4WordCode::Tier3(hi, lo) => {
+                        out.push(WRT4_EXT3_PREFIX);
+                        out.push(hi);
+                        out.push(lo);
+                    }
+                }
+                let has_trailing_space = i + wlen < n && src[i + wlen] == b' ';
+                pending_after_word = Some(has_trailing_space);
+                let consumed = wlen + usize::from(has_trailing_space);
+                wrt4_hits += consumed;
+                i += consumed;
+                continue;
+            }
+        }
+
+        // 3. Raw byte (passthrough or 0xFE escape)
+        if is_wrt4_passthrough_byte(b) {
+            wrt4_flush_before_token(&mut out, &mut pending_after_word, b);
+            out.push(b);
+        } else {
+            wrt4_flush_before_token(&mut out, &mut pending_after_word, WRT_ESC);
+            out.push(WRT_ESC);
+            out.push(b);
+        }
+        i += 1;
+    }
+
+    if let Some(true) = pending_after_word {
+        out.push(WRT4_FLAG_GLUE);
+        out.push(b' ');
+    }
+    (out, wrt4_hits)
+}
+
+fn decode_wrt4_dynamic(wrt: &[u8], dict: &Wrt4Dict, raw_cap: usize) -> Result<Vec<u8>, &'static str> {
+    let mut out = Vec::with_capacity(raw_cap);
+    let n = wrt.len();
+    let mut k = 0usize;
+
+    let emit_cased = |dst: &mut Vec<u8>, w: &[u8], case_kind: u8| {
+        if case_kind == 0 {
+            dst.extend_from_slice(w);
+        } else if case_kind == 1 {
+            if let Some(&first) = w.first() {
+                dst.push(first.to_ascii_uppercase());
+                dst.extend_from_slice(&w[1..]);
+            }
+        } else {
+            for &ch in w {
+                dst.push(ch.to_ascii_uppercase());
+            }
+        }
+    };
+
+    while k < n {
+        let mut case_kind = 0u8;
+        if wrt[k] == WRT4_FLAG_TITLE {
+            case_kind = 1;
+            k += 1;
+        } else if wrt[k] == WRT4_FLAG_UPPER {
+            case_kind = 2;
+            k += 1;
+        }
+        if k >= n {
+            return Err("Truncated WRT4 case prefix");
+        }
+        let b = wrt[k];
+        k += 1;
+        let mut is_word = false;
+
+        if b == WRT_ESC {
+            if k >= n {
+                return Err("Truncated WRT4 0xFE escape");
+            }
+            out.push(wrt[k]);
+            k += 1;
+        } else if (0x80..=0xEF).contains(&b) {
+            let idx = (b - 0x80) as usize;
+            let w = dict.tier1.get(idx).ok_or("Invalid WRT4 Tier-1 index")?;
+            emit_cased(&mut out, w, case_kind);
+            is_word = true;
+        } else if (0xF0..=0xFC).contains(&b) {
+            if k >= n {
+                return Err("Truncated WRT4 Tier-2 token");
+            }
+            let idx = ((b - 0xF0) as usize) * 256 + (wrt[k] as usize);
+            k += 1;
+            let w = dict.tier2.get(idx).ok_or("Invalid WRT4 Tier-2 index")?;
+            emit_cased(&mut out, w, case_kind);
+            is_word = true;
+        } else if b == WRT4_EXT3_PREFIX {
+            if k + 1 >= n {
+                return Err("Truncated WRT4 Tier-3 token");
+            }
+            let idx = (((wrt[k] & 0x7F) as usize) << 8) | (wrt[k + 1] as usize);
+            k += 2;
+            let w = dict.tier3.get(idx).ok_or("Invalid WRT4 Tier-3 index")?;
+            emit_cased(&mut out, w, case_kind);
+            is_word = true;
+        } else if (b as usize) < 32
+            && let Some(xml_ph) = dict.xml_dec[b as usize]
+        {
+            out.extend_from_slice(xml_ph);
+        } else {
+            out.push(b);
+        }
+
+        if is_word && k < n {
+            if wrt[k] == WRT4_FLAG_GLUE {
+                k += 1;
+            } else if !is_wrt4_no_autospace_token(wrt[k]) {
+                out.push(b' ');
+            }
+        }
+    }
+    Ok(out)
+}
+
+#[inline(always)]
+fn wrt4_byte_class(b: u8) -> usize {
+    match b {
+        WRT4_FLAG_TITLE | WRT4_FLAG_UPPER => 0,
+        WRT4_FLAG_GLUE => 1,
+        0x80..=0xEF => 2,
+        0xF0..=0xFC => 3,
+        WRT4_EXT3_PREFIX => 4,
+        WRT_ESC => 5,
+        b'a'..=b'z' => 6,
+        b'A'..=b'Z' => 7,
+        b'0'..=b'9' => 8,
+        b' ' | b'\n' => 9,
+        b'<' | b'>' | b'/' | b'=' | b'"' => 10,
+        b'[' | b']' | b'{' | b'}' | b'|' => 11,
+        0x04..=0x1F => 12,
+        _ => 13,
+    }
+}
+
+#[inline(always)]
+fn cm4_hash3(s: &[u8], pos: usize) -> usize {
+    let v = (s[pos] as u32) | ((s[pos + 1] as u32) << 8) | ((s[pos + 2] as u32) << 16);
+    ((v.wrapping_mul(0x9E37_79B1)) >> 14) as usize // 262,144 buckets
+}
+
+#[inline(always)]
+fn cm4_hash4(s: &[u8], pos: usize) -> usize {
+    let v = u32::from_le_bytes([s[pos], s[pos + 1], s[pos + 2], s[pos + 3]]);
+    ((v.wrapping_mul(0x9E37_79B1)) >> (32 - CM4_HASH4_BITS)) as usize
+}
+
+#[inline(always)]
+fn cm4_hash6(s: &[u8], pos: usize) -> usize {
+    let lo = u32::from_le_bytes([s[pos], s[pos + 1], s[pos + 2], s[pos + 3]]) as u64;
+    let hi = u16::from_le_bytes([s[pos + 4], s[pos + 5]]) as u64;
+    (((lo | (hi << 32)).wrapping_mul(0x9E37_79B9_7F4A_7C15)) >> (64 - CM4_HASH6_BITS)) as usize
+}
+
+#[inline(always)]
+fn cm4_hash8(s: &[u8], pos: usize) -> usize {
+    let v = u64::from_le_bytes([
+        s[pos],
+        s[pos + 1],
+        s[pos + 2],
+        s[pos + 3],
+        s[pos + 4],
+        s[pos + 5],
+        s[pos + 6],
+        s[pos + 7],
+    ]);
+    ((v.wrapping_mul(0x9E37_79B9_7F4A_7C15)) >> (64 - CM4_HASH8_BITS)) as usize
+}
+
+#[inline(always)]
+fn step_cm4_word_ctx(
+    cur_tok_acc: &mut u32,
+    last_word_h: &mut u32,
+    prev_word_h: &mut u32,
+    pend_multi: &mut u8,
+    b: u8,
+) {
+    if *pend_multi > 0 {
+        *cur_tok_acc = cur_tok_acc.wrapping_mul(16_777_619) ^ (b as u32);
+        *pend_multi -= 1;
+        if *pend_multi == 0 {
+            *prev_word_h = *last_word_h;
+            *last_word_h = *cur_tok_acc | 1;
+            *cur_tok_acc = 0;
+        }
+        return;
+    }
+    match b {
+        WRT4_FLAG_TITLE | WRT4_FLAG_UPPER | WRT4_FLAG_GLUE => {}
+        0x80..=0xEF => {
+            *prev_word_h = *last_word_h;
+            *last_word_h = ((b as u32).wrapping_mul(0x9E37_79B1)) | 1;
+            *cur_tok_acc = 0;
+        }
+        0xF0..=0xFC => {
+            *cur_tok_acc = (b as u32).wrapping_mul(0x85EB_CA6B);
+            *pend_multi = 1;
+        }
+        WRT4_EXT3_PREFIX => {
+            *cur_tok_acc = 0xFD00_0193;
+            *pend_multi = 2;
+        }
+        b'a'..=b'z' | b'A'..=b'Z' => {
+            let fl = b.to_ascii_lowercase() as u32;
+            *cur_tok_acc = cur_tok_acc.wrapping_mul(131).wrapping_add(fl);
+        }
+        _ => {
+            if *cur_tok_acc != 0 {
+                *prev_word_h = *last_word_h;
+                *last_word_h = *cur_tok_acc | 1;
+                *cur_tok_acc = 0;
+            }
+        }
+    }
+}
+
+struct MolCm4Models {
+    is_match: [u16; 1024],
+    is_rep: [u16; 64],
+    is_rep0: [u16; 64],
+    is_rep0_short1: [u16; 256],
+    is_rep1: [u16; 64],
+    is_rep2: [u16; 64],
+    is_rep3: [u16; 64],
+    is_rep4: [u16; 64],
+    len_choice: [u16; 3],
+    len_low: [[u16; 8]; 16],
+    len_mid: [[u16; 8]; 16],
+    len_high: [u16; 256],
+    len_ultra: Vec<u16>,
+    rep_len_choice: [u16; 3],
+    rep_len_low: [[u16; 8]; 16],
+    rep_len_mid: [[u16; 8]; 16],
+    rep_len_high: [u16; 256],
+    rep_len_ultra: Vec<u16>,
+    dist_slot: [[u16; 64]; 8],
+    dist_special: [u16; 128],
+    dist_align: [u16; 16],
+    // 6-Expert Context Tables:
+    lit_ord1: Vec<[u16; 0x300]>, // 256 * 16 = 4,096 x 0x300 (match-shadow!)
+    lit_ord2: Vec<[u16; 0x100]>, // 65,536 x 0x100 (exact Order-2!)
+    lit_ord3: Vec<[u16; 0x100]>, // 524,288 x 0x100 (Order-3!)
+    lit_ord4: Vec<[u16; 0x100]>, // 524,288 x 0x100 (Order-4!)
+    lit_word: Vec<[u16; 0x100]>, // 262,144 x 0x100 (WRT4 Word-Token Bigram!)
+    lit_sub1: Vec<[u16; 0x100]>, // 131,072 x 0x100 (Sparse Skip-Bigram + Sub1Bit-LUT6!)
+    sub1_acc6: [i16; 6],
+    mix_w6: [[i16; 6]; 256],
+    sse_knots: [[u16; 33]; 128],
+    apm_knots: [[u16; 33]; 128],
+}
+
+impl MolCm4Models {
+    fn new() -> Self {
+        let mut mw = [[36i16, 56, 56, 48, 44, 24]; 256];
+        for idx in 0..256 {
+            let matched = (idx & 1) != 0;
+            let has_word = ((idx >> 1) & 1) != 0;
+            if matched && has_word {
+                mw[idx] = [96, 44, 44, 36, 44, 20];
+            } else if matched {
+                mw[idx] = [112, 48, 44, 36, 24, 20];
+            } else if has_word {
+                mw[idx] = [24, 52, 56, 52, 64, 24];
+            }
+        }
+        let mut sse = [[1024u16; 33]; 128];
+        let mut apm = [[1024u16; 33]; 128];
+        for c in 0..128 {
+            for k in 0..33 {
+                let lg = ((k as i32) - 16) * 128;
+                let q = CM3_SQUASH_LUT[(lg + 2048).clamp(0, 4096) as usize];
+                sse[c][k] = q;
+                apm[c][k] = q;
+            }
+        }
+        Self {
+            is_match: [PROB_INIT; 1024],
+            is_rep: [PROB_INIT; 64],
+            is_rep0: [PROB_INIT; 64],
+            is_rep0_short1: [PROB_INIT; 256],
+            is_rep1: [PROB_INIT; 64],
+            is_rep2: [PROB_INIT; 64],
+            is_rep3: [PROB_INIT; 64],
+            is_rep4: [PROB_INIT; 64],
+            len_choice: [PROB_INIT; 3],
+            len_low: [[PROB_INIT; 8]; 16],
+            len_mid: [[PROB_INIT; 8]; 16],
+            len_high: [PROB_INIT; 256],
+            len_ultra: vec![PROB_INIT; 2048],
+            rep_len_choice: [PROB_INIT; 3],
+            rep_len_low: [[PROB_INIT; 8]; 16],
+            rep_len_mid: [[PROB_INIT; 8]; 16],
+            rep_len_high: [PROB_INIT; 256],
+            rep_len_ultra: vec![PROB_INIT; 2048],
+            dist_slot: [[PROB_INIT; 64]; 8],
+            dist_special: [PROB_INIT; 128],
+            dist_align: [PROB_INIT; 16],
+            lit_ord1: vec![[PROB_INIT; 0x300]; 256 * 16],
+            lit_ord2: vec![[PROB_INIT; 0x100]; 65_536],
+            lit_ord3: vec![[PROB_INIT; 0x100]; 524_288],
+            lit_ord4: vec![[PROB_INIT; 0x100]; 524_288],
+            lit_word: vec![[PROB_INIT; 0x100]; 262_144],
+            lit_sub1: vec![[PROB_INIT; 0x100]; 131_072],
+            sub1_acc6: [12, -10, 24, -20, 6, -5],
+            mix_w6: mw,
+            sse_knots: sse,
+            apm_knots: apm,
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn encode_len_cm4(
+        choice: &mut [u16; 3],
+        low: &mut [[u16; 8]; 16],
+        mid: &mut [[u16; 8]; 16],
+        high: &mut [u16; 256],
+        ultra: &mut [u16],
+        rc: &mut RangeEncoder,
+        pos_ctx: usize,
+        min_l: usize,
+        len: usize,
+    ) {
+        let v = len - min_l;
+        if v < 8 {
+            rc.encode_bit(&mut choice[0], 0);
+            rc.encode_tree(&mut low[pos_ctx], 3, v as u32);
+        } else if v < 16 {
+            rc.encode_bit(&mut choice[0], 1);
+            rc.encode_bit(&mut choice[1], 0);
+            rc.encode_tree(&mut mid[pos_ctx], 3, (v - 8) as u32);
+        } else if v < 272 {
+            rc.encode_bit(&mut choice[0], 1);
+            rc.encode_bit(&mut choice[1], 1);
+            rc.encode_bit(&mut choice[2], 0);
+            rc.encode_tree(high, 8, (v - 16) as u32);
+        } else {
+            rc.encode_bit(&mut choice[0], 1);
+            rc.encode_bit(&mut choice[1], 1);
+            rc.encode_bit(&mut choice[2], 1);
+            rc.encode_tree(ultra, 11, (v - 272).min(2047) as u32);
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn decode_len_cm4(
+        choice: &mut [u16; 3],
+        low: &mut [[u16; 8]; 16],
+        mid: &mut [[u16; 8]; 16],
+        high: &mut [u16; 256],
+        ultra: &mut [u16],
+        rc: &mut RangeDecoder<'_>,
+        pos_ctx: usize,
+        min_l: usize,
+    ) -> usize {
+        if rc.decode_bit(&mut choice[0]) == 0 {
+            min_l + (rc.decode_tree(&mut low[pos_ctx], 3) as usize)
+        } else if rc.decode_bit(&mut choice[1]) == 0 {
+            min_l + 8 + (rc.decode_tree(&mut mid[pos_ctx], 3) as usize)
+        } else if rc.decode_bit(&mut choice[2]) == 0 {
+            min_l + 16 + (rc.decode_tree(high, 8) as usize)
+        } else {
+            min_l + 272 + (rc.decode_tree(ultra, 11) as usize)
+        }
+    }
+
+    fn encode_dist(&mut self, rc: &mut RangeEncoder, len_ctx: usize, dist: u32) {
+        if dist < 4 {
+            rc.encode_tree(&mut self.dist_slot[len_ctx], 6, dist);
+            return;
+        }
+        let hb = 31 - dist.leading_zeros();
+        let second = (dist >> (hb - 1)) & 1;
+        let slot = (hb << 1) | second;
+        rc.encode_tree(&mut self.dist_slot[len_ctx], 6, slot);
+        let extra = hb - 1;
+        let rem = dist & ((1u32 << extra) - 1);
+        if slot < 14 {
+            let base = (2 | (slot & 1)) << extra;
+            let tree_off = (base - slot) as usize;
+            let mut m = 1usize;
+            for b in (0..extra).rev() {
+                let bit = ((rem >> b) & 1) as u8;
+                rc.encode_bit(&mut self.dist_special[tree_off + m], bit);
+                m = (m << 1) | (bit as usize);
+            }
+        } else {
+            rc.encode_direct(rem >> 4, extra - 4);
+            rc.encode_tree(&mut self.dist_align, 4, rem & 0xF);
+        }
+    }
+
+    fn decode_dist(&mut self, rc: &mut RangeDecoder<'_>, len_ctx: usize) -> u32 {
+        let slot = rc.decode_tree(&mut self.dist_slot[len_ctx], 6);
+        if slot < 4 {
+            return slot;
+        }
+        let extra = (slot >> 1) - 1;
+        let base = (2 | (slot & 1)) << extra;
+        if slot < 14 {
+            let tree_off = (base - slot) as usize;
+            let mut m = 1usize;
+            for _ in 0..extra {
+                let bit = rc.decode_bit(&mut self.dist_special[tree_off + m]) as usize;
+                m = (m << 1) | bit;
+            }
+            base | ((m as u32) - (1u32 << extra))
+        } else {
+            let hi = rc.decode_direct(extra - 4) << 4;
+            let lo = rc.decode_tree(&mut self.dist_align, 4);
+            base | hi | lo
+        }
+    }
+
+    #[inline(always)]
+    fn update_prob(p: &mut u16, bit: u8, shift: u32) {
+        let cur = *p as u32;
+        if bit == 0 {
+            *p = (cur + ((2048 - cur) >> shift)) as u16;
+        } else {
+            *p = (cur - (cur >> shift)) as u16;
+        }
+    }
+
+    #[inline(always)]
+    #[allow(clippy::too_many_arguments)]
+    fn predict_cm4_bit(
+        &self,
+        o1_ctx: usize,
+        o2_ctx: usize,
+        o3_ctx: usize,
+        o4_ctx: usize,
+        word_ctx: usize,
+        sub1_ctx: usize,
+        o1_idx: usize,
+        m_tree: usize,
+        w_cls: usize,
+        sse_ctx: usize,
+        apm_ctx: usize,
+        cm4_mode: u8,
+    ) -> (u32, [i16; 6], usize, u32, usize, u32) {
+        let p1_raw = self.lit_ord1[o1_ctx][o1_idx];
+        let p2_raw = self.lit_ord2[o2_ctx][m_tree];
+        let p3_raw = self.lit_ord3[o3_ctx][m_tree];
+        let p4_raw = self.lit_ord4[o4_ctx][m_tree];
+        let pw_raw = self.lit_word[word_ctx][m_tree];
+        let ps_raw = self.lit_sub1[sub1_ctx][m_tree];
+
+        let s1 = CM3_STRETCH_LUT[p1_raw as usize];
+        let s2 = CM3_STRETCH_LUT[p2_raw as usize];
+        let s3 = CM3_STRETCH_LUT[p3_raw as usize];
+        let s4 = CM3_STRETCH_LUT[p4_raw as usize];
+        let sw = CM3_STRETCH_LUT[pw_raw as usize];
+        let ss = CM3_STRETCH_LUT[ps_raw as usize];
+
+        // 6-Expert Zero-Dilution Cascade Fallback (`Theorem 164`)
+        let w6 = self.mix_w6[w_cls];
+        let mut w0 = w6[0] as i32;
+        let mut w1 = w6[1] as i32;
+        let mut w2 = w6[2] as i32;
+        let mut w3 = w6[3] as i32;
+        let mut w4 = w6[4] as i32;
+        let mut w5 = w6[5] as i32;
+        if ps_raw == PROB_INIT {
+            w4 += w5;
+            w5 = 0;
+        }
+        if pw_raw == PROB_INIT {
+            w3 += w4;
+            w4 = 0;
+        }
+        if p4_raw == PROB_INIT {
+            w2 += w3;
+            w3 = 0;
+        }
+        if p3_raw == PROB_INIT {
+            w1 += w2;
+            w2 = 0;
+        }
+        if p2_raw == PROB_INIT {
+            w0 += w1;
+            w1 = 0;
+        }
+
+        let mut logit = ((s1 as i32) * w0
+            + (s2 as i32) * w1
+            + (s3 as i32) * w2
+            + (s4 as i32) * w3
+            + (sw as i32) * w4
+            + (ss as i32) * w5)
+            >> 8;
+        if cm4_mode == 3 {
+            logit += ((s1 as i32) + (ss as i32)) >> 5;
+        } else if cm4_mode == 2 && pw_raw != PROB_INIT {
+            logit += ((s4 as i32) + (sw as i32)) >> 5;
+        }
+        let clamped_lg = (logit + 2048).clamp(0, 4096) as usize;
+        let p_sq = CM3_SQUASH_LUT[clamped_lg] as u32;
+
+        // Stage-1 SSE interpolation
+        let knot1 = (clamped_lg >> 7).min(31);
+        let frac1 = (clamped_lg & 127) as u32;
+        let k0 = self.sse_knots[sse_ctx][knot1] as u32;
+        let k1 = self.sse_knots[sse_ctx][knot1 + 1] as u32;
+        let p_sse = (k0 * (128 - frac1) + k1 * frac1) >> 7;
+        let p_mid = ((5 * p_sq + 3 * p_sse + 4) >> 3).clamp(1, 2047);
+
+        // Stage-2 APM refinement
+        let mid_lg = (CM3_STRETCH_LUT[p_mid as usize] as i32 + 2048).clamp(0, 4096) as usize;
+        let knot2 = (mid_lg >> 7).min(31);
+        let frac2 = (mid_lg & 127) as u32;
+        let a0 = self.apm_knots[apm_ctx][knot2] as u32;
+        let a1 = self.apm_knots[apm_ctx][knot2 + 1] as u32;
+        let p_apm = (a0 * (128 - frac2) + a1 * frac2) >> 7;
+        let p_final = ((6 * p_mid + 2 * p_apm + 4) >> 3).clamp(1, 2047);
+        (p_final, [s1, s2, s3, s4, sw, ss], knot1, frac1, knot2, frac2)
+    }
+
+    #[inline(always)]
+    #[allow(clippy::too_many_arguments)]
+    fn commit_cm4_bit(
+        &mut self,
+        o1_ctx: usize,
+        o2_ctx: usize,
+        o3_ctx: usize,
+        o4_ctx: usize,
+        word_ctx: usize,
+        sub1_ctx: usize,
+        o1_idx: usize,
+        m_tree: usize,
+        w_cls: usize,
+        sse_ctx: usize,
+        apm_ctx: usize,
+        knot1: usize,
+        frac1: u32,
+        knot2: usize,
+        frac2: u32,
+        p_pred_q11: u32,
+        stretches: [i16; 6],
+        bit: u8,
+    ) {
+        let target_q11: i32 = if bit == 0 { 2048 } else { 0 };
+        let err: i32 = target_q11 - (p_pred_q11 as i32);
+        let w = &mut self.mix_w6[w_cls];
+        for k in 0..6 {
+            let delta = (err * (stretches[k] as i32)) >> 16;
+            w[k] = ((w[k] as i32) + delta).clamp(4, 320) as i16;
+        }
+        let n1 = if frac1 >= 64 { knot1 + 1 } else { knot1 };
+        let n2 = if frac2 >= 64 { knot2 + 1 } else { knot2 };
+        Self::update_prob(&mut self.sse_knots[sse_ctx][n1], bit, 6);
+        Self::update_prob(&mut self.apm_knots[apm_ctx][n2], bit, 6);
+
+        Self::update_prob(&mut self.lit_ord1[o1_ctx][o1_idx], bit, 5);
+        Self::update_prob(&mut self.lit_ord2[o2_ctx][m_tree], bit, 5);
+        Self::update_prob(&mut self.lit_ord3[o3_ctx][m_tree], bit, 5);
+        Self::update_prob(&mut self.lit_ord4[o4_ctx][m_tree], bit, 5);
+        Self::update_prob(&mut self.lit_word[word_ctx][m_tree], bit, 5);
+        Self::update_prob(&mut self.lit_sub1[sub1_ctx][m_tree], bit, 5);
+        let _ = step_online_ttt_joulebit6_i16(
+            &mut self.sub1_acc6,
+            (w_cls & 0x3F) as u8,
+            (err >> 6) as i16,
+        );
+    }
+}
+
+#[inline(always)]
+fn cm4_match_score(len: usize, off: usize, is_rep: bool) -> isize {
+    if is_rep {
+        (len as isize) * 11 - 6
+    } else {
+        let dist_bits = if off <= 4 {
+            6isize
+        } else {
+            6 + ((usize::BITS - 1 - (off - 1).leading_zeros()) as isize) * 2
+        };
+        (len as isize) * 11 - 16 - (dist_bits * 2)
+    }
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn find_best_cm4_match(
+    s: &[u8],
+    pos: usize,
+    reps: &[usize; 6],
+    head3: &[u32],
+    head4: &[u32],
+    prev4: &[u32],
+    head6: &[u32],
+    prev6: &[u32],
+    head8: &[u32],
+    prev8: &[u32],
+) -> (usize, usize, usize) {
+    let n = s.len();
+    let max_len = (n - pos).min(CM3_MAX_MATCH);
+    if max_len < 2 {
+        return (0, 0, 6);
+    }
+
+    let mut best_len = 0usize;
+    let mut best_off = 0usize;
+    let mut best_kind = 6usize;
+    let mut best_sc: isize = 8;
+
+    for (r_idx, &off) in reps.iter().enumerate() {
+        if off <= pos && s[pos - off] == s[pos] {
+            let mut l = 1usize;
+            while l < max_len && s[pos - off + l] == s[pos + l] {
+                l += 1;
+            }
+            if l >= 2 {
+                let sc = cm4_match_score(l, off, true) - (r_idx as isize) * 3;
+                if sc > best_sc {
+                    best_sc = sc;
+                    best_len = l;
+                    best_off = off;
+                    best_kind = r_idx;
+                    if l >= 160 || l == max_len {
+                        return (l, off, r_idx);
+                    }
+                }
+            }
+        }
+    }
+
+    if best_len < 4 && max_len >= 3 {
+        let m3 = head3[cm4_hash3(s, pos)];
+        if m3 != u32::MAX {
+            let mpos = m3 as usize;
+            let off = pos - mpos;
+            if off > 0
+                && off <= 8192
+                && s[mpos] == s[pos]
+                && s[mpos + 1] == s[pos + 1]
+                && s[mpos + 2] == s[pos + 2]
+            {
+                let mut l = 3usize;
+                while l < max_len && s[mpos + l] == s[pos + l] {
+                    l += 1;
+                }
+                let sc = cm4_match_score(l, off, false);
+                if sc > best_sc {
+                    best_sc = sc;
+                    best_len = l;
+                    best_off = off;
+                    best_kind = 6;
+                }
+            }
+        }
+    }
+
+    if max_len >= 4 && best_len < 72 {
+        let h4 = cm4_hash4(s, pos);
+        let mut cur = head4[h4];
+        let mut depth = 0usize;
+        while cur != u32::MAX && depth < CM4_CHAIN4_DEPTH {
+            let mpos = cur as usize;
+            let off = pos - mpos;
+            let probe = best_len.max(3).min(max_len - 1);
+            if off > 0 && s[mpos + probe] == s[pos + probe] && s[mpos] == s[pos] {
+                let mut l = 1usize;
+                while l < max_len && s[mpos + l] == s[pos + l] {
+                    l += 1;
+                }
+                if l >= 4 {
+                    let sc = cm4_match_score(l, off, false);
+                    if sc > best_sc {
+                        best_sc = sc;
+                        best_len = l;
+                        best_off = off;
+                        best_kind = 6;
+                        if l >= 112 || l == max_len {
+                            return (best_len, best_off, best_kind);
+                        }
+                    }
+                }
+            }
+            cur = prev4[mpos];
+            depth += 1;
+        }
+    }
+
+    if max_len >= 6 && best_len < 128 {
+        let h6 = cm4_hash6(s, pos);
+        let mut cur = head6[h6];
+        let mut depth = 0usize;
+        while cur != u32::MAX && depth < CM4_CHAIN6_DEPTH {
+            let mpos = cur as usize;
+            let off = pos - mpos;
+            let probe = best_len.max(5).min(max_len - 1);
+            if off > 0 && s[mpos + probe] == s[pos + probe] && s[mpos] == s[pos] {
+                let mut l = 1usize;
+                while l < max_len && s[mpos + l] == s[pos + l] {
+                    l += 1;
+                }
+                if l >= 6 {
+                    let sc = cm4_match_score(l, off, false);
+                    if sc > best_sc {
+                        best_sc = sc;
+                        best_len = l;
+                        best_off = off;
+                        best_kind = 6;
+                        if l >= 160 || l == max_len {
+                            return (best_len, best_off, best_kind);
+                        }
+                    }
+                }
+            }
+            cur = prev6[mpos];
+            depth += 1;
+        }
+    }
+
+    if max_len >= 8 && best_len < 384 {
+        let h8 = cm4_hash8(s, pos);
+        let mut cur = head8[h8];
+        let mut depth = 0usize;
+        while cur != u32::MAX && depth < CM4_CHAIN8_DEPTH {
+            let mpos = cur as usize;
+            let off = pos - mpos;
+            let probe = best_len.max(7).min(max_len - 1);
+            if off > 0 && s[mpos + probe] == s[pos + probe] && s[mpos] == s[pos] {
+                let mut l = 1usize;
+                while l < max_len && s[mpos + l] == s[pos + l] {
+                    l += 1;
+                }
+                if l >= 8 {
+                    let sc = cm4_match_score(l, off, false);
+                    if sc > best_sc {
+                        best_sc = sc;
+                        best_len = l;
+                        best_off = off;
+                        best_kind = 6;
+                        if l >= 512 || l == max_len {
+                            return (best_len, best_off, best_kind);
+                        }
+                    }
+                }
+            }
+            cur = prev8[mpos];
+            depth += 1;
+        }
+    }
+
+    (best_len, best_off, best_kind)
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn insert_cm4_pos(
+    s: &[u8],
+    pos: usize,
+    head3: &mut [u32],
+    head4: &mut [u32],
+    prev4: &mut [u32],
+    head6: &mut [u32],
+    prev6: &mut [u32],
+    head8: &mut [u32],
+    prev8: &mut [u32],
+) {
+    let n = s.len();
+    if pos + 3 <= n {
+        head3[cm4_hash3(s, pos)] = pos as u32;
+    }
+    if pos + 4 <= n {
+        let h4 = cm4_hash4(s, pos);
+        prev4[pos] = head4[h4];
+        head4[h4] = pos as u32;
+    }
+    if pos + 6 <= n {
+        let h6 = cm4_hash6(s, pos);
+        prev6[pos] = head6[h6];
+        head6[h6] = pos as u32;
+    }
+    if pos + 8 <= n {
+        let h8 = cm4_hash8(s, pos);
+        prev8[pos] = head8[h8];
+        head8[h8] = pos as u32;
+    }
+}
+
+#[inline(always)]
+fn promote_rep6(reps: &mut [usize; 6], idx: usize) {
+    let val = reps[idx];
+    let mut k = idx;
+    while k > 0 {
+        reps[k] = reps[k - 1];
+        k -= 1;
+    }
+    reps[0] = val;
+}
+
+fn encode_cm4_wrt4_block(s: &[u8], mdl: &mut MolCm4Models) -> (Vec<u8>, usize) {
+    let n = s.len();
+    let mut rc = RangeEncoder::with_capacity((n / 3).max(64));
+    let mut head3 = vec![u32::MAX; 262_144];
+    let mut head4 = vec![u32::MAX; CM4_HASH4_SIZE];
+    let mut prev4 = vec![u32::MAX; n.max(1)];
+    let mut head6 = vec![u32::MAX; CM4_HASH6_SIZE];
+    let mut prev6 = vec![u32::MAX; n.max(1)];
+    let mut head8 = vec![u32::MAX; CM4_HASH8_SIZE];
+    let mut prev8 = vec![u32::MAX; n.max(1)];
+
+    let mut reps: [usize; 6] = [1, 1, 1, 1, 1, 1];
+    let mut state: usize = 0;
+    let mut prev1: u8 = 0;
+    let mut prev2: u8 = 0;
+    let mut prev3: u8 = 0;
+    let mut prev4_b: u8 = 0;
+    let mut cur_tok_acc: u32 = 0;
+    let mut last_word_h: u32 = 0;
+    let mut prev_word_h: u32 = 0;
+    let mut pend_multi: u8 = 0;
+    let mut skip_bytes = 0usize;
+
+    let mut pos = 0usize;
+    while pos < n {
+        let (mut best_len, best_off, best_kind) = find_best_cm4_match(
+            s, pos, &reps, &head3, &head4, &prev4, &head6, &prev6, &head8, &prev8,
+        );
+
+        if best_len >= 2 && best_len < 12 && pos + 1 < n {
+            let (next_len, next_off, next_kind) = find_best_cm4_match(
+                s,
+                pos + 1,
+                &reps,
+                &head3,
+                &head4,
+                &prev4,
+                &head6,
+                &prev6,
+                &head8,
+                &prev8,
+            );
+            if next_len >= 2 {
+                let cur_sc = cm4_match_score(best_len, best_off, best_kind < 6);
+                let nxt_sc = cm4_match_score(next_len, next_off, next_kind < 6);
+                if nxt_sc > cur_sc + 14 {
+                    best_len = 0;
+                }
+            }
+        }
+
+        let cls1 = wrt4_byte_class(prev1) & 15;
+        let is_short_rep1 = best_len < 2 && reps[0] <= pos && s[pos - reps[0]] == s[pos];
+        let m_ctx = ((state & 15) << 6) | (cls1 << 2) | (pos & 3);
+        let pos_ctx = cls1;
+
+        if best_len >= 2 || is_short_rep1 {
+            skip_bytes += best_len.max(1);
+            rc.encode_bit(&mut mdl.is_match[m_ctx], 1);
+            let r_ctx = ((state & 15) << 2) | (cls1 & 3);
+            if is_short_rep1 {
+                rc.encode_bit(&mut mdl.is_rep[r_ctx], 1);
+                rc.encode_bit(&mut mdl.is_rep0[r_ctx], 0);
+                let sr_ctx = ((state & 15) << 4) | cls1;
+                rc.encode_bit(&mut mdl.is_rep0_short1[sr_ctx], 0);
+                state = if state < 7 { 9 } else { 11 };
+                insert_cm4_pos(
+                    s,
+                    pos,
+                    &mut head3,
+                    &mut head4,
+                    &mut prev4,
+                    &mut head6,
+                    &mut prev6,
+                    &mut head8,
+                    &mut prev8,
+                );
+                let sym = s[pos];
+                step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, sym);
+                prev4_b = prev3;
+                prev3 = prev2;
+                prev2 = prev1;
+                prev1 = sym;
+                pos += 1;
+            } else if best_kind < 6 {
+                rc.encode_bit(&mut mdl.is_rep[r_ctx], 1);
+                if best_kind == 0 {
+                    rc.encode_bit(&mut mdl.is_rep0[r_ctx], 0);
+                    let sr_ctx = ((state & 15) << 4) | cls1;
+                    rc.encode_bit(&mut mdl.is_rep0_short1[sr_ctx], 1);
+                } else {
+                    rc.encode_bit(&mut mdl.is_rep0[r_ctx], 1);
+                    if best_kind == 1 {
+                        rc.encode_bit(&mut mdl.is_rep1[r_ctx], 0);
+                    } else {
+                        rc.encode_bit(&mut mdl.is_rep1[r_ctx], 1);
+                        if best_kind == 2 {
+                            rc.encode_bit(&mut mdl.is_rep2[r_ctx], 0);
+                        } else {
+                            rc.encode_bit(&mut mdl.is_rep2[r_ctx], 1);
+                            if best_kind == 3 {
+                                rc.encode_bit(&mut mdl.is_rep3[r_ctx], 0);
+                            } else {
+                                rc.encode_bit(&mut mdl.is_rep3[r_ctx], 1);
+                                rc.encode_bit(&mut mdl.is_rep4[r_ctx], u8::from(best_kind == 5));
+                            }
+                        }
+                    }
+                    promote_rep6(&mut reps, best_kind);
+                }
+                MolCm4Models::encode_len_cm4(
+                    &mut mdl.rep_len_choice,
+                    &mut mdl.rep_len_low,
+                    &mut mdl.rep_len_mid,
+                    &mut mdl.rep_len_high,
+                    &mut mdl.rep_len_ultra,
+                    &mut rc,
+                    pos_ctx,
+                    2,
+                    best_len,
+                );
+                state = if state < 7 { 8 } else { 11 };
+                let step_end = pos + best_len;
+                let fast_skip = best_len >= 48;
+                let start_p = pos;
+                while pos < step_end {
+                    if !fast_skip || pos < start_p + 6 || pos + 6 >= step_end {
+                        insert_cm4_pos(
+                            s,
+                            pos,
+                            &mut head3,
+                            &mut head4,
+                            &mut prev4,
+                            &mut head6,
+                            &mut prev6,
+                            &mut head8,
+                            &mut prev8,
+                        );
+                    }
+                    let sym = s[pos];
+                    step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, sym);
+                    prev4_b = prev3;
+                    prev3 = prev2;
+                    prev2 = prev1;
+                    prev1 = sym;
+                    pos += 1;
+                }
+            } else {
+                rc.encode_bit(&mut mdl.is_rep[r_ctx], 0);
+                MolCm4Models::encode_len_cm4(
+                    &mut mdl.len_choice,
+                    &mut mdl.len_low,
+                    &mut mdl.len_mid,
+                    &mut mdl.len_high,
+                    &mut mdl.len_ultra,
+                    &mut rc,
+                    pos_ctx,
+                    3,
+                    best_len,
+                );
+                let len_ctx = (best_len - 3).min(7);
+                mdl.encode_dist(&mut rc, len_ctx, (best_off - 1) as u32);
+                reps[5] = reps[4];
+                reps[4] = reps[3];
+                reps[3] = reps[2];
+                reps[2] = reps[1];
+                reps[1] = reps[0];
+                reps[0] = best_off;
+                state = if state < 7 { 7 } else { 10 };
+                let step_end = pos + best_len;
+                let fast_skip = best_len >= 48;
+                let start_p = pos;
+                while pos < step_end {
+                    if !fast_skip || pos < start_p + 6 || pos + 6 >= step_end {
+                        insert_cm4_pos(
+                            s,
+                            pos,
+                            &mut head3,
+                            &mut head4,
+                            &mut prev4,
+                            &mut head6,
+                            &mut prev6,
+                            &mut head8,
+                            &mut prev8,
+                        );
+                    }
+                    let sym = s[pos];
+                    step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, sym);
+                    prev4_b = prev3;
+                    prev3 = prev2;
+                    prev2 = prev1;
+                    prev1 = sym;
+                    pos += 1;
+                }
+            }
+        } else {
+            rc.encode_bit(&mut mdl.is_match[m_ctx], 0);
+            let cls2 = wrt4_byte_class(prev2) & 15;
+            let o1_ctx = ((prev1 as usize) << 4) | cls2;
+            let o2_ctx = ((prev2 as usize) << 8) | (prev1 as usize);
+            let h_o3 = (((prev3 as u32) << 16) | ((prev2 as u32) << 8) | (prev1 as u32))
+                .wrapping_mul(0x9E37_79B1);
+            let o3_ctx = ((h_o3 >> 13) as usize) & 0x7FFFF;
+            let h_o4 = u32::from_le_bytes([prev1, prev2, prev3, prev4_b]).wrapping_mul(0x85EB_CA6B);
+            let o4_ctx = ((h_o4 >> 13) as usize) & 0x7FFFF;
+            let has_word = last_word_h != 0;
+            let wh_mix = last_word_h
+                .wrapping_mul(0x9E37_79B1)
+                ^ prev_word_h.rotate_left(11)
+                ^ ((pend_multi as u32) << 24)
+                ^ ((cls1 as u32) << 7);
+            let word_ctx = ((wh_mix ^ (wh_mix >> 15)) as usize) & 0x3FFFF;
+            let h_sub = (((prev1 as u32) << 16) | ((prev3 as u32) << 8) | (prev4_b as u32))
+                .wrapping_mul(0xC2B2_AE35);
+            let sub1_ctx = ((h_sub >> 15) as usize) & 0x1FFFF;
+
+            let rep_shadow = u8::from(state >= 7 && reps[0] <= pos);
+            let dyn_hit = u8::from(prev1 >= 0x80 || pend_multi > 0);
+            let sub_conf = u8::from(mdl.sub1_acc6[0].unsigned_abs() >= 16);
+            let cm4_addr6 = ((cls1 as u8) & 3)
+                | (dyn_hit << 2)
+                | (u8::from(has_word) << 3)
+                | (sub_conf << 4)
+                | (rep_shadow << 5);
+            let cm4_mode = eval_cm4_wrt4_sub1bit_mix_gate2_lut6(cm4_addr6);
+
+            let sym = s[pos];
+            let mut m = 1usize;
+            let mut matched = state >= 7 && reps[0] <= pos;
+            let mut match_byte = if matched { s[pos - reps[0]] } else { 0 };
+            for b in (0..8).rev() {
+                let bit = (sym >> b) & 1;
+                let top_nib = usize::from(b < 4);
+                let w_cls =
+                    (cls1 << 4) | (top_nib << 3) | ((dyn_hit as usize) << 2) | ((has_word as usize) << 1) | (matched as usize);
+                let sse_ctx = (cls1 << 3) | ((dyn_hit as usize) << 2) | ((matched as usize) << 1) | (has_word as usize);
+                let apm_ctx = (((prev1 as usize) & 15) << 3) | ((7 - b) as usize);
+                let o1_idx = if matched {
+                    let mbit = (match_byte >> 7) & 1;
+                    ((1 + mbit as usize) << 8) + m
+                } else {
+                    m
+                };
+                let (p_q11, stretches, k1, f1, k2, f2) = mdl.predict_cm4_bit(
+                    o1_ctx, o2_ctx, o3_ctx, o4_ctx, word_ctx, sub1_ctx, o1_idx, m, w_cls, sse_ctx,
+                    apm_ctx, cm4_mode,
+                );
+                rc.encode_bit_prob(p_q11, bit);
+                mdl.commit_cm4_bit(
+                    o1_ctx, o2_ctx, o3_ctx, o4_ctx, word_ctx, sub1_ctx, o1_idx, m, w_cls, sse_ctx,
+                    apm_ctx, k1, f1, k2, f2, p_q11, stretches, bit,
+                );
+                if matched {
+                    let mbit = (match_byte >> 7) & 1;
+                    match_byte <<= 1;
+                    if mbit != bit {
+                        matched = false;
+                    }
+                }
+                m = (m << 1) | (bit as usize);
+            }
+
+            state = match state {
+                0..=3 => 0,
+                4..=9 => state - 3,
+                _ => state - 6,
+            };
+            insert_cm4_pos(
+                s,
+                pos,
+                &mut head3,
+                &mut head4,
+                &mut prev4,
+                &mut head6,
+                &mut prev6,
+                &mut head8,
+                &mut prev8,
+            );
+            step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, sym);
+            prev4_b = prev3;
+            prev3 = prev2;
+            prev2 = prev1;
+            prev1 = sym;
+            pos += 1;
+        }
+    }
+    (rc.finish(), skip_bytes)
+}
+
+fn decode_cm4_wrt4_block(
+    payload: &[u8],
+    wrt_len: usize,
+    mdl: &mut MolCm4Models,
+) -> Result<Vec<u8>, &'static str> {
+    if wrt_len == 0 {
+        return Ok(Vec::new());
+    }
+    let mut wrt_out = Vec::with_capacity(wrt_len);
+    let mut rc = RangeDecoder::new(payload);
+
+    let mut reps: [usize; 6] = [1, 1, 1, 1, 1, 1];
+    let mut state: usize = 0;
+    let mut prev1: u8 = 0;
+    let mut prev2: u8 = 0;
+    let mut prev3: u8 = 0;
+    let mut prev4_b: u8 = 0;
+    let mut cur_tok_acc: u32 = 0;
+    let mut last_word_h: u32 = 0;
+    let mut prev_word_h: u32 = 0;
+    let mut pend_multi: u8 = 0;
+
+    while wrt_out.len() < wrt_len {
+        let pos = wrt_out.len();
+        let cls1 = wrt4_byte_class(prev1) & 15;
+        let m_ctx = ((state & 15) << 6) | (cls1 << 2) | (pos & 3);
+        let pos_ctx = cls1;
+
+        if rc.decode_bit(&mut mdl.is_match[m_ctx]) == 1 {
+            let r_ctx = ((state & 15) << 2) | (cls1 & 3);
+            if rc.decode_bit(&mut mdl.is_rep[r_ctx]) == 1 {
+                let mut is_short1 = false;
+                if rc.decode_bit(&mut mdl.is_rep0[r_ctx]) == 0 {
+                    let sr_ctx = ((state & 15) << 4) | cls1;
+                    if rc.decode_bit(&mut mdl.is_rep0_short1[sr_ctx]) == 0 {
+                        is_short1 = true;
+                    }
+                } else {
+                    let rep_idx = if rc.decode_bit(&mut mdl.is_rep1[r_ctx]) == 0 {
+                        1
+                    } else if rc.decode_bit(&mut mdl.is_rep2[r_ctx]) == 0 {
+                        2
+                    } else if rc.decode_bit(&mut mdl.is_rep3[r_ctx]) == 0 {
+                        3
+                    } else if rc.decode_bit(&mut mdl.is_rep4[r_ctx]) == 0 {
+                        4
+                    } else {
+                        5
+                    };
+                    promote_rep6(&mut reps, rep_idx);
+                }
+                if is_short1 {
+                    let off = reps[0];
+                    if off == 0 || off > wrt_out.len() {
+                        return Err("Corrupt short-rep offset in MLT4 decode");
+                    }
+                    let b = wrt_out[wrt_out.len() - off];
+                    wrt_out.push(b);
+                    state = if state < 7 { 9 } else { 11 };
+                    step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, b);
+                    prev4_b = prev3;
+                    prev3 = prev2;
+                    prev2 = prev1;
+                    prev1 = b;
+                } else {
+                    let len = MolCm4Models::decode_len_cm4(
+                        &mut mdl.rep_len_choice,
+                        &mut mdl.rep_len_low,
+                        &mut mdl.rep_len_mid,
+                        &mut mdl.rep_len_high,
+                        &mut mdl.rep_len_ultra,
+                        &mut rc,
+                        pos_ctx,
+                        2,
+                    );
+                    state = if state < 7 { 8 } else { 11 };
+                    let off = reps[0];
+                    if off == 0 || off > wrt_out.len() {
+                        return Err("Corrupt rep offset in MLT4 decode");
+                    }
+                    let copy_len = len.min(wrt_len - wrt_out.len());
+                    for _ in 0..copy_len {
+                        let b = wrt_out[wrt_out.len() - off];
+                        wrt_out.push(b);
+                        step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, b);
+                        prev4_b = prev3;
+                        prev3 = prev2;
+                        prev2 = prev1;
+                        prev1 = b;
+                    }
+                }
+            } else {
+                let len = MolCm4Models::decode_len_cm4(
+                    &mut mdl.len_choice,
+                    &mut mdl.len_low,
+                    &mut mdl.len_mid,
+                    &mut mdl.len_high,
+                    &mut mdl.len_ultra,
+                    &mut rc,
+                    pos_ctx,
+                    3,
+                );
+                let len_ctx = (len - 3).min(7);
+                let off = (mdl.decode_dist(&mut rc, len_ctx) as usize) + 1;
+                reps[5] = reps[4];
+                reps[4] = reps[3];
+                reps[3] = reps[2];
+                reps[2] = reps[1];
+                reps[1] = reps[0];
+                reps[0] = off;
+                state = if state < 7 { 7 } else { 10 };
+                if off == 0 || off > wrt_out.len() {
+                    return Err("Corrupt match offset in MLT4 decode");
+                }
+                let copy_len = len.min(wrt_len - wrt_out.len());
+                for _ in 0..copy_len {
+                    let b = wrt_out[wrt_out.len() - off];
+                    wrt_out.push(b);
+                    step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, b);
+                    prev4_b = prev3;
+                    prev3 = prev2;
+                    prev2 = prev1;
+                    prev1 = b;
+                }
+            }
+        } else {
+            let cls2 = wrt4_byte_class(prev2) & 15;
+            let o1_ctx = ((prev1 as usize) << 4) | cls2;
+            let o2_ctx = ((prev2 as usize) << 8) | (prev1 as usize);
+            let h_o3 = (((prev3 as u32) << 16) | ((prev2 as u32) << 8) | (prev1 as u32))
+                .wrapping_mul(0x9E37_79B1);
+            let o3_ctx = ((h_o3 >> 13) as usize) & 0x7FFFF;
+            let h_o4 = u32::from_le_bytes([prev1, prev2, prev3, prev4_b]).wrapping_mul(0x85EB_CA6B);
+            let o4_ctx = ((h_o4 >> 13) as usize) & 0x7FFFF;
+            let has_word = last_word_h != 0;
+            let wh_mix = last_word_h
+                .wrapping_mul(0x9E37_79B1)
+                ^ prev_word_h.rotate_left(11)
+                ^ ((pend_multi as u32) << 24)
+                ^ ((cls1 as u32) << 7);
+            let word_ctx = ((wh_mix ^ (wh_mix >> 15)) as usize) & 0x3FFFF;
+            let h_sub = (((prev1 as u32) << 16) | ((prev3 as u32) << 8) | (prev4_b as u32))
+                .wrapping_mul(0xC2B2_AE35);
+            let sub1_ctx = ((h_sub >> 15) as usize) & 0x1FFFF;
+
+            let rep_shadow = u8::from(state >= 7 && reps[0] <= pos);
+            let dyn_hit = u8::from(prev1 >= 0x80 || pend_multi > 0);
+            let sub_conf = u8::from(mdl.sub1_acc6[0].unsigned_abs() >= 16);
+            let cm4_addr6 = ((cls1 as u8) & 3)
+                | (dyn_hit << 2)
+                | (u8::from(has_word) << 3)
+                | (sub_conf << 4)
+                | (rep_shadow << 5);
+            let cm4_mode = eval_cm4_wrt4_sub1bit_mix_gate2_lut6(cm4_addr6);
+
+            let mut m = 1usize;
+            let mut matched = state >= 7 && reps[0] <= pos;
+            let mut match_byte = if matched { wrt_out[pos - reps[0]] } else { 0 };
+            for b in (0..8).rev() {
+                let top_nib = usize::from(b < 4);
+                let w_cls =
+                    (cls1 << 4) | (top_nib << 3) | ((dyn_hit as usize) << 2) | ((has_word as usize) << 1) | (matched as usize);
+                let sse_ctx = (cls1 << 3) | ((dyn_hit as usize) << 2) | ((matched as usize) << 1) | (has_word as usize);
+                let apm_ctx = (((prev1 as usize) & 15) << 3) | ((7 - b) as usize);
+                let o1_idx = if matched {
+                    let mbit = (match_byte >> 7) & 1;
+                    ((1 + mbit as usize) << 8) + m
+                } else {
+                    m
+                };
+                let (p_q11, stretches, k1, f1, k2, f2) = mdl.predict_cm4_bit(
+                    o1_ctx, o2_ctx, o3_ctx, o4_ctx, word_ctx, sub1_ctx, o1_idx, m, w_cls, sse_ctx,
+                    apm_ctx, cm4_mode,
+                );
+                let bit = rc.decode_bit_prob(p_q11);
+                mdl.commit_cm4_bit(
+                    o1_ctx, o2_ctx, o3_ctx, o4_ctx, word_ctx, sub1_ctx, o1_idx, m, w_cls, sse_ctx,
+                    apm_ctx, k1, f1, k2, f2, p_q11, stretches, bit,
+                );
+                if matched {
+                    let mbit = (match_byte >> 7) & 1;
+                    match_byte <<= 1;
+                    if mbit != bit {
+                        matched = false;
+                    }
+                }
+                m = (m << 1) | (bit as usize);
+            }
+            let sym = (m - 0x100) as u8;
+            wrt_out.push(sym);
+            state = match state {
+                0..=3 => 0,
+                4..=9 => state - 3,
+                _ => state - 6,
+            };
+            step_cm4_word_ctx(&mut cur_tok_acc, &mut last_word_h, &mut prev_word_h, &mut pend_multi, sym);
+            prev4_b = prev3;
+            prev3 = prev2;
+            prev2 = prev1;
+            prev1 = sym;
+        }
+    }
+    Ok(wrt_out)
+}
+
+pub fn compress_mol_ltcb_cm4_slice(raw_src: &[u8]) -> (Vec<u8>, CompressStats) {
+    let t0 = Instant::now();
+    let mut mdl = MolCm4Models::new();
+    let total_raw = raw_src.len();
+    let num_blocks = if total_raw == 0 {
+        0
+    } else {
+        (total_raw + CM4_RAW_BLOCK_CAP - 1) / CM4_RAW_BLOCK_CAP
+    };
+    let mut archive = Vec::with_capacity((total_raw / 4) + 64);
+    archive.extend_from_slice(&MAGIC_CM4);
+    archive.extend_from_slice(&(total_raw as u64).to_le_bytes());
+    archive.extend_from_slice(&(num_blocks as u32).to_le_bytes());
+
+    let mut rung0_skip_bytes = 0usize;
+    for chunk in raw_src.chunks(CM4_RAW_BLOCK_CAP) {
+        let dict = Wrt4Dict::build_from_segment(chunk);
+        let dict_bytes = dict.serialize_front_coded();
+        let (wrt_vec, wrt_hits) = encode_wrt4_dynamic(chunk, &dict);
+        let (payload, lz_skips) = encode_cm4_wrt4_block(&wrt_vec, &mut mdl);
+        rung0_skip_bytes += wrt_hits.max(lz_skips);
+        archive.extend_from_slice(&(chunk.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&(wrt_vec.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&(dict_bytes.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&dict_bytes);
+        archive.extend_from_slice(&payload);
+    }
+    let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
+    let compressed_bytes = archive.len();
+    (
+        archive,
+        CompressStats {
+            raw_bytes: total_raw,
+            compressed_bytes,
+            rung0_skip_bytes,
+            elapsed_ms,
+        },
+    )
+}
+
+pub fn compress_mol_ltcb_cm4_file(
+    path: &PathBuf,
+    max_bytes: Option<usize>,
+) -> (Vec<u8>, CompressStats, String) {
+    let t0 = Instant::now();
+    let meta_len = fs::metadata(path).expect("Failed to stat --input").len() as usize;
+    let target_len = match max_bytes {
+        Some(m) if m < meta_len => m,
+        _ => meta_len,
+    };
+    let mut mdl = MolCm4Models::new();
+    let num_blocks = if target_len == 0 {
+        0
+    } else {
+        (target_len + CM4_RAW_BLOCK_CAP - 1) / CM4_RAW_BLOCK_CAP
+    };
+    let mut archive = Vec::with_capacity((target_len / 5) + 64);
+    archive.extend_from_slice(&MAGIC_CM4);
+    archive.extend_from_slice(&(target_len as u64).to_le_bytes());
+    archive.extend_from_slice(&(num_blocks as u32).to_le_bytes());
+
+    let mut f = File::open(path).expect("Failed to open --input");
+    let mut raw_hasher = StreamingSha256::new();
+    let mut remaining = target_len;
+    let mut chunk_buf = Vec::with_capacity(target_len.min(CM4_RAW_BLOCK_CAP));
+    let mut rung0_skip_bytes = 0usize;
+
+    while remaining > 0 {
+        let want = remaining.min(CM4_RAW_BLOCK_CAP);
+        chunk_buf.resize(want, 0);
+        f.read_exact(&mut chunk_buf).expect("Failed to read input chunk");
+        raw_hasher.update(&chunk_buf);
+        let dict = Wrt4Dict::build_from_segment(&chunk_buf);
+        let dict_bytes = dict.serialize_front_coded();
+        let (wrt_vec, wrt_hits) = encode_wrt4_dynamic(&chunk_buf, &dict);
+        let (payload, lz_skips) = encode_cm4_wrt4_block(&wrt_vec, &mut mdl);
+        rung0_skip_bytes += wrt_hits.max(lz_skips);
+        archive.extend_from_slice(&(want as u32).to_le_bytes());
+        archive.extend_from_slice(&(wrt_vec.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&(dict_bytes.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+        archive.extend_from_slice(&dict_bytes);
+        archive.extend_from_slice(&payload);
+        remaining -= want;
+    }
+
+    let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
+    let compressed_bytes = archive.len();
+    (
+        archive,
+        CompressStats {
+            raw_bytes: target_len,
+            compressed_bytes,
+            rung0_skip_bytes,
+            elapsed_ms,
+        },
+        raw_hasher.finalize_hex(),
+    )
+}
+
+pub fn decompress_mol_ltcb_cm4_streaming_sha256(
+    archive: &[u8],
+    mut collect_out: Option<&mut Vec<u8>>,
+) -> Result<(usize, String, f64), &'static str> {
+    let t0 = Instant::now();
+    if archive.len() < 16 || archive[0..4] != MAGIC_CM4 {
+        return Err("Invalid MLT4 archive header");
+    }
+    let total_raw = u64::from_le_bytes(archive[4..12].try_into().unwrap()) as usize;
+    let num_blocks = u32::from_le_bytes(archive[12..16].try_into().unwrap()) as usize;
+    let mut mdl = MolCm4Models::new();
+    let mut dec_hasher = StreamingSha256::new();
+    let mut cursor = 16usize;
+    let mut decoded_total = 0usize;
+
+    for _ in 0..num_blocks {
+        if cursor + 16 > archive.len() {
+            return Err("Truncated MLT4 block header");
+        }
+        let blk_raw_len = u32::from_le_bytes(archive[cursor..cursor + 4].try_into().unwrap()) as usize;
+        let blk_wrt_len =
+            u32::from_le_bytes(archive[cursor + 4..cursor + 8].try_into().unwrap()) as usize;
+        let blk_dict_len =
+            u32::from_le_bytes(archive[cursor + 8..cursor + 12].try_into().unwrap()) as usize;
+        let blk_pay_len =
+            u32::from_le_bytes(archive[cursor + 12..cursor + 16].try_into().unwrap()) as usize;
+        cursor += 16;
+        if cursor + blk_dict_len + blk_pay_len > archive.len() {
+            return Err("Truncated MLT4 block payload");
+        }
+        let dict = Wrt4Dict::deserialize_front_coded(&archive[cursor..cursor + blk_dict_len])?;
+        cursor += blk_dict_len;
+        let wrt_dec =
+            decode_cm4_wrt4_block(&archive[cursor..cursor + blk_pay_len], blk_wrt_len, &mut mdl)?;
+        cursor += blk_pay_len;
+        let raw_blk = decode_wrt4_dynamic(&wrt_dec, &dict, blk_raw_len)?;
+        if raw_blk.len() != blk_raw_len {
+            return Err("MLT4 block raw length mismatch");
+        }
+        dec_hasher.update(&raw_blk);
+        if let Some(ref mut dst) = collect_out {
+            dst.extend_from_slice(&raw_blk);
+        }
+        decoded_total += raw_blk.len();
+    }
+    if decoded_total != total_raw {
+        return Err("MLT4 total raw length mismatch");
+    }
+    Ok((
+        decoded_total,
+        dec_hasher.finalize_hex(),
+        t0.elapsed().as_secs_f64() * 1000.0,
+    ))
+}
+
+pub fn decompress_mol_ltcb_cm4_to_vec(archive: &[u8]) -> Result<(Vec<u8>, f64), &'static str> {
+    if archive.len() < 16 {
+        return Err("Invalid MLT4 archive");
+    }
+    let total_raw = u64::from_le_bytes(archive[4..12].try_into().unwrap()) as usize;
+    let mut out = Vec::with_capacity(total_raw);
+    let (_n, _sha, ms) = decompress_mol_ltcb_cm4_streaming_sha256(archive, Some(&mut out))?;
+    Ok((out, ms))
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.iter().any(|a| a == "--self-test") {
@@ -3811,6 +5791,7 @@ fn main() {
     let mut out_json: Option<PathBuf> = None;
     let mut use_cm2 = false;
     let mut use_cm3 = false;
+    let mut use_cm4 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -3820,6 +5801,10 @@ fn main() {
             }
             "--cm3" => {
                 use_cm3 = true;
+                i += 1;
+            }
+            "--cm4" => {
+                use_cm4 = true;
                 i += 1;
             }
             "--input" => {
@@ -3840,7 +5825,15 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm3 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm4 {
+        let (arc, st, raw_sha) = compress_mol_ltcb_cm4_file(&inp, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            decompress_mol_ltcb_cm4_streaming_sha256(&arc, None).expect("Lossless MLT4 decode failed");
+        (raw_sha, st, arc_sha, dec_sha, dec_ms, "MLT4_WRT4_Sub1Bit_StateSMix4")
+    } else if use_cm3 {
         let (arc, st, raw_sha) = compress_mol_ltcb_cm3_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();
         arc_hasher.update(&arc);

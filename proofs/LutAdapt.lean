@@ -19,3 +19,4 @@ import LutAdapt.RustMagnitudeMcpFreeToken
 import LutAdapt.LtcbCompression
 import LutAdapt.LtcbCm2OnlineTtt
 import LutAdapt.LtcbCm3Arc3Supermajority
+import LutAdapt.LtcbCm4Nrf52Arc3ThreeQuarters
