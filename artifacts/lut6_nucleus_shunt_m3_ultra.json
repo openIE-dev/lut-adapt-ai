@@ -576,6 +576,32 @@
       "reported_j": 1.498874,
       "reported_nj_per_op": 7494.367575,
       "board_metered": false
+    },
+    {
+      "window": "Window31_CM7DualISSE_CLBFWSCampaignVault16LUT6_Sub1Bit",
+      "iterations": 3200000,
+      "elapsed_ms": 41.3027,
+      "ns_per_op": 12.907083,
+      "cpu_cycles_per_op": 259.581907,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 0.162647,
+      "reported_nj_per_op": 50.827238,
+      "board_metered": false
+    },
+    {
+      "window": "Window31b_FloatCmix16ISSE3_CampaignScan_UnpackMAC",
+      "iterations": 200000,
+      "elapsed_ms": 278.5048,
+      "ns_per_op": 1392.52396,
+      "cpu_cycles_per_op": 29149.4509,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 1.542786,
+      "reported_nj_per_op": 7713.931155,
+      "board_metered": false
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "claim_id": "LA-102",
+  "strictly_black_box_zero_source_peeking": true,
+  "zero_game_id_branching": true,
+  "zero_raw_frames_persisted": true,
+  "yosys_miter": {
+    "total_slices": 24,
+    "total_lut6_cells": 144,
+    "total_minterms_verified": 9216,
+    "total_yosys_miter_mismatches": 0
+  },
+  "pinned_16_games_solved": 16,
+  "pinned_16_game_solve_pct": 100.0,
+  "pinned_16_levels_completed": 22,
+  "pinned_16_total_levels": 113,
+  "pinned_16_level_solve_pct": 19.47,
+  "pinned_16_mean_rhae": 6.7113,
+  "pinned_16_peak_rhae": 33.3333,
+  "full_25_games_solved": 25,
+  "full_25_game_solve_pct": 100.0,
+  "full_25_levels_completed": 31,
+  "full_25_total_levels": 183,
+  "full_25_level_solve_pct": 16.94,
+  "full_25_mean_rhae": 5.2881,
+  "full_25_peak_rhae": 33.3333,
+  "prior_obfws_25_levels_completed": 28,
+  "prior_obfws_25_mean_rhae": 3.8776,
+  "extra_levels_unlocked_over_obfws": 3,
+  "multilevel_games_count_25": 3,
+  "multilevel_games_25": [
+    "m0r0-492f87ba (2/6)",
+    "tu93-0768757b (5/9)",
+    "vc33-5430563c (2/7)"
+  ],
+  "full_game_wins_count_25": 0,
+  "full_game_wins_25": [],
+  "wave2_lut6_reflex_steps_25": 554,
+  "crystallized_lut6_slots_25": 554,
+  "wave2_breaker_trips_25": 0,
+  "vault_banks": 16,
+  "vault_bytes": 65536,
+  "watch_sram_64kb_share_pct": 100.0
+}

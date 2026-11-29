@@ -1,6 +1,6 @@
 {
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-  "total_kernel_checked_theorems": 186,
+  "total_kernel_checked_theorems": 194,
   "module_theorem_counts": {
     "Cascade": 7,
     "BenesCopy": 7,
@@ -25,10 +25,11 @@
     "LtcbCm3Arc3Supermajority": 8,
     "LtcbCm4Nrf52Arc3ThreeQuarters": 8,
     "LtcbCm5Arc3Complete16Waios11": 8,
-    "LtcbCm6Arc3Complete25Waios16": 8
+    "LtcbCm6Arc3Complete25Waios16": 8,
+    "LtcbCm7Arc3CampaignWaios20": 8
   },
   "purely_constructive_zero_axiom_theorems": 23,
-  "choice_free_theorems": 127,
+  "choice_free_theorems": 132,
   "ofReduceBool_native_decide_count": 0,
   "opaque_declaration_count": 0,
   "nested_inductive_count": 0,
@@ -45,14 +46,14 @@
     "leanchecker --paranoid",
     "Lean v4.36.0 (default)"
   ],
-  "con_leche_verified_declarations": 59387,
-  "con_ron_verified_declarations": 59387,
-  "lean4lean_verified_declarations": 59389,
+  "con_leche_verified_declarations": 59447,
+  "con_ron_verified_declarations": 59447,
+  "lean4lean_verified_declarations": 59449,
   "paranoid_sandbox_mode": "trusted_local_repo_no_bwrap_on_darwin",
-  "clean_lake_build_ms": 3203.13,
-  "clean_lake_build_reported_j": 3.1858,
-  "paranoid_6kernel_check_ms": 184877.74,
-  "paranoid_6kernel_check_reported_j": 35674.3723,
+  "clean_lake_build_ms": 9776.64,
+  "clean_lake_build_reported_j": 276.6731,
+  "paranoid_6kernel_check_ms": 462770.72,
+  "paranoid_6kernel_check_reported_j": 13342.3502,
   "source_sha256": {
     "proofs/LutAdapt/ApexHarnessWalls.lean": "8b08043bd6579a20b824455a102cd37a98d172c0dba16d6d0a01a9c4ca0d0476",
     "proofs/LutAdapt/BenesCopy.lean": "be951544bddaa2ea1dc639bc735044e2b62848c7f377014650846e593ce92694",
@@ -69,6 +70,7 @@
     "proofs/LutAdapt/LtcbCm4Nrf52Arc3ThreeQuarters.lean": "43f7be262101c07209c07e213d2423844800f506483e3764c1d31400fb7ebe47",
     "proofs/LutAdapt/LtcbCm5Arc3Complete16Waios11.lean": "eb88722f7d702dc8dfb0058c85742895150430f035b8456ce8e1ded09d8341cd",
     "proofs/LutAdapt/LtcbCm6Arc3Complete25Waios16.lean": "9d6faea9a174c532e2bfb66ad1dcaea2d69e634f3d612f52c2a52b35355dac5a",
+    "proofs/LutAdapt/LtcbCm7Arc3CampaignWaios20.lean": "ae599839b983fe69cd1af0fc43daf9fade7b2975b44bde10e112a672393b8b58",
     "proofs/LutAdapt/LtcbCompression.lean": "b035cbd9338be1b7ee5b77c6e41c4b2d3246e358fa33241c9ee38d9df1cff4b5",
     "proofs/LutAdapt/MagnitudeTieredEngram.lean": "8693330a2ecffe807cf4d88a859573deaef055616b192770ed67c56af38ca948",
     "proofs/LutAdapt/NucleusCodon.lean": "386526a9974b185fbebb835ab0f275ac0da180440bbbaf6c8ed775ceafee9208",
@@ -78,7 +80,7 @@
     "proofs/LutAdapt/TernaryHadamardArc.lean": "80cc5af79fbbd43313084e2086169b11076db19cbc62a3b293f745a3e77fe561",
     "proofs/LutAdapt/TernaryTmac.lean": "44517793934c641a6caffc667e8a88b5ccc362a8babcd990ee8ef0023b497d3e",
     "proofs/LutAdapt/WearableLastExam.lean": "932dd0ac863627b8861563dd45051e40eed1fa5beb31778b9cae2ddf691be887",
-    "proofs/LutAdapt.lean": "3b64d2b109f511a29f75920328e31cb90aef23d61628866c3840b5c902b889ff"
+    "proofs/LutAdapt.lean": "0e21f52caa01c908ece4664d3e7c3964eb097dfaac054aaad42b19503f7ee6b3"
   },
   "measured_j": null,
   "board_metered": false

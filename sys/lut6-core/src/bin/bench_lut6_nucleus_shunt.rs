@@ -2125,8 +2125,109 @@ fn main() {
         },
     );
 
+    // Phase 51: Window 31 (Dual-Chained ISSE256 CM7 + CL-BFWS Campaign VAULT16 LUT6) vs Window 31b (Float Cmix16 + 3-Stage ISSE + Scan)
+    let mut isse1_st31: u8 = 3;
+    let mut isse2_st31: u8 = 5;
+    let mut isse_wp31: [i16; 4] = [256, 0, 256, 0];
+    let mut cm7_acc6: [i16; 6] = [10, -8, 20, -16, 5, -4];
+    let w31_iters = jb_iters * 4;
+    let w31 = measure_window(
+        "Window31_CM7DualISSE_CLBFWSCampaignVault16LUT6_Sub1Bit",
+        w31_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            let mut ep = 0u8;
+            for step in 0..w31_iters {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let cm7_addr = if (step & 15) == 0 {
+                    0b01_1001u8
+                } else if (step & 3) == 0 {
+                    0b10_1000u8
+                } else {
+                    0b00_0100u8
+                };
+                let cl_addr = if (step & 7) == 0 {
+                    0b00_1100u8
+                } else {
+                    0b01_0001u8
+                };
+                let (r_v16, cm7_m, cl_m, pq11, flp6) =
+                    lut6_core::cm7_arc3_waios20::eval_window31_cm7_isse2_clbfws_vault16_lut6(
+                        (step & 0x3F) as u8,
+                        if (step & 127) == 63 { 5 } else { 0 },
+                        ep,
+                        cm7_addr,
+                        cl_addr,
+                        &mut isse1_st31,
+                        &mut isse2_st31,
+                        &mut isse_wp31,
+                        (((step & 7) as i16) - 4) * 4,
+                        &mut cm7_acc6,
+                        black_box(&vault16_banks),
+                        black_box(&vault16_certs),
+                        black_box(&jb6_acts),
+                        black_box(&jb6_v),
+                        black_box(&jb6_u),
+                        &mut out,
+                    );
+                if let lut6_core::cm6_arc3_waios16::Vault16BankOutcome::CertifiedAction {
+                    action_id,
+                    bank_id,
+                    next_epoch,
+                } = r_v16
+                {
+                    ep = next_epoch & 15;
+                    acc ^= ((action_id ^ bank_id ^ cm7_m ^ cl_m ^ flp6) as i32)
+                        ^ (pq11 as i32)
+                        ^ out[0]
+                        ^ out[63];
+                }
+            }
+            black_box(acc);
+        },
+    );
+
+    let probs16: [f32; 16] = [
+        0.72, 0.68, 0.77, 0.81, 0.84, 0.79, 0.86, 0.64, 0.88, 0.91, 0.94, 0.75, 0.83, 0.89, 0.71,
+        0.85,
+    ];
+    let mut mix_w16: [f32; 16] = [0.0625; 16];
+    let mut isse_w6_f: [f32; 6] = [1.0, 0.0, 1.0, 0.0, 1.0, 0.0];
+    let w31b = measure_window(
+        "Window31b_FloatCmix16ISSE3_CampaignScan_UnpackMAC",
+        jb_iters / 4,
+        &shunts,
+        &rapl,
+        || {
+            let mut out = [0i32; 64];
+            let mut acc = 0i32;
+            for step in 0..(jb_iters / 4) {
+                jb6_acts[0] = ((step & 31) as i16) - 15;
+                let b_obs = if (step & 1) == 0 { 1.0f32 } else { 0.0f32 };
+                let tag = lut6_core::cm7_arc3_waios20::eval_window31b_float_cmix16_isse2_campaign_scan_littlebit2(
+                    black_box(&probs16),
+                    &mut mix_w16,
+                    &mut isse_w6_f,
+                    &mut apm_tbl64,
+                    black_box(b_obs),
+                    black_box(&opt_prev),
+                    black_box(&opt_curr),
+                    black_box(&jb6_acts),
+                    black_box(&jb6_v),
+                    black_box(&jb6_u),
+                    &mut out,
+                );
+                acc ^= (tag as i32) ^ out[0] ^ out[63];
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

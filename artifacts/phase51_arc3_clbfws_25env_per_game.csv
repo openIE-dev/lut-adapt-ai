@@ -1,0 +1,51 @@
+agent_kind,system,game_id,modality,in_pinned16,total_levels,levels_completed,full_game_win,total_actions,official_rhae_score,lut6_reflex_steps,crystallized_lut6_slots,breaker_trips,elapsed_ms
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",tu93-0768757b,keyboard,True,9,5,False,19068,33.3333,0,93,0,13554.617
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,False,7791,0.0119,0,5,0,3337.726
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",ls20-9607627b,keyboard,True,7,1,False,9785,0.0014,0,13,0,5794.135
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",lp85-305b61c3,click_only,True,8,1,False,3159,0.0007,0,5,0,4552.816
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",vc33-5430563c,click_only,True,7,2,False,5397,8.2144,0,16,0,2788.09
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",ft09-0d8bbf25,click_only,True,6,1,False,5384,0.0073,0,14,0,2156.503
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",sb26-7fbdac44,click_modal,True,8,1,False,4075,0.0007,0,9,0,5733.943
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",tr87-cd924810,keyboard,True,6,1,False,8876,1.753,0,31,0,18849.448
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,False,12427,0.0002,0,14,0,6512.687
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,False,9220,0.0023,0,11,0,10963.099
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",su15-1944f8ab,click_modal,True,9,1,False,3213,0.0009,0,18,0,4579.812
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",sk48-d8078629,keyboard_click,True,8,1,False,5470,0.0085,0,28,0,9086.141
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",m0r0-492f87ba,keyboard_click,True,6,2,False,12367,10.9559,0,41,0,7551.027
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",r11l-495a7899,click_only,True,6,1,False,5339,0.0019,0,7,0,15606.812
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",sc25-635fd71a,keyboard_click,True,6,1,False,8848,0.0136,0,20,0,5325.622
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",s5i5-18d95033,click_only,True,8,1,False,5378,0.0009,0,13,0,4054.693
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",ar25-0c556536,keyboard_click,False,8,1,False,5633,0.0024,0,55,0,5450.566
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",bp35-0a0ad940,keyboard_click,False,9,1,False,12323,0.0004,0,26,0,29204.437
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,False,7073,0.0034,0,20,0,7163.547
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",g50t-5849a774,keyboard,False,7,1,False,5294,0.2232,0,27,0,2951.495
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,False,4422,0.0015,0,8,0,4232.229
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",re86-8af5384d,keyboard,False,8,1,False,12779,0.0001,0,33,0,9842.139
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",sp80-589a99af,keyboard_click,False,6,1,False,9182,0.006,0,4,0,4130.949
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",tn36-ef4dde99,click_only,False,7,1,False,5352,0.003,0,9,0,10597.984
+apex_clbfws_cold,"Phase 51 OpenIE-Apex CL-BFWS(R,M) Multi-Level Campaign Progression Wave 1 (Ours)",wa30-ee6fef47,keyboard,False,9,1,False,9841,0.0104,0,34,0,3410.475
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tu93-0768757b,keyboard,True,9,5,False,93,33.3333,93,93,0,31.955
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",cd82-fb555c5d,keyboard_click,True,6,1,False,5,4.7619,5,5,0,2.484
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ls20-9607627b,keyboard,True,7,1,False,13,3.5714,13,13,0,16.16
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",lp85-305b61c3,click_only,True,8,1,False,5,2.7778,5,5,0,5.46
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",vc33-5430563c,click_only,True,7,2,False,16,10.7143,16,16,0,6.905
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ft09-0d8bbf25,click_only,True,6,1,False,14,4.7619,14,14,0,3.501
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sb26-7fbdac44,click_modal,True,8,1,False,9,2.7778,9,9,0,8.449
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tr87-cd924810,keyboard,True,6,1,False,31,4.7619,31,31,0,15.817
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,1,False,14,4.7619,14,14,0,2.737
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ka59-38d34dbb,keyboard_click,True,7,1,False,11,3.5714,11,11,0,6.409
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",su15-1944f8ab,click_modal,True,9,1,False,18,2.2222,18,18,0,5.485
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sk48-d8078629,keyboard_click,True,8,1,False,28,2.7778,28,28,0,11.557
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",m0r0-492f87ba,keyboard_click,True,6,2,False,41,14.2857,41,41,0,9.733
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",r11l-495a7899,click_only,True,6,1,False,7,4.7619,7,7,0,6.434
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sc25-635fd71a,keyboard_click,True,6,1,False,20,4.7619,20,20,0,7.932
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",s5i5-18d95033,click_only,True,8,1,False,13,2.7778,13,13,0,5.718
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ar25-0c556536,keyboard_click,False,8,1,False,55,0.9403,55,55,0,10.326
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",bp35-0a0ad940,keyboard_click,False,9,1,False,26,1.4497,26,26,0,29.549
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",dc22-fdcac232,keyboard_click,False,6,1,False,20,4.7619,20,20,0,11.423
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",g50t-5849a774,keyboard,False,7,1,False,27,3.5714,27,27,0,14.836
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",lf52-271a04aa,keyboard_click,False,10,1,False,8,1.8182,8,8,0,7.944
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",re86-8af5384d,keyboard,False,8,1,False,33,1.7243,33,33,0,8.187
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sp80-589a99af,keyboard_click,False,6,1,False,4,4.7619,4,4,0,2.847
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tn36-ef4dde99,click_only,False,7,1,False,9,3.5714,9,9,0,15.057
+apex_clbfws_lut6_wave2,"Phase 51 OpenIE-Apex CL-BFWS(R,M) -> Multi-Level Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",wa30-ee6fef47,keyboard,False,9,1,False,34,2.2222,34,34,0,5.285
