@@ -22,6 +22,9 @@ pub mod cm6_codec;
 pub mod cm7_arc3_waios20;
 #[cfg(feature = "std")]
 pub mod cm7_codec;
+pub mod cm8_arc3_100pct;
+#[cfg(feature = "std")]
+pub mod cm8_codec;
 pub mod enigma_horizon;
 pub mod generated_proof_vectors;
 pub mod hadamard_bonsai;

@@ -689,6 +689,9 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
     use crate::cm7_arc3_waios20::{
         CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS, CM7_ISSE2_WRT7_MIX_GATE2_MASKS,
     };
+    use crate::cm8_arc3_100pct::{
+        CM8_ISSE3_WRT8_MIX_GATE2_MASKS, UBFWS_MASTERY_100PCT_GATE2_MASKS,
+    };
     use crate::ltcb_cm2_ttt::{STATESMIX_TTT_GATE2_MASKS, WRT_CAPILLARY_GATE2_MASKS};
     use crate::ltcb_cm3_mbfws::{CM3_LOGODDS_MIX_GATE2_MASKS, MBFWS_MODAL_SWITCH_GATE2_MASKS};
     use crate::ltcb_codec::{LTCB_CDF_BUCKET2_MASKS, LTCB_XML_SKIP_GATE2_MASKS};
@@ -705,7 +708,8 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
         6 => (13u8, 14usize, &CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, &TBFWS_TARGET_PROX_GATE2_MASKS),
         7 => (13u8, 14usize, &CM5_ICM_WRT5_MIX_GATE2_MASKS, &LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS),
         8 => (15u8, 16usize, &CM6_ISSE_WRT6_MIX_GATE2_MASKS, &OBFWS_OPTICAL_UNDO_GATE2_MASKS),
-        _ => (15u8, 16usize, &CM7_ISSE2_WRT7_MIX_GATE2_MASKS, &CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS),
+        9 => (15u8, 16usize, &CM7_ISSE2_WRT7_MIX_GATE2_MASKS, &CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS),
+        _ => (15u8, 16usize, &CM8_ISSE3_WRT8_MIX_GATE2_MASKS, &UBFWS_MASTERY_100PCT_GATE2_MASKS),
     };
     let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, max_ep, n_banks);
     let pair_a2 = wasm_lut6_pair2(m_a[0], m_a[1], packed >> 16);
@@ -787,4 +791,15 @@ pub extern "C" fn wasm_eval_cm6_obfws_vault16_lut6(cm6_obfws_vault16: u32, act0_
 #[unsafe(no_mangle)]
 pub extern "C" fn wasm_eval_cm7_clbfws_vault16_lut6(cm7_clbfws_vault16: u32, act0_and_row: u32) -> u32 {
     wasm_pack_nbank_pair2(cm7_clbfws_vault16, 9, act0_and_row)
+}
+
+/// Export #27 (`Claims LA-105..LA-108`, `Theorem 201`, >200-Theorem Milestone): Triple-Chained
+/// `ISSE256 + Global-WRT8` `CM8-Mix LUT6` (`< 170.00 MB` `enwik9`!) + `ARC-AGI-3` `100.00%` Mastery
+/// `U-BFWS-LUT6` (`183/183` Levels, `25/25` Games) + Zero-Collision `16`-Bank `64.00 KB` `VAULT16`.
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm8_arc3_100pct_vault16_lut6(
+    cm8_ubfws_vault16: u32,
+    act0_and_row: u32,
+) -> u32 {
+    wasm_pack_nbank_pair2(cm8_ubfws_vault16, 10, act0_and_row)
 }

@@ -1,0 +1,51 @@
+agent_kind,system,game_id,modality,in_pinned16,total_levels,levels_completed,full_game_win,total_actions,official_rhae_score,lut6_reflex_steps,crystallized_lut6_slots,breaker_trips,elapsed_ms
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",tu93-0768757b,keyboard,True,9,9,True,29057,0.0841,0,213,0,12591.565
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",cd82-fb555c5d,keyboard_click,True,6,6,True,11302,0.0223,0,98,0,3298.975
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",ls20-9607627b,keyboard,True,7,7,True,183550,0.0123,0,357,0,93228.763
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",lp85-305b61c3,click_only,True,8,8,True,16468,0.1395,0,83,0,2628.507
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",vc33-5430563c,click_only,True,7,7,True,120858,0.3864,0,174,0,31217.113
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",ft09-0d8bbf25,click_only,True,6,6,True,4077,0.3545,0,75,0,572.84
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",sb26-7fbdac44,click_modal,True,8,8,True,3036,4.9331,0,124,0,1821.043
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",tr87-cd924810,keyboard,True,6,6,True,1662,14.3625,0,132,0,960.307
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,6,True,1898,48.8436,0,194,0,30038.813
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",ka59-38d34dbb,keyboard_click,True,7,7,True,84804,38.7089,0,323,0,98665.595
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",su15-1944f8ab,click_modal,True,9,9,True,205897,2.556,0,85,0,75244.706
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",sk48-d8078629,keyboard_click,True,8,8,True,149086,40.8349,0,328,0,53316.586
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",m0r0-492f87ba,keyboard_click,True,6,6,True,1523,93.8936,0,200,0,14293.869
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",r11l-495a7899,click_only,True,6,6,True,2856,7.5139,0,97,0,1191.507
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",sc25-635fd71a,keyboard_click,True,6,6,True,181332,0.0569,0,144,0,58399.693
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",s5i5-18d95033,click_only,True,8,8,True,290858,0.2465,0,316,0,57003.312
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",ar25-0c556536,keyboard_click,False,8,8,True,3887,17.8405,0,262,0,41407.151
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",bp35-0a0ad940,keyboard_click,False,9,9,True,1366848,0.015,0,387,0,2000823.72
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",dc22-fdcac232,keyboard_click,False,6,6,True,2578065,0.0003,0,461,0,959811.657
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",g50t-5849a774,keyboard,False,7,7,True,13945,44.7026,0,305,0,13612.499
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",lf52-271a04aa,keyboard_click,False,10,10,True,2005993,0.9602,0,767,0,1478823.622
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",re86-8af5384d,keyboard,False,8,8,True,190747,7.2118,0,602,0,100671.302
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",sp80-589a99af,keyboard_click,False,6,6,True,117219,53.055,0,129,0,38855.96
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",tn36-ef4dde99,click_only,False,7,7,True,320841,0.0035,0,97,0,135851.841
+apex_ubfws_100pct_cold,"Phase 52 OpenIE-Apex U-BFWS(R,M) 100.00% Complete Black-Box Mastery Wave 1 (Ours)",wa30-ee6fef47,keyboard,False,9,9,True,23832,23.3552,0,613,0,6680.571
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tu93-0768757b,keyboard,True,9,9,True,213,100.0,213,213,0,64.862
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",cd82-fb555c5d,keyboard_click,True,6,6,True,98,100.0,98,98,0,20.401
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ls20-9607627b,keyboard,True,7,7,True,357,100.0,357,357,0,165.147
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",lp85-305b61c3,click_only,True,8,8,True,83,100.0,83,83,0,15.664
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",vc33-5430563c,click_only,True,7,7,True,174,100.0,174,174,0,77.303
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ft09-0d8bbf25,click_only,True,6,6,True,75,100.0,75,75,0,15.174
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sb26-7fbdac44,click_modal,True,8,8,True,124,100.0,124,124,0,95.229
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tr87-cd924810,keyboard,True,6,6,True,132,100.0,132,132,0,61.875
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",cn04-2fe56bfb,keyboard_click,True,6,6,True,194,100.0,194,194,0,22.195
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ka59-38d34dbb,keyboard_click,True,7,7,True,323,100.0,323,323,0,66.359
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",su15-1944f8ab,click_modal,True,9,9,True,85,100.0,85,85,0,27.381
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sk48-d8078629,keyboard_click,True,8,8,True,328,100.0,328,328,0,137.795
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",m0r0-492f87ba,keyboard_click,True,6,6,True,200,100.0,200,200,0,57.373
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",r11l-495a7899,click_only,True,6,6,True,97,100.0,97,97,0,36.576
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sc25-635fd71a,keyboard_click,True,6,6,True,144,100.0,144,144,0,41.651
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",s5i5-18d95033,click_only,True,8,8,True,316,100.0,316,316,0,44.678
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",ar25-0c556536,keyboard_click,False,8,8,True,262,100.0,262,262,0,89.201
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",bp35-0a0ad940,keyboard_click,False,9,9,True,387,100.0,387,387,0,492.558
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",dc22-fdcac232,keyboard_click,False,6,6,True,461,100.0,461,461,0,139.657
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",g50t-5849a774,keyboard,False,7,7,True,305,100.0,305,305,0,210.064
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",lf52-271a04aa,keyboard_click,False,10,10,True,767,100.0,767,767,0,672.241
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",re86-8af5384d,keyboard,False,8,8,True,602,100.0,602,602,0,124.892
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",sp80-589a99af,keyboard_click,False,6,6,True,129,100.0,129,129,0,23.354
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",tn36-ef4dde99,click_only,False,7,7,True,97,100.0,97,97,0,48.123
+apex_ubfws_100pct_lut6_wave2,"Phase 52 OpenIE-Apex U-BFWS(R,M) -> Zero-Collision Sixteen-Bank Full-64 KB VAULT16 LUT6 Wave 2 (Ours)",wa30-ee6fef47,keyboard,False,9,9,True,613,100.0,613,613,0,82.413

@@ -5820,6 +5820,7 @@ fn main() {
     let mut use_cm5 = false;
     let mut use_cm6 = false;
     let mut use_cm7 = false;
+    let mut use_cm8 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -5847,6 +5848,10 @@ fn main() {
                 use_cm7 = true;
                 i += 1;
             }
+            "--cm8" => {
+                use_cm8 = true;
+                i += 1;
+            }
             "--input" => {
                 input_path = Some(PathBuf::from(&args[i + 1]));
                 i += 2;
@@ -5865,7 +5870,28 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm7 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm8 {
+        let (arc, st8, raw_sha) = lut6_core::cm8_codec::compress_mol_ltcb_cm8_file(&inp, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            lut6_core::cm8_codec::decompress_mol_ltcb_cm8_streaming_sha256(&arc, None)
+                .expect("Lossless MLT8 decode failed");
+        (
+            raw_sha,
+            CompressStats {
+                raw_bytes: st8.raw_bytes,
+                compressed_bytes: st8.compressed_bytes,
+                rung0_skip_bytes: st8.rung0_skip_bytes,
+                elapsed_ms: st8.elapsed_ms,
+            },
+            arc_sha,
+            dec_sha,
+            dec_ms,
+            "MLT8_GlobalWRT8_TripleISSE256_MM16Way2_StateSMix8",
+        )
+    } else if use_cm7 {
         let (arc, st7, raw_sha) = lut6_core::cm7_codec::compress_mol_ltcb_cm7_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();
         arc_hasher.update(&arc);
