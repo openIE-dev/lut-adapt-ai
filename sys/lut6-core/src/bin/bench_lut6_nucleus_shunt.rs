@@ -2286,8 +2286,66 @@ fn main() {
         },
     );
 
+    let w33_iters = jb_iters * 16;
+    let w33b_iters = jb_iters / 8;
+    let w33 = measure_window(
+        "Window33_CM9PentaISSE_SEUBFWSD4Vault16LUT6_Sub1Bit",
+        w33_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w33_iters {
+                let cm9_addr = ((step & 0x3F) as u8) ^ 0x25;
+                let se_addr = if (step & 7) == 0 {
+                    3u8 | (1u8 << 3) | (1u8 << 4)
+                } else {
+                    1u8 | (1u8 << 2)
+                };
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm9_arc3_d4_waios28::eval_window33_step(
+                    black_box(&w32_vault_words),
+                    black_box((step as u64).wrapping_mul(0x94D0_49BB_1331_11EBu64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm9_addr),
+                    black_box(se_addr),
+                    black_box(true),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
+    let w33b = measure_window(
+        "Window33b_Unpruned8xD4x16BankScan_PentaISSE256_Ref",
+        w33b_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w33b_iters {
+                let cm9_addr = ((step & 0x3F) as u8) ^ 0x25;
+                let se_addr = 3u8 | (1u8 << 3) | (1u8 << 4);
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm9_arc3_d4_waios28::eval_window33_step(
+                    black_box(&w32_vault_words),
+                    black_box((step as u64).wrapping_mul(0x94D0_49BB_1331_11EBu64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm9_addr),
+                    black_box(se_addr),
+                    black_box(false),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b, w33, w33b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

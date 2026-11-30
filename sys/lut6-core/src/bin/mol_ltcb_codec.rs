@@ -5821,6 +5821,7 @@ fn main() {
     let mut use_cm6 = false;
     let mut use_cm7 = false;
     let mut use_cm8 = false;
+    let mut use_cm9 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -5852,6 +5853,10 @@ fn main() {
                 use_cm8 = true;
                 i += 1;
             }
+            "--cm9" => {
+                use_cm9 = true;
+                i += 1;
+            }
             "--input" => {
                 input_path = Some(PathBuf::from(&args[i + 1]));
                 i += 2;
@@ -5870,7 +5875,28 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm8 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm9 {
+        let (arc, st9, raw_sha) = lut6_core::cm9_codec::compress_mol_ltcb_cm9_file(&inp, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            lut6_core::cm9_codec::decompress_mol_ltcb_cm9_streaming_sha256(&arc, None)
+                .expect("Lossless MLT9 decode failed");
+        (
+            raw_sha,
+            CompressStats {
+                raw_bytes: st9.raw_bytes,
+                compressed_bytes: st9.compressed_bytes,
+                rung0_skip_bytes: st9.rung0_skip_bytes,
+                elapsed_ms: st9.elapsed_ms,
+            },
+            arc_sha,
+            dec_sha,
+            dec_ms,
+            "MLT9_SpaceWRT9_PentaISSE256_MM32Agree_StateSMix9",
+        )
+    } else if use_cm8 {
         let (arc, st8, raw_sha) = lut6_core::cm8_codec::compress_mol_ltcb_cm8_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();
         arc_hasher.update(&arc);

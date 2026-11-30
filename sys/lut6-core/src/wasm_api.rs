@@ -676,42 +676,69 @@ fn wasm_lut6_pair2(m0: u64, m1: u64, sh: u32) -> u32 {
     (((m0 >> s) & 1) as u32) | ((((m1 >> s) & 1) as u32) << 1)
 }
 
+static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 12] = [
+    [
+        crate::cbfws_term_math::CYBENCH_TERM_GUARD2_MASKS,
+        crate::cbfws_term_math::SCICODE_MATH_SHIELD2_MASKS,
+    ],
+    [
+        crate::tiered_engram::TIERED_RESIDENCY2_MASKS,
+        crate::tiered_engram::ENGRAM_GATE2_MASKS,
+    ],
+    [
+        crate::mag_mcp_freetoken::MCPMARK_COW_GUARD2_MASKS,
+        crate::mag_mcp_freetoken::BA_AIRMOL_COSCHED2_MASKS,
+    ],
+    [
+        crate::ltcb_codec::LTCB_XML_SKIP_GATE2_MASKS,
+        crate::ltcb_codec::LTCB_CDF_BUCKET2_MASKS,
+    ],
+    [
+        crate::ltcb_cm2_ttt::WRT_CAPILLARY_GATE2_MASKS,
+        crate::ltcb_cm2_ttt::STATESMIX_TTT_GATE2_MASKS,
+    ],
+    [
+        crate::ltcb_cm3_mbfws::CM3_LOGODDS_MIX_GATE2_MASKS,
+        crate::ltcb_cm3_mbfws::MBFWS_MODAL_SWITCH_GATE2_MASKS,
+    ],
+    [
+        crate::cm4_nrf52_tbfws::CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS,
+        crate::cm4_nrf52_tbfws::TBFWS_TARGET_PROX_GATE2_MASKS,
+    ],
+    [
+        crate::cm5_arc3_waios11::CM5_ICM_WRT5_MIX_GATE2_MASKS,
+        crate::cm5_arc3_waios11::LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS,
+    ],
+    [
+        crate::cm6_arc3_waios16::CM6_ISSE_WRT6_MIX_GATE2_MASKS,
+        crate::cm6_arc3_waios16::OBFWS_OPTICAL_UNDO_GATE2_MASKS,
+    ],
+    [
+        crate::cm7_arc3_waios20::CM7_ISSE2_WRT7_MIX_GATE2_MASKS,
+        crate::cm7_arc3_waios20::CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS,
+    ],
+    [
+        crate::cm8_arc3_100pct::CM8_ISSE3_WRT8_MIX_GATE2_MASKS,
+        crate::cm8_arc3_100pct::UBFWS_MASTERY_100PCT_GATE2_MASKS,
+    ],
+    [
+        crate::cm9_arc3_d4_waios28::CM9_ISSE5_WRT9_MIX_GATE2_MASKS,
+        crate::cm9_arc3_d4_waios28::SE_UBFWS_D4_EQUIVARIANT_GATE2_MASKS,
+    ],
+];
+
 #[inline(never)]
 fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
-    use crate::cbfws_term_math::{CYBENCH_TERM_GUARD2_MASKS, SCICODE_MATH_SHIELD2_MASKS};
-    use crate::cm4_nrf52_tbfws::{CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, TBFWS_TARGET_PROX_GATE2_MASKS};
-    use crate::cm5_arc3_waios11::{
-        CM5_ICM_WRT5_MIX_GATE2_MASKS, LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS,
+    let idx = (which as usize).min(11);
+    let n_banks = if idx < 2 {
+        12usize
+    } else if idx < 8 {
+        14usize
+    } else {
+        16usize
     };
-    use crate::cm6_arc3_waios16::{
-        CM6_ISSE_WRT6_MIX_GATE2_MASKS, OBFWS_OPTICAL_UNDO_GATE2_MASKS,
-    };
-    use crate::cm7_arc3_waios20::{
-        CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS, CM7_ISSE2_WRT7_MIX_GATE2_MASKS,
-    };
-    use crate::cm8_arc3_100pct::{
-        CM8_ISSE3_WRT8_MIX_GATE2_MASKS, UBFWS_MASTERY_100PCT_GATE2_MASKS,
-    };
-    use crate::ltcb_cm2_ttt::{STATESMIX_TTT_GATE2_MASKS, WRT_CAPILLARY_GATE2_MASKS};
-    use crate::ltcb_cm3_mbfws::{CM3_LOGODDS_MIX_GATE2_MASKS, MBFWS_MODAL_SWITCH_GATE2_MASKS};
-    use crate::ltcb_codec::{LTCB_CDF_BUCKET2_MASKS, LTCB_XML_SKIP_GATE2_MASKS};
-    use crate::mag_mcp_freetoken::{BA_AIRMOL_COSCHED2_MASKS, MCPMARK_COW_GUARD2_MASKS};
-    use crate::tiered_engram::{ENGRAM_GATE2_MASKS, TIERED_RESIDENCY2_MASKS};
-
-    let (max_ep, n_banks, m_a, m_b) = match which {
-        0 => (11u8, 12usize, &CYBENCH_TERM_GUARD2_MASKS, &SCICODE_MATH_SHIELD2_MASKS),
-        1 => (11u8, 12usize, &TIERED_RESIDENCY2_MASKS, &ENGRAM_GATE2_MASKS),
-        2 => (13u8, 14usize, &MCPMARK_COW_GUARD2_MASKS, &BA_AIRMOL_COSCHED2_MASKS),
-        3 => (13u8, 14usize, &LTCB_XML_SKIP_GATE2_MASKS, &LTCB_CDF_BUCKET2_MASKS),
-        4 => (13u8, 14usize, &WRT_CAPILLARY_GATE2_MASKS, &STATESMIX_TTT_GATE2_MASKS),
-        5 => (13u8, 14usize, &CM3_LOGODDS_MIX_GATE2_MASKS, &MBFWS_MODAL_SWITCH_GATE2_MASKS),
-        6 => (13u8, 14usize, &CM4_WRT4_SUB1BIT_MIX_GATE2_MASKS, &TBFWS_TARGET_PROX_GATE2_MASKS),
-        7 => (13u8, 14usize, &CM5_ICM_WRT5_MIX_GATE2_MASKS, &LBFWS_TEMPORAL_LANDMARK_GATE2_MASKS),
-        8 => (15u8, 16usize, &CM6_ISSE_WRT6_MIX_GATE2_MASKS, &OBFWS_OPTICAL_UNDO_GATE2_MASKS),
-        9 => (15u8, 16usize, &CM7_ISSE2_WRT7_MIX_GATE2_MASKS, &CLBFWS_CAMPAIGN_TRANSFER_GATE2_MASKS),
-        _ => (15u8, 16usize, &CM8_ISSE3_WRT8_MIX_GATE2_MASKS, &UBFWS_MASTERY_100PCT_GATE2_MASKS),
-    };
-    let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, max_ep, n_banks);
+    let [m_a, m_b] = WASM_NBANK_MASKS[idx];
+    let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, (n_banks - 1) as u8, n_banks);
     let pair_a2 = wasm_lut6_pair2(m_a[0], m_a[1], packed >> 16);
     let pair_b2 = wasm_lut6_pair2(m_b[0], m_b[1], packed >> 22);
     let jb16 = wasm_shared_joulebit6_elem(act0_and_row);
@@ -802,4 +829,30 @@ pub extern "C" fn wasm_eval_cm8_arc3_100pct_vault16_lut6(
     act0_and_row: u32,
 ) -> u32 {
     wasm_pack_nbank_pair2(cm8_ubfws_vault16, 10, act0_and_row)
+}
+
+/// Export #28 (`Claims LA-109..LA-112`, `Theorem 209`): Penta-Chained `ISSE256 + Space-Preserving WRT9`
+/// `CM9-Mix LUT6` (`< 165.00 MB` `enwik9`!) + `ARC-AGI-3` `D4 × S15` Equivariant `SE-UBFWS-LUT6`
+/// (`1,464 / 1,464 = 100.00%` Shifted Levels, `200 / 200` `WIN`s) + `D4-Equivariant-Action-Router LUT6`
+/// (packing `d4_eq_act2 = (eval_d4_equivariant_action3_lut6(d4_inv(g3), raw_act3) - 1) & 3` when `act0_and_row >> 24 != 0`).
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm9_se_ubfws_d4_vault16_lut6(
+    cm9_d4_vault16: u32,
+    act0_and_row: u32,
+) -> u32 {
+    let base = wasm_pack_nbank_pair2(cm9_d4_vault16, 11, act0_and_row);
+    let d4_ctl = act0_and_row >> 24;
+    if d4_ctl == 0 {
+        base
+    } else {
+        let g3 = (d4_ctl & 7) as u8;
+        let raw_act = (((d4_ctl >> 3) & 7) as u8).clamp(1, 4);
+        let eq_act2 = (crate::cm9_arc3_d4_waios28::eval_d4_equivariant_action3_lut6(
+            crate::cm9_arc3_d4_waios28::d4_inv(g3),
+            raw_act,
+        )
+        .wrapping_sub(1)
+            & 3) as u32;
+        (base & !(3u32 << 16)) | (eq_act2 << 16)
+    }
 }

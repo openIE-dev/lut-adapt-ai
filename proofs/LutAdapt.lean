@@ -24,3 +24,4 @@ import LutAdapt.LtcbCm5Arc3Complete16Waios11
 import LutAdapt.LtcbCm6Arc3Complete25Waios16
 import LutAdapt.LtcbCm7Arc3CampaignWaios20
 import LutAdapt.LtcbCm8Arc3Mastery100Pct
+import LutAdapt.LtcbCm9Arc3EquivarianceWaios28

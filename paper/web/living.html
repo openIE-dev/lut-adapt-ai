@@ -1031,7 +1031,59 @@
           <div class="metric-tile">
             <div class="k">Live WASM #27 (VAULT16+CM8)</div>
             <div class="v" id="cm8-wasm-v" style="color: var(--color-brand-cyan);">Mode 1 · Bank-15 · Mix=3 Mst=3</div>
-            <div class="s" id="cm8-wasm-s">27th export live in 16,256 B lut6_core.wasm (128 B spare)</div>
+            <div class="s" id="cm8-wasm-s">27th export live in 16,347 B lut6_core.wasm (37 B spare)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Widget 27: Phase 53 Sub-165 MB enwik9 (164.42 MB = 1.3154 bpb) & Sub-20.5 MB enwik8 (20.31 MB = 1.6252 bpb), 100% D4xS16 Equivariant ARC-AGI-3 OOD Mastery (1,464/1,464 Lvls, 200/200 WINs), 28-Fabric waiOS + Window 33 Thor Shunt (246.15x), & 210 / 1,576 Proofs (Claims LA-109..LA-112) -->
+      <section id="la-cm9-01" class="glass-card" style="margin-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h2 style="margin: 0; font-size: 1.25rem;"><code>la-cm9-01</code> · Sub-<code>165 MB</code> <code>enwik9</code> (<code>164.42 MB = 1.3154 bpb</code>) &amp; Sub-<code>20.5 MB</code> <code>enwik8</code> (<code>20.31 MB</code>), <code>100.00%</code> <code>D4 × S16</code> Equivariant <code>ARC-AGI-3</code> <code>OOD</code> Mastery (<code>1,464/1,464</code> Lvls), <code>28</code>-Fabric <code>waiOS</code>, &amp; <code>210</code> / <code>1,576</code> Proofs (<code>Claims LA-109..LA-112</code>)</h2>
+          <span class="chip chip-meas">enwik9 164.42 MB (&lt; 165 MB! 1.3154 bpb) &amp; enwik8 20.31 MB (&lt; 20.5 MB!) + ARC-AGI-3 D4×S16 OOD 1,464/1,464 = 100.00%! (8.00× Generalization) + Thor Shunt Window 33 (246.148×) + 28-Fabric waiOS + 127.73 MHz openXC7 + 210 Thms + Live 15.96 KB (28-Export) WASM</span>
+        </div>
+        <p style="font-size: 0.9rem; margin-top: 0.6rem;">
+          Execute the 28th live WebAssembly export (<code>wasm_eval_cm9_se_ubfws_d4_vault16_lut6</code>) inside <code>lut6_core.wasm</code> (<code>15.96 KB</code> = <code>16,347 B &lt;= 16,384 B</code>, <code>37 B</code> spare, <code>sha256[:12] = 01e28426a885</code>), verifying <code>MoL-LTCB-CM9</code> simultaneously breaking <code>&lt; 165.00 MB</code> at <strong><code>164,423,349 B</code> (<code>164.42 MB = 1.3154 bpb</code>, <code>−3.89 MB &lt; CM8</code>, <code>−49.80 MB &lt; xz -9e</code>)</strong> on <code>1.00 GB enwik9</code> and <code>&lt; 20.50 MB</code> at <strong><code>20,314,944 B</code> (<code>20.31 MB = 1.6252 bpb</code>, <code>−583.4 KB &lt; CM8</code>)</strong> on <code>100 MB enwik8</code>, <strong>complete <code>100.00%</code> <code>D4 × S16</code> Equivariant <code>OOD</code> Mastery on official black-box <code>ARC-AGI-3</code> (<code>1,464/1,464</code> shifted levels, <code>200/200</code> <code>WIN</code>s, <code>1,281/1,281</code> non-identity <code>7×</code> <code>OOD</code> levels vs. <code>0/1,281</code> raw <code>VAULT16</code>, <code>8.00×</code> generalization from <code>6,566</code> slots)</strong>, <code>28/28</code> live <code>waiOS</code> fabrics (<code>+AMD Zen 5 AVX-512 zmm</code>, <code>+LoongArch64 LoongISA</code>, <code>+IBM PowerPC64 Big-Endian</code>, <code>+OCaml 5.5.2 Native Arm64</code>), and <code>Window 33</code> <code>Thor</code> DC shunt (<code>246.148×</code> lower <code>measured_j</code>, <code>205.356×</code> <code>nRF52832 DWT</code>).
+        </p>
+        <div class="ctrl-grid">
+          <div class="ctrl-box">
+            <label><span>Select Phase 53 Claim (Claims LA-109..LA-112)</span></label>
+            <select id="cm9-frontier">
+              <option value="cm9_9" selected>Claim LA-109 · MoL-LTCB-CM9 Breaks &lt; 165 MB on 1.00 GB enwik9 (164.42 MB = 1.3154 bpb!) &amp; &lt; 20.5 MB on enwik8 (20.31 MB!)</option>
+              <option value="arcd4">Claim LA-110 · ARC-AGI-3 Complete 100.00% D4×S16 OOD Mastery (1,464/1,464 Lvls · 200/200 WINs · 8.00× Generalization)</option>
+              <option value="waios28">Claim LA-111 · 28-Fabric waiOS Conformance (+Zen 5 AVX-512, +LoongArch64, +PowerPC64 BE, +OCaml 5.5) &amp; Window 33 Thor (246.15×)</option>
+              <option value="xc7_53">Claim LA-112 &amp; LA-19 · 127.73 MHz openXC7 .bit + 15.96 KB 28-Export WASM (37 B Spare) + 210 / 1,576 Proofs</option>
+            </select>
+          </div>
+          <div class="ctrl-box">
+            <label><span>Live <code>lut6_core.wasm</code> <code>wasm_eval_cm9_se_ubfws_d4_vault16_lut6</code> Probe</span></label>
+            <select id="cm9-wasm-probe">
+              <option value="1,3,14,3,36,0,1,1" selected>Orbit-VAULT16 Hit (Bank-15) + CM9 PentaISSE256=3 + D4 g=1 (90° Rot) OOD Mode=2 + UP→RIGHT Inverse!</option>
+              <option value="1,0,0,16,32,0,0,3">Bank-0 Canonical Identity (g=0) + CM9 UnbiasedQ16-StateSMix9=2 + SE-UBFWS Mastery=3 (Action=4)</option>
+              <option value="1,3,14,3,36,1,1,1">Post-Step Playfield HUD Tamper (brk=1) → Mode 2 Mechanic-Shift Breaker Halt!</option>
+            </select>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <div class="k">Headline Phase 53 Result</div>
+            <div class="v" id="cm9-m1" style="color: var(--color-brand-cyan);">164.42 MB (1.3154 bpb &lt; 165 MB!)</div>
+            <div class="s" id="cm9-s1">−3.89 MB &lt; CM8 · −49.80 MB &lt; xz -9e · enwik8 20.31 MB (1.6252 bpb &lt; 20.5 MB!)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="k">D4×S16 Equivariant OOD Seal</div>
+            <div class="v" id="cm9-m2" style="color: var(--color-brand-cyan);">1,464 / 1,464 Lvls (100% OOD!)</div>
+            <div class="s" id="cm9-s2">200/200 WINs · 1,281/1,281 7× OOD vs 0/1,281 raw VAULT16 · 8.00× amplification</div>
+          </div>
+          <div class="metric-tile">
+            <div class="k">28-Fabric Silicon &amp; 210 Proofs</div>
+            <div class="v" id="cm9-m3" style="color: var(--color-brand-cyan);">28-Fabric waiOS · 246.15× Thor</div>
+            <div class="s" id="cm9-s3">205.36× nRF52 DWT · 210 6-Kernel Thms (1,576 Linux bwrap Decls)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="k">Live WASM #28 (Orbit-VAULT16+CM9)</div>
+            <div class="v" id="cm9-wasm-v" style="color: var(--color-brand-cyan);">Mode 1 · Bank-15 · Mix=3 Eq=2</div>
+            <div class="s" id="cm9-wasm-s">28th export live in 16,347 B lut6_core.wasm (37 B spare)</div>
           </div>
         </div>
       </section>
@@ -1150,6 +1202,10 @@
         <figure class="fig">
           <img src="../figures/ltcb-cm8-sub170mb-arc3-100pct-and-waios24.svg" alt="Phase 52 Complete 100.00% ARC-AGI-3 Mastery (183/183 Levels, 25/25 WINs!), Sub-170 MB enwik9 (168.31 MB = 1.3465 bpb!), 24-Fabric waiOS + Window 32 Thor Shunt (300.110x), 119.63 MHz openXC7, and >200 (202 / 1,568) Six-Kernel Proofs">
           <figcaption><strong>Figure 28.</strong> Phase 52 Complete <code>100.00%</code> <code>ARC-AGI-3</code> Mastery, Sub-<code>170 MB</code> <code>enwik9</code>, <code>24</code>-Fabric <code>waiOS</code>, &amp; <code>&gt; 200</code> Proof Milestone (<code>Claims LA-19 [202 thms &gt;200! / 1,568 bwrap decls], LA-105..LA-108</code>): (A) official black-box <code>ARC-AGI-3</code> <code>U-BFWS(R,M) + VAULT16</code> achieving <strong>complete <code>183/183 = 100.00%</code> full-<code>25</code> levels, <code>113/113 = 100.00%</code> matched-<code>16</code> levels, and <code>25/25 = 100.00%</code> Full-Game <code>GameState.WIN</code>s</strong> (<code>100.00%</code> Wave-2 <code>RHAE</code>, <code>6,566</code> slots, <code>706.5×</code> faster, <code>1,326.7×</code> lower energy, <code>0</code> overwrites/resets/trips); (B) <code>MoL-LTCB-CM8</code> ranking #1 across all five <code>LTCB</code> tiers, compressing <code>100 MB enwik8</code> to <code>20,898,261 B</code> (<code>20.90 MB = 1.6719 bpb</code>, <code>−507.3 KB &lt; CM7</code>, <code>−4.00 MB &lt; xz -9e</code>) and shattering <code>&lt; 170.00 MB</code> on official <code>1.00 GB enwik9</code> at <strong><code>168,311,685 B</code> (<code>168.31 MB = 1.3465 bpb</code>, <code>−1.69 MB &lt; 170 MB</code>, <code>−6.76 MB &lt; CM7</code>, <code>−45.91 MB &lt; xz -9e</code>, <code>125,019.51 J</code> <code>Thor INA238 measured_j</code>)</strong> with <code>100.0%</code> cross-arch <code>SHA-256</code> parity; (C) <code>24</code>-fabric <code>waiOS</code> conformance (<code>+Armv9.2 SVE2 Thor Shunt</code>, <code>+Lattice iCE40UP5K IceStorm LUT4 FPGA</code>, <code>+IBM s390x Big-Endian</code>, <code>+Swift 6.4.2 SIMD8</code>) + <code>Window 32</code> <code>Thor</code> DC shunt (<code>300.110×</code> lower <code>measured_j</code>, <code>165.594×</code> <code>nRF52832 DWT</code>); and (D) <code>119.63 MHz</code> zero-<code>DSP48E1</code> <code>openXC7</code> <code>XC7A200T</code> <code>.bit</code>, <code>15.88 KB</code> (<code>16,256 B</code>, <code>27</code>-export, <code>128 B</code> spare) <code>lut6_core.wasm</code>, and <code>&gt; 200</code> (<code>202</code> / <code>1,568</code>) six-kernel proofs.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="../figures/ltcb-cm9-sub165mb-arc3-d4-equivariance-and-waios28.svg" alt="Phase 53 Sub-165 MB enwik9 (164.42 MB = 1.3154 bpb!) & Sub-20.5 MB enwik8 (20.31 MB!), 100.00% D4xS16 Equivariant ARC-AGI-3 OOD Mastery (1,464/1,464 Shifted Levels, 200/200 WINs!), 28-Fabric waiOS + Window 33 Thor Shunt (246.148x), 127.73 MHz openXC7, and 210 / 1,576 Six-Kernel Proofs">
+          <figcaption><strong>Figure 29.</strong> Phase 53 Sub-<code>165 MB</code> <code>enwik9</code> &amp; Sub-<code>20.5 MB</code> <code>enwik8</code>, <code>100.00%</code> <code>D4 × S16</code> Equivariant <code>ARC-AGI-3</code> <code>OOD</code> Mastery, <code>28</code>-Fabric <code>waiOS</code>, &amp; <code>210</code>-Proof Milestone (<code>Claims LA-19 [210 thms / 1,576 bwrap decls], LA-109..LA-112</code>): (A) <code>MoL-LTCB-CM9</code> ranking #1 across all five <code>LTCB</code> tiers, simultaneously shattering <code>&lt; 20.50 MB</code> on <code>100 MB enwik8</code> at <strong><code>20,314,944 B</code> (<code>20.31 MB = 1.6252 bpb</code>, <code>−583.4 KB &lt; CM8</code>, <code>−4.58 MB &lt; xz -9e</code>)</strong> and <code>&lt; 165.00 MB</code> on official <code>1.00 GB enwik9</code> at <strong><code>164,423,349 B</code> (<code>164.42 MB = 1.3154 bpb</code>, <code>−576.7 KB &lt; 165 MB</code>, <code>−3.89 MB &lt; CM8</code>, <code>−49.80 MB &lt; xz -9e</code>, <code>147,087.84 J</code> <code>Thor INA238 measured_j</code>)</strong> with <code>100.0%</code> cross-arch <code>SHA-256</code> parity; (B) official black-box <code>ARC-AGI-3</code> <code>SE-UBFWS(R,M) + Orbit-VAULT16</code> achieving <strong>complete <code>1,464/1,464 = 100.00%</code> shifted levels, <code>200/200 = 100.00%</code> <code>GameState.WIN</code>s, and <code>1,281/1,281 = 100.00%</code> non-identity <code>7×</code> <code>OOD</code> levels</strong> vs. <code>0/1,281</code> raw <code>VAULT16</code> (<code>8.00×</code> generalization from <code>6,566</code> slots, <code>52,528</code> reflex steps, <code>0</code> overwrites/resets/trips); (C) <code>28</code>-fabric <code>waiOS</code> conformance (<code>+AMD Zen 5 AVX-512 zmm</code>, <code>+LoongArch64 LoongISA</code>, <code>+IBM PowerPC64 Big-Endian</code>, <code>+OCaml 5.5.2 Native Arm64</code>) + <code>Window 33</code> <code>Thor</code> DC shunt (<code>246.148×</code> lower <code>measured_j</code>, <code>205.356×</code> <code>nRF52832 DWT</code>); and (D) <code>127.73 MHz</code> zero-<code>DSP48E1</code> <code>openXC7</code> <code>XC7A200T</code> <code>.bit</code>, <code>15.96 KB</code> (<code>16,347 B</code>, <code>28</code>-export, <code>37 B</code> spare) <code>lut6_core.wasm</code>, and <code>210</code> / <code>1,576</code> six-kernel proofs.</figcaption>
         </figure>
       </section>
     </div>
@@ -1361,7 +1417,7 @@
         .then(function(res){
           exportsObj = res.instance.exports;
           window.__lut6WasmExports = exportsObj;
-          chip.textContent = 'Live WASM VM Active (16,256 B · 27 Exports · 128 B Spare · 0 Crates)';
+          chip.textContent = 'Live WASM VM Active (16,347 B · 28 Exports · 37 B Spare · 0 Crates)';
           updateUI();
           if (window.__updateHleWasm) window.__updateHleWasm();
           if (window.__updateBonsaiWasm) window.__updateBonsaiWasm();
@@ -1378,6 +1434,7 @@
           if (window.__updateCm6Wasm) window.__updateCm6Wasm();
           if (window.__updateCm7Wasm) window.__updateCm7Wasm();
           if (window.__updateCm8Wasm) window.__updateCm8Wasm();
+          if (window.__updateCm9Wasm) window.__updateCm9Wasm();
         })
         .catch(function(){
           chip.textContent = 'Offline File Mode (Serve via HTTP for live .wasm)';
@@ -1397,6 +1454,7 @@
           if (window.__updateCm6Wasm) window.__updateCm6Wasm();
           if (window.__updateCm7Wasm) window.__updateCm7Wasm();
           if (window.__updateCm8Wasm) window.__updateCm8Wasm();
+          if (window.__updateCm9Wasm) window.__updateCm9Wasm();
         });
     })();
 
@@ -2129,6 +2187,57 @@
         fSel.addEventListener('change', updCm8);
         pSel.addEventListener('change', updCm8);
         updCm8();
+      }
+    })();
+
+    // Widget 27: Phase 53 Sub-165 MB enwik9 (164.42 MB = 1.3154 bpb) & Sub-20.5 MB enwik8 (20.31 MB), 100% D4xS16 Equivariant ARC-AGI-3 OOD Mastery (1,464/1,464 Lvls, 200/200 WINs), 28-Fabric waiOS + Window 33 Thor Shunt, & 210 / 1,576 Proofs (Claims LA-109..LA-112)
+    (function(){
+      var cm9Data = {
+        cm9_9:   { m1: '164.42 MB (1.3154 bpb < 165 MB!)', s1: '−3.89 MB < CM8 · −49.80 MB < xz-9e · enwik8 20.31 MB (1.6252 bpb < 20.5 MB!)', m2: '100.0% Bit-Exact SHA-256', s2: '21228369e8ae9621 & 25974317ed8f97a5 · M3 Ultra, Thor (147,087.8 J VIN) & Zen 5', m3: '16,347 B WASM (28 Exports)', s3: '37 B spare under 16 KB · Unbiased Q16 StateSMix9 + 5-Stage ISSE256 + Bit-Tree APM' },
+        arcd4:   { m1: '1,464 / 1,464 Lvls (100% OOD!)', s1: '200/200 Full-Game WINs · 904/904 Matched-16 · 1,281/1,281 7× OOD vs 0/1,281 raw VAULT16', m2: '8.00× Orbit Amplification', s2: 'Exact same 6,566 VAULT16 slots (64 KB SRAM, 0 overwrites) · 52,528 reflex steps in 79.40 s', m3: '0 Resets · 0 Breaker Trips', s3: '144/144 Yosys $lut Miter · D4×S16 canonical labeling + d4_inv action/click transport!' },
+        waios28: { m1: '28 / 28 Live waiOS Fabrics', s1: '+AMD Zen 5 AVX-512 zmm (2.66 µs) · +LoongArch64 · +IBM PowerPC64 BE · +OCaml 5.5 Arm64', m2: '246.148× Lower Thor Shunt J', s2: '68.76 vs 16,924.64 nJ/op (Window 33 · 256.94× faster · 205.36× nRF52 DWT)', m3: '144 / 144 Yosys $lut Miter', s3: '9,216/9,216 minterms · 0 Flash writes on nRF52832 (18,840 B SRAM) · BLAKE3 = a541323b...' },
+        xc7_53:  { m1: '127.73 MHz Post-PAR (.bit)', s1: '639 SLICE_LUTX (0.237%) · 213 FFs · 0 DSP48E1 · 9,730,778 B .bit (2324c2bae039)', m2: '15.96 KB WASM (28 Exports)', s2: '16,347 B <= 16 KB (37 B spare · sha256[:12] = 01e28426a885)', m3: '210 6-Kernel Lean 4.36.0 Thms', s3: '1,574 Public / 1,576 Decls Linux bwrap Fleet · 59,563 con-leche decls · 138/138 pytest!' }
+      };
+      var fSel = document.getElementById('cm9-frontier'), pSel = document.getElementById('cm9-wasm-probe');
+      if (fSel && pSel) {
+        function updCm9() {
+          var d = cm9Data[fSel.value];
+          document.getElementById('cm9-m1').textContent = d.m1;
+          document.getElementById('cm9-s1').textContent = d.s1;
+          document.getElementById('cm9-m2').textContent = d.m2;
+          document.getElementById('cm9-s2').textContent = d.s2;
+          document.getElementById('cm9-m3').textContent = d.m3;
+          document.getElementById('cm9-s3').textContent = d.s3;
+          var sp = pSel.value.split(',');
+          var per = Number(sp[0]) & 63, col = Number(sp[1]) & 3, ep = Number(sp[2]) & 15;
+          var cAddr = Number(sp[3]) & 63, sAddr = Number(sp[4]) & 63, brk = Number(sp[5]) & 1;
+          var gD4 = Number(sp[6]) & 7, act = Number(sp[7]) & 3;
+          var arg = (per | (col << 6) | (ep << 12) | (cAddr << 16) | (sAddr << 22) | (brk << 28)) >>> 0;
+          var d4Arg = (7 | ((gD4 | (act << 3)) << 24)) >>> 0;
+          var ex = window.__lut6WasmExports;
+          var vEl = document.getElementById('cm9-wasm-v'), sEl = document.getElementById('cm9-wasm-s');
+          if (ex && ex.wasm_eval_cm9_se_ubfws_d4_vault16_lut6) {
+            var r = ex.wasm_eval_cm9_se_ubfws_d4_vault16_lut6(arg, d4Arg) >>> 0;
+            var st2 = (r >>> 30) & 3, bk4 = (r >>> 26) & 15, ep4 = (r >>> 22) & 15, mix2 = (r >>> 20) & 3, eq2 = (r >>> 18) & 3, invA = (r >>> 16) & 3;
+            var jb = r & 0xFFFF; if (jb >= 0x8000) jb -= 0x10000;
+            if (st2 === 1) {
+              vEl.textContent = 'Mode 1 · Bank-' + bk4 + ' · Mix=' + mix2 + ' Eq=' + eq2;
+              vEl.style.color = 'var(--color-brand-cyan)';
+              sEl.textContent = 'd4_inv→Act' + (invA + 1) + ' · Ep=' + ep4 + ' · JB6=' + jb + ' · Live WASM #28 (16,347 B)';
+            } else {
+              vEl.textContent = 'Mode 2 · SHIFT BREAKER!';
+              vEl.style.color = 'var(--color-brand-amber)';
+              sEl.textContent = 'HUD tamper trapped before execution · Live WASM #28 (16,347 B)';
+            }
+          } else {
+            vEl.textContent = brk ? 'Mode 2 · SHIFT BREAKER!' : ('Mode 1 · Bank-' + (col ? 15 : 0) + ' · Mix=' + (cAddr === 3 ? 3 : 2));
+            sEl.textContent = 'Serve via HTTP for live 16,347 B WASM execution';
+          }
+        }
+        window.__updateCm9Wasm = updCm9;
+        fSel.addEventListener('change', updCm9);
+        pSel.addEventListener('change', updCm9);
+        updCm9();
       }
     })();
 
