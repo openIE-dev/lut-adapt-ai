@@ -654,6 +654,32 @@
       "reported_j": 9.189085,
       "reported_nj_per_op": 91890.85,
       "board_metered": false
+    },
+    {
+      "window": "Window34_CM10CascadeLUT_SingularBitKV2B_Vault16LUT6",
+      "iterations": 12800000,
+      "elapsed_ms": 162.4197,
+      "ns_per_op": 12.689037,
+      "cpu_cycles_per_op": null,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 9.564919,
+      "reported_nj_per_op": 747.259297,
+      "board_metered": false
+    },
+    {
+      "window": "Window34b_Unpruned3Stage_FullKV_8xD4_PentaISSE_Ref",
+      "iterations": 100000,
+      "elapsed_ms": 127.6573,
+      "ns_per_op": 1276.57329,
+      "cpu_cycles_per_op": null,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 5.907852,
+      "reported_nj_per_op": 59078.52,
+      "board_metered": false
     }
   ]
 }

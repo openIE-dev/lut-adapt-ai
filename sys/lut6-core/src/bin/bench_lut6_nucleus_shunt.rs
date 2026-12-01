@@ -2344,8 +2344,72 @@ fn main() {
         },
     );
 
+    let mut w34_kv_ring = [0u16; 256];
+    for (idx, kv) in w34_kv_ring.iter_mut().enumerate() {
+        *kv = ((idx as u16).wrapping_mul(0x6D2B)).wrapping_add(0x5A39);
+    }
+    let w34_iters = jb_iters * 16;
+    let w34b_iters = jb_iters / 8;
+    let w34 = measure_window(
+        "Window34_CM10CascadeLUT_SingularBitKV2B_Vault16LUT6",
+        w34_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w34_iters {
+                let cm10_addr = ((step & 0x3F) as u8) ^ 0x31;
+                let cas_addr = if (step & 7) == 0 {
+                    3u8 | (1u8 << 3) | (1u8 << 5)
+                } else {
+                    1u8 | (1u8 << 4)
+                };
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm10_cascadelut_waios32::eval_window34_step(
+                    black_box(&w32_vault_words),
+                    black_box(&w34_kv_ring),
+                    black_box((step as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15u64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm10_addr),
+                    black_box(cas_addr),
+                    black_box(true),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
+    let w34b = measure_window(
+        "Window34b_Unpruned3Stage_FullKV_8xD4_PentaISSE_Ref",
+        w34b_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w34b_iters {
+                let cm10_addr = ((step & 0x3F) as u8) ^ 0x31;
+                let cas_addr = 3u8 | (1u8 << 3) | (1u8 << 5);
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm10_cascadelut_waios32::eval_window34_step(
+                    black_box(&w32_vault_words),
+                    black_box(&w34_kv_ring),
+                    black_box((step as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15u64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm10_addr),
+                    black_box(cas_addr),
+                    black_box(false),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b, w33, w33b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b, w33, w33b, w34, w34b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {

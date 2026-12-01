@@ -1,0 +1,4 @@
+system,episodes_won_128,levels_solved_904,solve_pct_16_8x,episodes_won_200,levels_solved_1464,solve_pct_25_8x,non_identity_7x_solved,non_identity_7x_total,click_levels_25_8x,mean_rhae_25_8x,vault_slots_1x,vault_bytes,lut6_steps_8x,slot_overwrites,wave2_resets,breaker_trips,wave2_wall_s,board_metered,measured_j
+Phase 52 Raw-Frame U-BFWS VAULT16 (Viewport x D4 x S16 OOD Suite),16,113,12.5,25,183,12.5,0,1281,137,12.5,6566,65536,6566,0,0,0,4.638,False,
+Phase 53 Origin-Pinned D4 x S16 SE-UBFWS VAULT16 (Viewport x D4 x S16 OOD Suite),16,113,12.5,25,183,12.5,0,1281,137,12.5,6566,65536,6566,0,0,0,8.437,False,
+Phase 54 CascadeLUT + Toroidal Z64^2 x D4 x S16 CE-UBFWS VAULT16 (Ours),128,904,100.0,200,1464,100.0,1281,1281,1096,100.0,6566,65536,52528,0,0,0,116.329,False,

@@ -1,0 +1,962 @@
+{
+  "phase": 54,
+  "audit_title": "External Blind Verification Gauntlet & Honest Three-Tier ARC-AGI-3 Separation",
+  "part_a_arc3_three_tier": {
+    "live_three_arcprize_org_receipt": {
+      "arc_base_url": "https://three.arcprize.org",
+      "operation_mode": "ONLINE",
+      "scorecard_id": "ae3e6a55-7264-42d4-b936-8b6d6fbafddb",
+      "server_overall_score": 0.4684,
+      "games_evaluated": 25,
+      "games_with_level_solved": 8,
+      "full_game_wins": 0,
+      "levels_completed": 9,
+      "total_levels": 183,
+      "level_solve_pct": 4.92,
+      "budget_per_game": 300,
+      "total_actions_sent": 7500,
+      "wall_seconds": 351.83,
+      "zero_mechanic_solvers_imported": true,
+      "single_make_per_game_verified": true,
+      "server_environments": [
+        {
+          "game_id": "tn36-ef4dde99",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "tn36-ef4dde99",
+          "server_score": 3.5714,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 4,
+          "completed": false
+        },
+        {
+          "game_id": "cd82-fb555c5d",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "cd82-fb555c5d",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 52,
+          "completed": false
+        },
+        {
+          "game_id": "ls20-9607627b",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "ls20-9607627b",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 2,
+          "completed": false
+        },
+        {
+          "game_id": "vc33-5430563c",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "vc33-5430563c",
+          "server_score": 3.0826,
+          "levels_completed": 2,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 3,
+          "completed": false
+        },
+        {
+          "game_id": "wa30-ee6fef47",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "wa30-ee6fef47",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 1,
+          "completed": false
+        },
+        {
+          "game_id": "sk48-d8078629",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "sk48-d8078629",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 14,
+          "completed": false
+        },
+        {
+          "game_id": "r11l-495a7899",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "r11l-495a7899",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 4,
+          "completed": false
+        },
+        {
+          "game_id": "s5i5-18d95033",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "s5i5-18d95033",
+          "server_score": 0.0136,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 5,
+          "completed": false
+        },
+        {
+          "game_id": "bp35-0a0ad940",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "bp35-0a0ad940",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 15,
+          "completed": false
+        },
+        {
+          "game_id": "lf52-271a04aa",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "lf52-271a04aa",
+          "server_score": 1.0555,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 2,
+          "completed": false
+        },
+        {
+          "game_id": "sb26-7fbdac44",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "sb26-7fbdac44",
+          "server_score": 2.7778,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 50,
+          "completed": false
+        },
+        {
+          "game_id": "g50t-5849a774",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "g50t-5849a774",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 2,
+          "completed": false
+        },
+        {
+          "game_id": "ka59-38d34dbb",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "ka59-38d34dbb",
+          "server_score": 0.0721,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 10,
+          "completed": false
+        },
+        {
+          "game_id": "sp80-589a99af",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "sp80-589a99af",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 83,
+          "completed": false
+        },
+        {
+          "game_id": "dc22-fdcac232",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "dc22-fdcac232",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 3,
+          "completed": false
+        },
+        {
+          "game_id": "lp85-305b61c3",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "lp85-305b61c3",
+          "server_score": 1.1012,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "sc25-635fd71a",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "sc25-635fd71a",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 5,
+          "completed": false
+        },
+        {
+          "game_id": "tr87-cd924810",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "tr87-cd924810",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 2,
+          "completed": false
+        },
+        {
+          "game_id": "ft09-0d8bbf25",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "ft09-0d8bbf25",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 7,
+          "completed": false
+        },
+        {
+          "game_id": "cn04-2fe56bfb",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "cn04-2fe56bfb",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 83,
+          "completed": false
+        },
+        {
+          "game_id": "m0r0-492f87ba",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "m0r0-492f87ba",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 71,
+          "completed": false
+        },
+        {
+          "game_id": "su15-1944f8ab",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "su15-1944f8ab",
+          "server_score": 0.0347,
+          "levels_completed": 1,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 7,
+          "completed": false
+        },
+        {
+          "game_id": "re86-8af5384d",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "re86-8af5384d",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 2,
+          "completed": false
+        },
+        {
+          "game_id": "ar25-0c556536",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "ar25-0c556536",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 5,
+          "completed": false
+        },
+        {
+          "game_id": "tu93-0768757b",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 0,
+          "resets": 0,
+          "completed": false
+        },
+        {
+          "game_id": "tu93-0768757b",
+          "server_score": 0.0,
+          "levels_completed": 0,
+          "number_of_levels": 0,
+          "actions": 300,
+          "resets": 5,
+          "completed": false
+        }
+      ],
+      "per_game_online": [
+        {
+          "game_id": "tn36-ef4dde99",
+          "levels_completed": 1,
+          "total_levels": 7,
+          "total_actions": 300,
+          "local_rhae_est": 3.5714
+        },
+        {
+          "game_id": "cd82-fb555c5d",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "ls20-9607627b",
+          "levels_completed": 0,
+          "total_levels": 7,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "vc33-5430563c",
+          "levels_completed": 2,
+          "total_levels": 7,
+          "total_actions": 300,
+          "local_rhae_est": 3.0826
+        },
+        {
+          "game_id": "wa30-ee6fef47",
+          "levels_completed": 0,
+          "total_levels": 9,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "sk48-d8078629",
+          "levels_completed": 0,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "r11l-495a7899",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "s5i5-18d95033",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 0.0136
+        },
+        {
+          "game_id": "bp35-0a0ad940",
+          "levels_completed": 0,
+          "total_levels": 9,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "lf52-271a04aa",
+          "levels_completed": 1,
+          "total_levels": 10,
+          "total_actions": 300,
+          "local_rhae_est": 1.0555
+        },
+        {
+          "game_id": "sb26-7fbdac44",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 2.7778
+        },
+        {
+          "game_id": "g50t-5849a774",
+          "levels_completed": 0,
+          "total_levels": 7,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "ka59-38d34dbb",
+          "levels_completed": 1,
+          "total_levels": 7,
+          "total_actions": 300,
+          "local_rhae_est": 0.0721
+        },
+        {
+          "game_id": "sp80-589a99af",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "dc22-fdcac232",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "lp85-305b61c3",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 1.1012
+        },
+        {
+          "game_id": "sc25-635fd71a",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "tr87-cd924810",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "ft09-0d8bbf25",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "cn04-2fe56bfb",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "m0r0-492f87ba",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "su15-1944f8ab",
+          "levels_completed": 1,
+          "total_levels": 9,
+          "total_actions": 300,
+          "local_rhae_est": 0.0347
+        },
+        {
+          "game_id": "re86-8af5384d",
+          "levels_completed": 0,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "ar25-0c556536",
+          "levels_completed": 0,
+          "total_levels": 8,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        },
+        {
+          "game_id": "tu93-0768757b",
+          "levels_completed": 0,
+          "total_levels": 9,
+          "total_actions": 300,
+          "local_rhae_est": 0.0
+        }
+      ]
+    },
+    "local_single_scorecard_tier1b": {
+      "scorecard_id": "7cd3b17f-9f7c-4885-ad81-e27accfaf38d",
+      "official_scorecard_score": 0.48,
+      "games_evaluated": 25,
+      "games_with_level_solved": 18,
+      "game_entry_pct": 72.0,
+      "full_game_wins": 0,
+      "levels_completed": 20,
+      "total_levels": 183,
+      "level_solve_pct": 10.93,
+      "total_actions": 38369,
+      "wall_seconds": 37.32,
+      "per_game": [
+        {
+          "game_id": "tn36-ef4dde99",
+          "levels_completed": 1,
+          "total_levels": 7,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "cd82-fb555c5d",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "ls20-9607627b",
+          "levels_completed": 1,
+          "total_levels": 7,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "vc33-5430563c",
+          "levels_completed": 2,
+          "total_levels": 7,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "wa30-ee6fef47",
+          "levels_completed": 0,
+          "total_levels": 9,
+          "actions_taken": 3501
+        },
+        {
+          "game_id": "sk48-d8078629",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "r11l-495a7899",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "s5i5-18d95033",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "bp35-0a0ad940",
+          "levels_completed": 0,
+          "total_levels": 9,
+          "actions_taken": 1101
+        },
+        {
+          "game_id": "lf52-271a04aa",
+          "levels_completed": 1,
+          "total_levels": 10,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "sb26-7fbdac44",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "g50t-5849a774",
+          "levels_completed": 0,
+          "total_levels": 7,
+          "actions_taken": 1216
+        },
+        {
+          "game_id": "ka59-38d34dbb",
+          "levels_completed": 1,
+          "total_levels": 7,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "sp80-589a99af",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "dc22-fdcac232",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 2203
+        },
+        {
+          "game_id": "lp85-305b61c3",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "sc25-635fd71a",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "actions_taken": 1145
+        },
+        {
+          "game_id": "tr87-cd924810",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "actions_taken": 3501
+        },
+        {
+          "game_id": "ft09-0d8bbf25",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "cn04-2fe56bfb",
+          "levels_completed": 0,
+          "total_levels": 6,
+          "actions_taken": 3501
+        },
+        {
+          "game_id": "m0r0-492f87ba",
+          "levels_completed": 1,
+          "total_levels": 6,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "su15-1944f8ab",
+          "levels_completed": 1,
+          "total_levels": 9,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "re86-8af5384d",
+          "levels_completed": 0,
+          "total_levels": 8,
+          "actions_taken": 3501
+        },
+        {
+          "game_id": "ar25-0c556536",
+          "levels_completed": 1,
+          "total_levels": 8,
+          "actions_taken": 1100
+        },
+        {
+          "game_id": "tu93-0768757b",
+          "levels_completed": 2,
+          "total_levels": 9,
+          "actions_taken": 1100
+        }
+      ]
+    },
+    "kaggle_official_leaderboard_context": {
+      "competition": "arc-prize-2026-arc-agi-3",
+      "total_teams": 4923,
+      "top_entries": [
+        {
+          "rank": 1,
+          "team": "Yi-Chia Chen @ Fields Model",
+          "score_pct": 75.56
+        },
+        {
+          "rank": 2,
+          "team": "Tufa Labs",
+          "score_pct": 70.24
+        },
+        {
+          "rank": 3,
+          "team": "NVARC3",
+          "score_pct": 60.95
+        },
+        {
+          "rank": 14,
+          "team": "The ARChitects",
+          "score_pct": 47.19
+        },
+        {
+          "rank": 19,
+          "team": "shiiin9 (RTX Pro 6000 open reference)",
+          "score_pct": 43.73
+        }
+      ]
+    }
+  },
+  "part_b_non_wiki_compression": {
+    "total_out_of_domain_files": 16,
+    "lossless_sha256_verified_count": 16,
+    "zero_raw_corpus_files_persisted": true,
+    "cm10_wasm_decoder_bytes": 16334,
+    "cm10_payload_wins_vs_xz9e": "6/16",
+    "cm10_ranked_total_wins_vs_xz9e": "13/16",
+    "cm10_payload_wins_vs_zstd19": "8/16",
+    "canterbury_11_aggregate": {
+      "raw_bytes": 2810784,
+      "cm10_payload_bytes": 459912,
+      "cm10_plus_wasm_bytes": 476246,
+      "xz_9e_payload_bytes": 493168,
+      "bzip2_9_payload_bytes": 542710,
+      "zstd_19_payload_bytes": 516401,
+      "cm10_payload_bpb": 1.309,
+      "xz_9e_payload_bpb": 1.4036
+    }
+  },
+  "part_c_full_arc_public_splits": {
+    "total_tasks_evaluated": 920,
+    "zero_test_output_access_during_synthesis": true,
+    "zero_raw_grids_persisted_in_repo": true,
+    "splits": {
+      "ARC_AGI_2_Public_Eval_Full120": {
+        "split": "ARC_AGI_2_Public_Eval_Full120",
+        "n_tasks": 120,
+        "system": "OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate",
+        "admitted_c_train_exact": 0,
+        "abstained_honestly": 120,
+        "test_exact_all_pairs": 0,
+        "overall_solve_pct": 0.0,
+        "selective_committed_acc_pct": 0.0,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 0.0,
+        "mean_synth_ms": 1.266,
+        "program_family_counts": {}
+      },
+      "ARC_AGI_1_Public_Eval_Full400": {
+        "split": "ARC_AGI_1_Public_Eval_Full400",
+        "n_tasks": 400,
+        "system": "OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate",
+        "admitted_c_train_exact": 18,
+        "abstained_honestly": 382,
+        "test_exact_all_pairs": 18,
+        "overall_solve_pct": 4.5,
+        "selective_committed_acc_pct": 100.0,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 5.72,
+        "mean_synth_ms": 0.783,
+        "program_family_counts": {
+          "L1:AlternatingFlipTile(3x3)+LUT6": 1,
+          "L2:CollinearRayBridge(hv)+LUT6x6": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0x1)": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0xe)": 3,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0x6)": 1,
+          "L1:SpatialParity6_LUT6x4": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x6)": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0xe)": 1,
+          "L1:SelfKronecker_NonZero_LUT6x5": 1,
+          "L1:Upscale(2x2)+LUT6": 1,
+          "L2:PanelSplit(vhalf)+BoolLUT6(0x1)": 2,
+          "L2:BlockMaxPool(2x2)+LUT6x6": 1,
+          "L2:Moore9_PopcntTree_LUT6x8": 1,
+          "L2:CollinearRayBridge(h,c=2)+LUT6x6": 1,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0xe)": 1
+        }
+      },
+      "ARC_AGI_2_Public_Train_400": {
+        "split": "ARC_AGI_2_Public_Train_400",
+        "n_tasks": 400,
+        "system": "OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate",
+        "admitted_c_train_exact": 42,
+        "abstained_honestly": 358,
+        "test_exact_all_pairs": 41,
+        "overall_solve_pct": 10.25,
+        "selective_committed_acc_pct": 97.62,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 6.6,
+        "mean_synth_ms": 0.643,
+        "program_family_counts": {
+          "L1:AlternatingFlipTile(3x3)+LUT6": 1,
+          "L1:SelfKronecker_NonZero_LUT6x5": 2,
+          "L1:TopologicalEnclosedZeroFill(c=4)+LUT6": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x8)": 1,
+          "L2:CollinearRayBridge(hv)+LUT6x6": 1,
+          "L3:CropRarestColor+LUT6x12": 2,
+          "L2:PanelSplit(h2)+BoolLUT6(0x1)": 2,
+          "L1:D4(id)+ColorLUT6x4": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0xe)": 2,
+          "L2:PanelSplit(v2)+BoolLUT6(0x1)": 1,
+          "L1:NonZeroBBox+D4(id)+LUT6": 1,
+          "L3:GravityCompact(down)+LUT6x12": 1,
+          "L3:CropLargestComponent+LUT6x14": 1,
+          "L2:CollinearRayBridge(h)+LUT6x6": 2,
+          "L2:CollinearRayBridge(hv,c=3)+LUT6x6": 1,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0x6)": 1,
+          "L1:SpatialParity6_LUT6x4": 2,
+          "L2:PanelSplit(h2)+BoolLUT6(0x6)": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x6)": 1,
+          "L3:GravityCompact(up)+LUT6x12": 1,
+          "L2:Moore9_PopcntTree_LUT6x8": 7,
+          "L1:D4(rot180)+ColorLUT6x4": 2,
+          "L2:SymmetryRepair(MirrorUD)+LUT6x6": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0xe)": 1,
+          "L1:Upscale(2x2)+LUT6": 1,
+          "L2:PanelSplit(vhalf)+BoolLUT6(0x1)": 1,
+          "L1:D4(flip_lr)+ColorLUT6x4": 1,
+          "L1:D4(flip_ud)+ColorLUT6x4": 1,
+          "L2:BlockMaxPool(2x2)+LUT6x6": 1
+        }
+      }
+    }
+  }
+}

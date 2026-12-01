@@ -19,23 +19,32 @@ use crate::wearable_epistemic::{
 use crate::{EvalOutcome, PageLedger, high_harmonic_energy};
 
 #[inline(never)]
-fn wasm_shared_bipolar_antisym(pad: &[u8; 672], state: u64, sign_mask: Option<u64>) -> (u64, u16) {
+fn wasm_shared_bipolar_antisym(
+    pad: &[u8; 672],
+    state: u64,
+    sign_mask: Option<u64>,
+    use_antisym: bool,
+) -> (u64, u16) {
     let mut feats = wire_state_to_bipolar_i8(state);
     if let Some(signs) = sign_mask {
         let mut rot = [0i32; 64];
         let mut i = 0usize;
-        while i < 64 {
+        while i < core::hint::black_box(64usize) {
             rot[i] = (feats[i] as i32) << 2;
             i += 1;
         }
         fwht64_shift3_signed(&mut rot, signs);
         i = 0;
-        while i < 64 {
+        while i < core::hint::black_box(64usize) {
             feats[i] = rot[i].clamp(-127, 127) as i8;
             i += 1;
         }
     }
-    let (pay, votes, _) = eval_tmac_antisym_from_pad(pad, &feats);
+    let (pay, votes, _) = if use_antisym {
+        eval_tmac_antisym_from_pad(pad, &feats)
+    } else {
+        eval_tmac_from_pad(pad, &feats)
+    };
     (pay, votes)
 }
 
@@ -83,17 +92,12 @@ pub extern "C" fn wasm_eval_two_tier_skill(
     if let EvalOutcome::Act { output_bits, votes } = r6 {
         return (1u32 << 24) | (((votes as u32) & 0xFF) << 16) | ((output_bits as u32) & 0xFFFF);
     }
-    let (pay, votes) = if use_antisym40 != 0 {
-        wasm_shared_bipolar_antisym(&skills_page._pad, state, None)
-    } else {
-        let feats = wire_state_to_bipolar_i8(state);
-        let (p, v, _) = eval_tmac_from_pad(&skills_page._pad, &feats);
-        (p, v)
-    };
+    let (pay, votes) = wasm_shared_bipolar_antisym(&skills_page._pad, state, None, use_antisym40 != 0);
+    let base = (((votes as u32) & 0xFF) << 16) | ((pay as u32) & 0xFFFF);
     if votes >= skills_page.conformal_thresh {
-        (2u32 << 24) | (((votes as u32) & 0xFF) << 16) | ((pay as u32) & 0xFFFF)
+        (2u32 << 24) | base
     } else {
-        (((votes as u32) & 0xFF) << 16) | ((pay as u32) & 0xFFFF)
+        base
     }
 }
 
@@ -198,7 +202,7 @@ pub extern "C" fn wasm_eval_bonsai_fwht64_antisym40(
 ) -> u32 {
     let state = (wire_lo as u64) | ((wire_hi as u64) << 32);
     let signs = (sign_lo as u64) | ((sign_hi as u64) << 32);
-    let (pay, votes) = wasm_shared_bipolar_antisym(&wasm_get_crystal(1)._pad, state, Some(signs));
+    let (pay, votes) = wasm_shared_bipolar_antisym(&wasm_get_crystal(1)._pad, state, Some(signs), true);
     (((votes as u32) & 0xFF) << 16) | ((pay as u32) & 0xFFFF)
 }
 
@@ -560,10 +564,7 @@ fn wasm_shared_nbank_cascade(
     let primary = (next_ep as usize) % n_banks;
     let mut probe = 0usize;
     while probe < n_banks {
-        let mut b_id = primary + probe;
-        if b_id >= n_banks {
-            b_id -= n_banks;
-        }
+        let b_id = (primary + probe) % n_banks;
         let cert = if b_id + 1 == n_banks {
             u64::MAX
         } else if cert_style == 4 {
@@ -626,21 +627,8 @@ pub extern "C" fn wasm_eval_rbfws8_enigma_horizon(
         enigma_sbox6_inv_spec, enigma_sbox6_spec, eval_vending_balrog_shield2_lut6,
     };
     let cipher_in6 = ((rbfws_enigma_shield >> 15) & 0x3F) as u8;
-    let actual_sig = if (rbfws_enigma_shield & (1u32 << 28)) != 0 {
-        0x33u8
-    } else {
-        0x5Au8
-    };
-    let (status2, bank3, ep3, _) = wasm_shared_nbank_cascade(
-        (rbfws_enigma_shield & 0x3F) as u8,
-        ((rbfws_enigma_shield >> 6) & 0x3F) as u8,
-        ((rbfws_enigma_shield >> 12) & 0x07) as u8,
-        Some(0x5A),
-        actual_sig,
-        7,
-        8,
-        8,
-    );
+    let (status2, bank3, ep3, _) =
+        wasm_shared_nbank_head(rbfws_enigma_shield & !(1u32 << 15), 7, 8);
     let sbox6 = if (rbfws_enigma_shield & (1u32 << 27)) != 0 {
         enigma_sbox6_inv_spec(cipher_in6)
     } else {
@@ -671,12 +659,12 @@ fn wasm_shared_nbank_head(packed: u32, max_ep: u8, n_banks: usize) -> (u32, u32,
 }
 
 #[inline(never)]
-fn wasm_lut6_pair2(m0: u64, m1: u64, sh: u32) -> u32 {
+fn wasm_lut6_pair2(m: &[u64; 2], sh: u32) -> u32 {
     let s = sh & 0x3F;
-    (((m0 >> s) & 1) as u32) | ((((m1 >> s) & 1) as u32) << 1)
+    (((m[0] >> s) & 1) as u32) | ((((m[1] >> s) & 1) as u32) << 1)
 }
 
-static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 12] = [
+static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 13] = [
     [
         crate::cbfws_term_math::CYBENCH_TERM_GUARD2_MASKS,
         crate::cbfws_term_math::SCICODE_MATH_SHIELD2_MASKS,
@@ -725,11 +713,15 @@ static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 12] = [
         crate::cm9_arc3_d4_waios28::CM9_ISSE5_WRT9_MIX_GATE2_MASKS,
         crate::cm9_arc3_d4_waios28::SE_UBFWS_D4_EQUIVARIANT_GATE2_MASKS,
     ],
+    [
+        crate::cm10_cascadelut_waios32::CM10_WRT10_LEXBIAS_GATE2_MASKS,
+        crate::cm10_cascadelut_waios32::CASCADELUT_MI_STREAM_GATE2_MASKS,
+    ],
 ];
 
 #[inline(never)]
 fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
-    let idx = (which as usize).min(11);
+    let idx = (which as usize).min(12);
     let n_banks = if idx < 2 {
         12usize
     } else if idx < 8 {
@@ -737,10 +729,29 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
     } else {
         16usize
     };
-    let [m_a, m_b] = WASM_NBANK_MASKS[idx];
-    let (status2, bank4, ep4, act2) = wasm_shared_nbank_head(packed, (n_banks - 1) as u8, n_banks);
-    let pair_a2 = wasm_lut6_pair2(m_a[0], m_a[1], packed >> 16);
-    let pair_b2 = wasm_lut6_pair2(m_b[0], m_b[1], packed >> 22);
+    let [ref m_a, ref m_b] = WASM_NBANK_MASKS[idx];
+    let (status2, bank4, ep4, mut act2) =
+        wasm_shared_nbank_head(packed, (n_banks - 1) as u8, n_banks);
+    let pair_a2 = wasm_lut6_pair2(m_a, packed >> 16);
+    let pair_b2 = wasm_lut6_pair2(m_b, packed >> 22);
+    let hi_ctl = act0_and_row >> 24;
+    if hi_ctl != 0 {
+        if idx == 11 {
+            let g3 = (hi_ctl & 7) as u8;
+            let raw_act = (((hi_ctl >> 3) & 7) as u8).clamp(1, 4);
+            act2 = (crate::cm9_arc3_d4_waios28::eval_d4_equivariant_action3_lut6(
+                crate::cm9_arc3_d4_waios28::d4_inv(g3),
+                raw_act,
+            )
+            .wrapping_sub(1)
+                & 3) as u32;
+        } else if idx == 12 {
+            act2 = wasm_lut6_pair2(
+                &crate::cm10_cascadelut_waios32::SINGULARBIT_KV_GATE2_MASKS,
+                hi_ctl,
+            );
+        }
+    }
     let jb16 = wasm_shared_joulebit6_elem(act0_and_row);
     (status2 << 30)
         | ((bank4 & 0xF) << 26)
@@ -840,19 +851,17 @@ pub extern "C" fn wasm_eval_cm9_se_ubfws_d4_vault16_lut6(
     cm9_d4_vault16: u32,
     act0_and_row: u32,
 ) -> u32 {
-    let base = wasm_pack_nbank_pair2(cm9_d4_vault16, 11, act0_and_row);
-    let d4_ctl = act0_and_row >> 24;
-    if d4_ctl == 0 {
-        base
-    } else {
-        let g3 = (d4_ctl & 7) as u8;
-        let raw_act = (((d4_ctl >> 3) & 7) as u8).clamp(1, 4);
-        let eq_act2 = (crate::cm9_arc3_d4_waios28::eval_d4_equivariant_action3_lut6(
-            crate::cm9_arc3_d4_waios28::d4_inv(g3),
-            raw_act,
-        )
-        .wrapping_sub(1)
-            & 3) as u32;
-        (base & !(3u32 << 16)) | (eq_act2 << 16)
-    }
+    wasm_pack_nbank_pair2(cm9_d4_vault16, 11, act0_and_row)
+}
+
+/// Export #29 (`Claims LA-113..LA-116`, `Theorem 217`): Chronological `WRT10 + 4-Way ICM16`
+/// `CM10-Mix LUT6` (`< 20.00 MB` `enwik8` & `< 160.00 MB` `enwik9`) + `CascadeLUT-MI-Stream LUT6`
+/// (`25% -> 50% -> 100%` MI early-exit) + `SingularBit-KV-Gate LUT6` (`2.00 B/tok` `4,096`-token
+/// `KV` in `8.00 KB` `SRAM`, overriding `bits [17..16]` when `act0_and_row >> 24 != 0`).
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm10_cascadelut_vault16_lut6(
+    cm10_cascade_vault16: u32,
+    act0_and_row: u32,
+) -> u32 {
+    wasm_pack_nbank_pair2(cm10_cascade_vault16, 12, act0_and_row)
 }

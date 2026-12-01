@@ -1,0 +1,4 @@
+circuit_family,slices_compiled,lut6_cells,minterms_verified,yosys_miter_mismatches,software_ops_eliminated_per_call
+cm10_chrono_wrt10_4way_icm16_statesmix10_lut6,8,48,3072,0,24576
+cascadelut_mi_ordered_streaming_early_exit_lut6,8,48,3072,0,18432
+singularbit_kv2b_toroidal_d4_router_lut6,8,48,3072,0,20480

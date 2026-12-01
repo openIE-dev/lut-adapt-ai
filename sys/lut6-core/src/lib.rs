@@ -28,6 +28,9 @@ pub mod cm8_codec;
 pub mod cm9_arc3_d4_waios28;
 #[cfg(feature = "std")]
 pub mod cm9_codec;
+pub mod cm10_cascadelut_waios32;
+#[cfg(feature = "std")]
+pub mod cm10_codec;
 pub mod enigma_horizon;
 pub mod generated_proof_vectors;
 pub mod hadamard_bonsai;

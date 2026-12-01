@@ -1,0 +1,7 @@
+split,n_tasks,system,admitted_c_train_exact,abstained_honestly,test_exact_all_pairs,overall_solve_pct,selective_committed_acc_pct,unsound_train_inconsistent_commits_pct,mean_lut6_gates,mean_synth_ms
+ARC_AGI_2_Public_Eval_Full120,120,Unverified_1Shot_ColorMapper_NoGate,120,0,0,0.0,0.0,100.0,4.0,0.4
+ARC_AGI_2_Public_Eval_Full120,120,OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate,0,120,0,0.0,0.0,0.0,0.0,1.266
+ARC_AGI_1_Public_Eval_Full400,400,Unverified_1Shot_ColorMapper_NoGate,400,0,0,0.0,0.0,100.0,4.0,0.4
+ARC_AGI_1_Public_Eval_Full400,400,OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate,18,382,18,4.5,100.0,0.0,5.72,0.783
+ARC_AGI_2_Public_Train_400,400,Unverified_1Shot_ColorMapper_NoGate,400,0,1,0.25,0.25,99.75,4.0,0.4
+ARC_AGI_2_Public_Train_400,400,OpenIE_3Layer_Benes_ARC_LUT6_CTrain_Gate,42,358,41,10.25,97.62,0.0,6.6,0.643

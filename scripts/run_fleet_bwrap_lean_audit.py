@@ -207,10 +207,30 @@ def main() -> None:
         ("rce-spec", "openIE-dev/rce", root / "rce" / "spec" / "lean"),
     ]
 
+    out_json = root / "openie_fleet_six_kernel_paranoid_audit.json"
+    prev_by_id: dict[str, dict] = {}
+    if os.environ.get("REUSE_UNCHANGED") == "1" and out_json.is_file():
+        prev_doc = json.loads(out_json.read_text(encoding="utf-8"))
+        for r in prev_doc.get("results", []):
+            prev_by_id[r["suite_id"]] = r
+
     results = []
     for sid, rname, pdir in suites:
         if pdir.is_dir():
-            results.append(audit_suite(sid, rname, pdir, lake_bin))
+            scan = scan_lean_sources(pdir)
+            prev = prev_by_id.get(sid)
+            if (
+                prev is not None
+                and prev.get("tree_sha256") == scan["tree_sha256"]
+                and prev.get("kernels_passed") == "6/6"
+                and prev.get("bwrap_linux_sandbox") is True
+            ):
+                print(f"\n>>> Reusing unchanged bwrap 6/6 audit for [{sid}] (tree_sha256={scan['tree_sha256'][:12]})", flush=True)
+                results.append(prev)
+            else:
+                results.append(audit_suite(sid, rname, pdir, lake_bin))
+        elif sid in prev_by_id and os.environ.get("REUSE_UNCHANGED") == "1":
+            results.append(prev_by_id[sid])
 
     out_csv = root / "openie_fleet_six_kernel_paranoid_audit.csv"
     with out_csv.open("w", newline="", encoding="utf-8") as f:
