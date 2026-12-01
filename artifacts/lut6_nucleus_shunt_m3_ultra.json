@@ -680,6 +680,32 @@
       "reported_j": 0.252462,
       "reported_nj_per_op": 2524.62064,
       "board_metered": false
+    },
+    {
+      "window": "Window35_CM11_NeuraLUT_Assemble_WM_MED_DNA_VAULT16_LUT6",
+      "iterations": 6000000,
+      "elapsed_ms": 104.0604,
+      "ns_per_op": 17.343396,
+      "cpu_cycles_per_op": 274.370448,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 0.452059,
+      "reported_nj_per_op": 75.343141,
+      "board_metered": false
+    },
+    {
+      "window": "Window35b_UnfactoredPolyLUT_SoftRevComp_PentaISSE_Ref",
+      "iterations": 750000,
+      "elapsed_ms": 1227.1269,
+      "ns_per_op": 1636.169167,
+      "cpu_cycles_per_op": 14920.933193,
+      "measured_j_vdd_cpu": null,
+      "measured_j_vin": null,
+      "measured_nj_per_op_vdd_cpu": null,
+      "reported_j": 2.720178,
+      "reported_nj_per_op": 3626.904289,
+      "board_metered": false
     }
   ]
 }

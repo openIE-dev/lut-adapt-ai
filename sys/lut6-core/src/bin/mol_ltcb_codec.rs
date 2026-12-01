@@ -888,6 +888,20 @@ fn run_self_test() {
         .expect("MLT6 binary/edge decode failed");
     assert_eq!(dec6_bin, edge_cases6, "MLT6 arbitrary binary/edge roundtrip mismatch!");
 
+    // Also verify Phase 54 CM10 (MLT0) & Phase 55 Universal CM11 (MLT1) roundtrip!
+    let (arc10, _) = lut6_core::cm10_codec::compress_mol_ltcb_cm10_slice(&corpus);
+    let (dec10, _) = lut6_core::cm10_codec::decompress_mol_ltcb_cm10_to_vec(&arc10)
+        .expect("MLT0 XML decode failed");
+    assert_eq!(dec10, corpus, "MLT0 XML roundtrip mismatch!");
+    let (arc11, _) = lut6_core::cm11_codec::compress_mol_ltcb_cm11_slice(&corpus);
+    let (dec11, _) = lut6_core::cm11_codec::decompress_mol_ltcb_cm11_to_vec(&arc11)
+        .expect("MLT1 XML decode failed");
+    assert_eq!(dec11, corpus, "MLT1 XML roundtrip mismatch!");
+    let (arc11_bin, _) = lut6_core::cm11_codec::compress_mol_ltcb_cm11_slice(&edge_cases6);
+    let (dec11_bin, _) = lut6_core::cm11_codec::decompress_mol_ltcb_cm11_to_vec(&arc11_bin)
+        .expect("MLT1 binary/edge decode failed");
+    assert_eq!(dec11_bin, edge_cases6, "MLT1 arbitrary binary/edge roundtrip mismatch!");
+
     let (desync_step, c_seq, c_tree) = probe_float_cdf_desync();
     assert!(desync_step < 4096 && c_seq != c_tree);
     let (adamw_flip_step, ttt_flips_mismatch) = probe_online_adamw_vs_ttt_lut6_desync();
@@ -5823,6 +5837,7 @@ fn main() {
     let mut use_cm8 = false;
     let mut use_cm9 = false;
     let mut use_cm10 = false;
+    let mut use_cm11 = false;
     let mut i = 1usize;
     while i < args.len() {
         match args[i].as_str() {
@@ -5862,6 +5877,10 @@ fn main() {
                 use_cm10 = true;
                 i += 1;
             }
+            "--cm11" => {
+                use_cm11 = true;
+                i += 1;
+            }
             "--input" => {
                 input_path = Some(PathBuf::from(&args[i + 1]));
                 i += 2;
@@ -5880,7 +5899,38 @@ fn main() {
         }
     }
     let inp = input_path.expect("Provide --self-test or --input <path>");
-    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm10 {
+    let (raw_sha, st, arc_sha, dec_sha, dec_ms, mode_name) = if use_cm11 {
+        let f_in = File::open(&inp).expect("Failed to open --input");
+        let (arc, st11, raw_sha) =
+            lut6_core::cm11_codec::compress_mol_ltcb_cm11_file(f_in, max_bytes);
+        let mut arc_hasher = StreamingSha256::new();
+        arc_hasher.update(&arc);
+        let arc_sha = arc_hasher.finalize_hex();
+        let (_dec_n, dec_sha, dec_ms) =
+            lut6_core::cm11_codec::decompress_mol_ltcb_cm11_streaming_sha256(&arc, None)
+                .expect("Lossless MLT1 decode failed");
+        let m_label = match arc.get(12).copied().unwrap_or(0) {
+            0 => "MLT1_Mode0_WRT11_YearDelta_PostMix5",
+            1 => "MLT1_Mode1_Genomic_2Bit_WatsonCrick_RevComp",
+            2 => "MLT1_Mode2_Raster_2D_LOCO_I_MED",
+            3 => "MLT1_Mode3_RecordStride_or_BijectiveBCJ",
+            4 => "MLT1_Mode4_Raw_CM11_PostMix5",
+            _ => "MLT1_Universal_CM11",
+        };
+        (
+            raw_sha,
+            CompressStats {
+                raw_bytes: st11.raw_bytes,
+                compressed_bytes: st11.compressed_bytes,
+                rung0_skip_bytes: st11.rung0_skip_bytes,
+                elapsed_ms: st11.elapsed_ms,
+            },
+            arc_sha,
+            dec_sha,
+            dec_ms,
+            m_label,
+        )
+    } else if use_cm10 {
         let (arc, st10, raw_sha) =
             lut6_core::cm10_codec::compress_mol_ltcb_cm10_file(&inp, max_bytes);
         let mut arc_hasher = StreamingSha256::new();

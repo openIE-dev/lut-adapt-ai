@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" role="img" aria-labelledby="p55-t p55-d">
+  <title id="p55-t">Paper v4.0: Universal 5-Mode MoL-LTCB-CM11 (19.81 MB enwik8, 158.85 MB enwik9, &amp; 26-File Blind 48.39 MB &lt; xz-9e), NeuraLUT WM-BFWS + Beneš-ARC-LUT6 v2, 36-Fabric waiOS &amp; 226 Proofs</title>
+  <desc id="p55-d">Four-panel summary of Paper v4.0 Claims LA-117 through LA-120 and 226 six-kernel Lean 4.36.0 theorems (1592 Linux bwrap fleet declarations): (A) Universal zero-filename-inspection 5-mode MoL-LTCB-CM11 beating CM10 across all 5 LTCB tiers (19.81 MB = 1.5848 bpb on enwik8, 158.85 MB = 1.2708 bpb on 1.00 GB enwik9) and across all 26 opaque blind out-of-domain files (48.39 MB vs 51.51 MB xz -9e, 100% SHA-256 lossless); (B) Honest Three-Tier ARC-AGI-3 separation with NeuraLUT-Assemble 6-LUT6 WM-BFWS live three.arcprize.org scorecard c3b4efda-1265-406c-a827-45e0e15870db (11/25 games, 12/183 levels, score 0.6623), Tier-1B single-scorecard (23/25 games, 28/183 levels), Kaggle Cloud v3 COMPLETE, and Beneš-ARC-LUT6 v2 solving 88/920 public ARC-AGI-1/2 tasks (0.00% unsound); (C) 36-Fabric waiOS conformance and Window 35 Thor DC shunt (103.10x lower measured_j, 133.75x faster); and (D) 128.73 MHz XC7A200T openXC7 gateware, 14.41 KB (14,752 B, 30-export, 1,632 B spare) lut6_core.wasm, 6-lesson Glass-Box Tutorial, and 226 / 1,590 proofs.</desc>
+  <defs>
+    <linearGradient id="bg55" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040814"/><stop offset="50%" stop-color="#081a30"/><stop offset="100%" stop-color="#052624"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="900" fill="url(#bg55)"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.4" font-weight="800">Paper v4.0 · Universal 5-Mode CM11 (158.85 MB enwik9 &amp; 26-File Blind &lt; xz-9e), NeuraLUT WM-BFWS &amp; 36-Fabric waiOS</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="6.95">Paper v4.0 · Claims LA-117..LA-120 (226 Thms / 1,590 Public [1,592 Decls] bwrap)  |  CM11 enwik8=19.81 MB &amp; enwik9=158.85 MB + 26-File Blind 48.39 MB &lt; 51.51 MB xz-9e  |  WM-BFWS Live SC c3b4efda.. &amp; 88/920 ARC-1/2  |  36-Fabric waiOS · 14,752 B 30-Export WASM</text>
+  <rect x="24" y="68" width="584" height="398" rx="12" fill="#0d1729" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="42" y="92" fill="#22d3ee" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="800">A. Claim LA-117 · Universal 5-Mode CM11: 19.81 MB enwik8, 158.85 MB enwik9 &amp; 26/26 Blind Wins</text>
+  <text x="42" y="109" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.0">Theorems 219–221 · WRT11+YearDelta, 2-Bit DNA RevComp, 2D LOCO-I MED, Stride/BCJ &amp; Q16 PostMix5 (0 Filename Peeking)</text>
+  <rect x="42" y="118" width="548" height="20" rx="4" fill="#1e293b"/>
+  <text x="48" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">Benchmark Suite · Host · Codec</text>
+  <text x="284" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">Size MB</text>
+  <text x="356" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">bpb</text>
+  <text x="408" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">vs Prior</text>
+  <text x="482" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">Energy / Proof</text>
+  <rect x="42" y="144" width="548" height="34" rx="5" fill="#131c2e" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="165" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="500">enwik8 100MB · M3U · MoL-CM10 (v3.9)</text>
+  <text x="284" y="165" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">19.93 MB</text>
+  <text x="356" y="165" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.5946</text>
+  <text x="408" y="165" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">Prior SOTA</text>
+  <text x="482" y="165" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">66 J (rep.)</text>
+  <rect x="42" y="184" width="548" height="34" rx="5" fill="#2b1c08" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="205" fill="#fde68a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700">enwik8 100MB · M3U+Thor · MoL-CM11</text>
+  <text x="284" y="205" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">19.81 MB</text>
+  <text x="356" y="205" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.5848</text>
+  <text x="408" y="205" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">-120.6 KB</text>
+  <text x="482" y="205" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">20303 J (Thor meas.)</text>
+  <rect x="42" y="224" width="548" height="34" rx="5" fill="#131c2e" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="245" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="500">enwik9 1.0GB · M3U · xz -9e (LZMA2)</text>
+  <text x="284" y="245" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">214.22 MB</text>
+  <text x="356" y="245" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.7138</text>
+  <text x="408" y="245" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">CLI ref</text>
+  <text x="482" y="245" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">External CLI</text>
+  <rect x="42" y="264" width="548" height="34" rx="5" fill="#131c2e" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="285" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="500">enwik9 1.0GB · M3U · MoL-CM10 (v3.9)</text>
+  <text x="284" y="285" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">159.82 MB</text>
+  <text x="356" y="285" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.2785</text>
+  <text x="408" y="285" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">Prior SOTA</text>
+  <text x="482" y="285" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">41253 J (rep.)</text>
+  <rect x="42" y="304" width="548" height="34" rx="5" fill="#062c24" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="325" fill="#6ee7b7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700">enwik9 1.0GB · M3U+Zen5 · MoL-CM11</text>
+  <text x="284" y="325" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">158.85 MB</text>
+  <text x="356" y="325" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.2708</text>
+  <text x="408" y="325" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">-969 KB</text>
+  <text x="482" y="325" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">488650 J (Zen5 rep.)</text>
+  <rect x="42" y="344" width="548" height="34" rx="5" fill="#062c24" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="365" fill="#6ee7b7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700">Blind 26-File (225.9MB) · MoL-CM11</text>
+  <text x="284" y="365" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">48.39 MB</text>
+  <text x="356" y="365" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1.7137</text>
+  <text x="408" y="365" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">-3.11 MB &lt; xz</text>
+  <text x="482" y="365" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">26/26 &lt; CM10!</text>
+  <rect x="42" y="388" width="548" height="66" rx="6" fill="#072922" stroke="#10b981" stroke-width="0.9"/>
+  <text x="52" y="404" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="700">100% Bit-Exact SHA-256 (28e5ae4148e9d602 / 3731911971f52f57) · Beats CM10 5/5 LTCB + 26/26 Blind Files:</text>
+  <text x="52" y="419" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.15">• enwik9: -55.37 MB &lt; xz-9e · Blind 26-File (Canterbury 11 + Large 3 + Silesia 12): -5.05 MB &lt; CM10, -7.57 MB &lt; zstd-19</text>
+  <text x="52" y="434" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.15">• Mode 1 DNA: E.coli 1.10 MB (1.90 bpb &lt; 1.19 MB xz-9e) · Mode 2 MED: ptt5 24.9 KB (0.39 bpb) &amp; mr MRI 1.99 MB (-762 KB &lt; xz)</text>
+  <text x="52" y="448" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.05">• Mode 3 Stride/BCJ: x-ray 3.99 MB (-506 KB &lt; xz), ooffice 2.09 MB (-334 KB &lt; xz), kennedy.xls 34.7 KB (-17 KB &lt; xz)</text>
+  <rect x="632" y="68" width="584" height="398" rx="12" fill="#0d1729" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.6"/>
+  <text x="650" y="92" fill="#34d399" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.7" font-weight="800">B. Claim LA-118 · NeuraLUT WM-BFWS Live ARC-AGI-3 &amp; 920-Task Beneš-ARC-LUT6 v2</text>
+  <text x="650" y="109" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.0">Theorem 222 · 6-LUT6 Skip-Tree World Model (0 Mechanic Libs) + Strict 3-Tier Audit + Compositional ARC-1/2</text>
+  <rect x="650" y="118" width="548" height="20" rx="4" fill="#1e293b"/>
+  <text x="656" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Evaluation Tier &amp; Regime (Strictly Separated)</text>
+  <text x="930" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Games / Tasks</text>
+  <text x="1008" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Levels</text>
+  <text x="1084" y="132" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Score / Acc</text>
+  <rect x="650" y="144" width="548" height="32" rx="5" fill="#0b243b" stroke="#334155" stroke-width="0.8"/>
+  <text x="656" y="164" fill="#7dd3fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="700">Tier 1A · Live three.arcprize.org SC c3b4efda.. (WM-BFWS)</text>
+  <text x="930" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">11/25</text>
+  <text x="1008" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">12/183</text>
+  <text x="1084" y="164" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="800">0.6623 srv</text>
+  <rect x="650" y="182" width="548" height="32" rx="5" fill="#0b243b" stroke="#334155" stroke-width="0.8"/>
+  <text x="656" y="202" fill="#7dd3fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="700">Tier 1B · Single-Scorecard WM-BFWS (make==1, 0 Libs)</text>
+  <text x="930" y="202" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">23/25</text>
+  <text x="1008" y="202" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">28/183</text>
+  <text x="1084" y="202" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="800">0.6708 1-SC</text>
+  <rect x="650" y="220" width="548" height="32" rx="5" fill="#1f2433" stroke="#334155" stroke-width="0.8"/>
+  <text x="656" y="240" fill="#fde68a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="700">Kaggle Private Holdout Anchor (4,923 Teams, 4x L4 GPU)</text>
+  <text x="930" y="240" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Holdout</text>
+  <text x="1008" y="240" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">Private</text>
+  <text x="1084" y="240" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="800">#1 75.56%</text>
+  <rect x="650" y="258" width="548" height="32" rx="5" fill="#062c24" stroke="#334155" stroke-width="0.8"/>
+  <text x="656" y="278" fill="#6ee7b7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="700">Tier 2 &amp; 3 · Public-25 Synth -&gt; 64 KB VAULT16 8x Replay</text>
+  <text x="930" y="278" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">200/200 8x</text>
+  <text x="1008" y="278" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">1,464/1,464</text>
+  <text x="1084" y="278" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="800">100% W2 SRAM</text>
+  <rect x="650" y="296" width="548" height="32" rx="5" fill="#062c24" stroke="#334155" stroke-width="0.8"/>
+  <text x="656" y="316" fill="#6ee7b7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="700">Beneš-ARC-LUT6 v2 · 920 Public ARC-AGI-1 &amp; 2 Tasks</text>
+  <text x="930" y="316" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">88/920</text>
+  <text x="1008" y="316" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="700">+29 &gt; v1 (59)</text>
+  <text x="1084" y="316" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2" font-weight="800">94.6% SelAcc</text>
+  <rect x="650" y="340" width="548" height="114" rx="6" fill="#072922" stroke="#10b981" stroke-width="0.9"/>
+  <text x="660" y="357" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3" font-weight="700">Zero-Prior World Model + Compositional ARC-1/2 Synthesis Breakthroughs:</text>
+  <text x="660" y="373" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.1">• NeuraLUT-Assemble Skip-Tree: 14-input WM-BFWS arbiter in 6 LUT6s (384 bits vs 32,768 bits = 85.3x..512x smaller)</text>
+  <text x="660" y="389" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.1">• Pixel-Snapped Foreground Clicks + ACTION7 1-Step Undo + Safe Single-Session Level Proxy beat v3.9 live SC (0.4684)</text>
+  <text x="660" y="405" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.1">• Kaggle Cloud Kernel v3 (openie/...lut6-width-bounded-agent): COMPLETE (enable_internet=false, 0 _ubfws_solvers)</text>
+  <text x="660" y="421" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.1">• Beneš-ARC-LUT6 v2 (C_train==1): Breaks 2/120 ARC-AGI-2 Eval (up from 0/120!) &amp; 35/400 ARC-AGI-1 Eval</text>
+  <text x="660" y="438" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.05">• 0.00% Unsound Commits across all 920 public ARC-AGI-1 &amp; ARC-AGI-2 tasks · 144/144 Yosys abc -lut 6 miter</text>
+  <rect x="24" y="484" width="584" height="392" rx="12" fill="#0d1729" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="42" y="508" fill="#fbbf24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.1" font-weight="800">C. Claim LA-119 · 36-Fabric waiOS Conformance &amp; Window 35 Thor Shunt</text>
+  <text x="42" y="525" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.2">Theorems 223–224 · +AArch64_BE MSB, +Qualcomm Hexagon QDSP6 VLIW, +Haskell GHC 9.14, +Fortran 2023</text>
+  <rect x="42" y="534" width="548" height="20" rx="4" fill="#1e293b"/>
+  <text x="48" y="548" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700">Silicon Fabric (Window 35 vs Unfactored W35b)</text>
+  <text x="344" y="548" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">W35</text>
+  <text x="408" y="548" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">W35b</text>
+  <text x="478" y="548" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">Gain / Cut</text>
+  <rect x="42" y="560" width="548" height="33" rx="5" fill="#0b243b" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="581" fill="#7dd3fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700">Nordic nRF52832 64 KB SRAM (DWT cyc)</text>
+  <text x="344" y="581" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">731c</text>
+  <text x="408" y="581" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">88.9kc</text>
+  <text x="478" y="581" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="800">121.66x cyc</text>
+  <rect x="42" y="598" width="548" height="33" rx="5" fill="#2b1c08" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="619" fill="#fde68a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700">NVIDIA Jetson AGX Thor (measured_j)</text>
+  <text x="344" y="619" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">20.48ns</text>
+  <text x="408" y="619" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">2740ns</text>
+  <text x="478" y="619" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="800">103.10x J</text>
+  <rect x="42" y="636" width="548" height="33" rx="5" fill="#131c2e" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="657" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700">AMD Ryzen AI Max+ 395 Zen 5 (reported_j)</text>
+  <text x="344" y="657" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">20.71ns</text>
+  <text x="408" y="657" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1800ns</text>
+  <text x="478" y="657" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="800">86.71x J</text>
+  <rect x="42" y="674" width="548" height="33" rx="5" fill="#131c2e" stroke="#334155" stroke-width="0.8"/>
+  <text x="48" y="695" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700">Apple M3 Ultra 256 GB (reported_j)</text>
+  <text x="344" y="695" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">17.34ns</text>
+  <text x="408" y="695" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">1636ns</text>
+  <text x="478" y="695" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="800">48.14x J</text>
+  <rect x="42" y="716" width="548" height="144" rx="6" fill="#1e1b18" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="52" y="734" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6" font-weight="700">36/36 Fabrics Identical waiOS BLAKE3 = a541323b... (Row-77 Halt 4ac7c4fb... &amp; Ed25519):</text>
+  <text x="52" y="752" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3">• #33 Armv8 AArch64_BE MSB: 12.255 us · #34 Qualcomm Hexagon QDSP6 VLIW DSP: 19.112 us</text>
+  <text x="52" y="770" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3">• #35 Haskell GHC 9.14.1 Pure STUArray: 0.22 us · #36 ISO Fortran 2023 GFortran Zen 5: 3.183 us</text>
+  <text x="52" y="788" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.5" font-weight="700">• Jetson AGX Thor INA3221 VDD_CPU: 300.65 vs 30996.39 nJ/op (103.10x measured_j, 133.75x spd!)</text>
+  <text x="52" y="806" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">• 144/144 Yosys abc -lut 6 Miter (9,216/9,216 minterms, 0 mismatches, 46,080 ops/call saved)</text>
+  <text x="52" y="824" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.3">• nRF52832: 19,912 B / 65,536 B SRAM (0 Flash writes) · board_metered=true solely on Thor</text>
+  <rect x="632" y="484" width="584" height="392" rx="12" fill="#0d1729" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="650" y="508" fill="#c4b5fd" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="800">D. Claim LA-120 · 128.73 MHz openXC7, 14.41 KB 30-Export WASM &amp; 226 Proofs</text>
+  <text x="650" y="525" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">Theorems 225–226 · 226 LutAdapt / 1,590 Public (1,592 Decls) · 14,752 B WASM (1,632 B Spare!)</text>
+  <rect x="650" y="540" width="548" height="70" rx="7" fill="#1e1638" stroke="#475569" stroke-width="0.9"/>
+  <text x="662" y="561" fill="#c4b5fd" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="800">1. License-Free openXC7 Artix-7 XC7A200T Gateware (128.73 MHz Post-PAR!)</text>
+  <text x="662" y="581" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6">Top: clai_cm11_neuralut_wm_xc7a200t_top · 650 SLICE_LUTX, 214 FFX, 0 DSP48E1s</text>
+  <text x="662" y="598" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">16-Bank VAULT16 + CM11/NeuraLUT-WM RTL · 77.85 Mbit .bit (sha256=044d4a1cbe6a...)</text>
+  <rect x="650" y="620" width="548" height="70" rx="7" fill="#0b243b" stroke="#475569" stroke-width="0.9"/>
+  <text x="662" y="641" fill="#7dd3fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="800">2. Shrunk #![no_std] lut6_core.wasm (14,752 B = 14.41 KB &lt;= 16 KB, -1,582 B &lt; v3.9!)</text>
+  <text x="662" y="661" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6">30 C-ABI Exports (+wasm_eval_cm11_neuralut_wm_vault16_lut6) · 1,632 B spare under 16,384 B!</text>
+  <text x="662" y="678" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">Runs live in-browser Widget 29 (#la-cm11-01) with sha256[:12]=a4cd5c8fe0cc &amp; 0 deps</text>
+  <rect x="650" y="700" width="548" height="70" rx="7" fill="#062c24" stroke="#475569" stroke-width="0.9"/>
+  <text x="662" y="721" fill="#6ee7b7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="800">3. Six-Kernel Lean 4.36.0 Proofs: LA-1..LA-120 &amp; 226 / 1,592 Decls</text>
+  <text x="662" y="741" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6">LtcbCm11NeuraLutWmWaios36.lean (Thms 219..226) · 59,689 verified decls</text>
+  <text x="662" y="758" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">LOCO-I MED bijection, DNA Watson-Crick involution, NeuraLUT skip-tree, 36-fabric waiOS</text>
+  <rect x="650" y="780" width="548" height="70" rx="7" fill="#1f2433" stroke="#475569" stroke-width="0.9"/>
+  <text x="662" y="801" fill="#fde68a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="800">4. 6-Lesson Glass-Box Teaching Tutorial &amp; Kaggle Cloud v3 Notebook</text>
+  <text x="662" y="821" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.6">scripts/tutorial_walkthrough_arc3_and_lut6.py (6 self-verifying lessons in &lt; 5s) + docs/tutorials/</text>
+  <text x="662" y="838" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4">Verifies blind DNA/MED/Stride CM11, NeuraLUT WM-BFWS, &amp; Beneš-ARC-LUT6 v2 occluder repair</text>
+</svg>

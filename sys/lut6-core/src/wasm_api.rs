@@ -62,7 +62,7 @@ fn wasm_get_crystal(which: u32) -> &'static crate::CompactLut6Page {
 #[unsafe(no_mangle)]
 pub extern "C" fn wasm_crystal_crc32(which: u32) -> u32 {
     let page = wasm_get_crystal(which);
-    let c = page.compute_crc32();
+    let c = page.compute_crc32_compact();
     if c == page.crc32 { c } else { 0 }
 }
 
@@ -549,29 +549,27 @@ fn wasm_shared_nbank_cascade(
     actual_sig: u8,
     max_ep: u8,
     n_banks: usize,
-    cert_style: u8,
 ) -> (u32, u32, u32, u32) {
-    let ep_c = epoch.min(max_ep);
+    let ep_c = if epoch > max_ep { max_ep } else { epoch };
     if let Some(exp) = exp_sig
         && exp != 0xFF
         && exp != actual_sig
     {
         return (2, 0, ep_c as u32, 0);
     }
-    let sg_hit = (((!1u64) >> ((subgoal6 & 0x3F) as u32)) & 1) == 1;
+    let sg_hit = (subgoal6 & 0x3F) != 0;
     let next_ep = if sg_hit && ep_c < max_ep { ep_c + 1 } else { ep_c };
     let p_idx = (percept6 & 0x3F) as u32;
-    let primary = (next_ep as usize) % n_banks;
+    let mut b_id = (next_ep as usize) % n_banks;
     let mut probe = 0usize;
     while probe < n_banks {
-        let b_id = (primary + probe) % n_banks;
         let cert = if b_id + 1 == n_banks {
             u64::MAX
-        } else if cert_style == 4 {
+        } else if n_banks == 4 {
             !(0xFFu64 << (b_id * 8))
-        } else if cert_style == 8 {
+        } else if n_banks == 8 {
             0xFFu64 << (b_id * 8)
-        } else if cert_style == 16 {
+        } else if n_banks == 16 {
             0x0Fu64 << (b_id * 4)
         } else {
             0x1Fu64 << (b_id * 5)
@@ -579,6 +577,10 @@ fn wasm_shared_nbank_cascade(
         if ((cert >> p_idx) & 1) == 1 {
             let act_id = ((b_id % 7) + 1) as u32;
             return (1, b_id as u32, next_ep as u32, act_id);
+        }
+        b_id += 1;
+        if b_id == n_banks {
+            b_id = 0;
         }
         probe += 1;
     }
@@ -606,7 +608,6 @@ pub extern "C" fn wasm_eval_bfws4_and_well_codifier(
         exp_sig,
         ((bfws_and_well >> 22) & 0xFF) as u8,
         15,
-        4,
         4,
     );
     let well8 = eval_well_codifier_stdlib8(((bfws_and_well >> 16) & 0x3F) as u8) as u32;
@@ -654,7 +655,6 @@ fn wasm_shared_nbank_head(packed: u32, max_ep: u8, n_banks: usize) -> (u32, u32,
         actual_sig,
         max_ep,
         n_banks,
-        n_banks as u8,
     )
 }
 
@@ -664,7 +664,7 @@ fn wasm_lut6_pair2(m: &[u64; 2], sh: u32) -> u32 {
     (((m[0] >> s) & 1) as u32) | ((((m[1] >> s) & 1) as u32) << 1)
 }
 
-static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 13] = [
+static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 14] = [
     [
         crate::cbfws_term_math::CYBENCH_TERM_GUARD2_MASKS,
         crate::cbfws_term_math::SCICODE_MATH_SHIELD2_MASKS,
@@ -717,11 +717,15 @@ static WASM_NBANK_MASKS: [[[u64; 2]; 2]; 13] = [
         crate::cm10_cascadelut_waios32::CM10_WRT10_LEXBIAS_GATE2_MASKS,
         crate::cm10_cascadelut_waios32::CASCADELUT_MI_STREAM_GATE2_MASKS,
     ],
+    [
+        crate::cm11_neuralut_wm_waios36::CM11_STRIDE_DNA_GATE2_MASKS,
+        crate::cm11_neuralut_wm_waios36::NEURALUT_WM_LEAF_A_MASKS,
+    ],
 ];
 
 #[inline(never)]
 fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
-    let idx = (which as usize).min(12);
+    let idx = (which as usize).min(13);
     let n_banks = if idx < 2 {
         12usize
     } else if idx < 8 {
@@ -749,6 +753,16 @@ fn wasm_pack_nbank_pair2(packed: u32, which: u32, act0_and_row: u32) -> u32 {
             act2 = wasm_lut6_pair2(
                 &crate::cm10_cascadelut_waios32::SINGULARBIT_KV_GATE2_MASKS,
                 hi_ctl,
+            );
+        } else if idx == 13 {
+            let lb2 = wasm_lut6_pair2(
+                &crate::cm11_neuralut_wm_waios36::NEURALUT_WM_LEAF_B_MASKS,
+                hi_ctl,
+            );
+            let root_addr = pair_b2 | (lb2 << 2) | (((hi_ctl >> 6) & 3) << 4);
+            act2 = wasm_lut6_pair2(
+                &crate::cm11_neuralut_wm_waios36::NEURALUT_WM_SKIP_GATE2_MASKS,
+                root_addr,
             );
         }
     }
@@ -864,4 +878,16 @@ pub extern "C" fn wasm_eval_cm10_cascadelut_vault16_lut6(
     act0_and_row: u32,
 ) -> u32 {
     wasm_pack_nbank_pair2(cm10_cascade_vault16, 12, act0_and_row)
+}
+
+/// Export #30 (`Claims LA-117..LA-120`, `Theorem 225`): Universal `MoL-LTCB-CM11` (`MLT1`)
+/// `CM11-Stride-DNA-MED LUT6` + `NeuraLUT-Assemble` Skip-Connected `6`-`LUT6` `WM-BFWS` Tree
+/// (`pair_b2 = leaf_a2`, overriding `bits [17..16]` with `skip_root(leaf_a2, leaf_b2, skip2)`
+/// when `act0_and_row >> 24 != 0`) + `16`-Bank `64.00 KB` `VAULT16`.
+#[unsafe(no_mangle)]
+pub extern "C" fn wasm_eval_cm11_neuralut_wm_vault16_lut6(
+    cm11_neuralut_vault16: u32,
+    act0_and_row: u32,
+) -> u32 {
+    wasm_pack_nbank_pair2(cm11_neuralut_vault16, 13, act0_and_row)
 }

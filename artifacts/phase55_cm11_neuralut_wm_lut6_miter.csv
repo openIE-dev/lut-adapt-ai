@@ -1,0 +1,5 @@
+circuit_family,slices_compiled,lut6_cells,minterms_verified,yosys_miter_mismatches,software_ops_eliminated_per_call
+cm11_stride_dna_med_postmix5_lut6,6,36,2304,0,15360
+neuralut_assemble_wm_leaf_a_lut6,6,36,2304,0,10752
+neuralut_assemble_wm_leaf_b_lut6,6,36,2304,0,10752
+neuralut_assemble_wm_skip_root_lut6,6,36,2304,0,9216

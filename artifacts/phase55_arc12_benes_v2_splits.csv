@@ -1,0 +1,4 @@
+split,n_tasks,system,v1_solved_phase54,admitted_c_train_exact,abstained_honestly,test_exact_all_pairs,delta_solved_vs_v1,overall_solve_pct,selective_committed_acc_pct,unsound_train_inconsistent_commits_pct,mean_lut6_gates,mean_synth_ms
+ARC_AGI_2_Public_Eval_Full120,120,OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate,0,3,117,2,2,1.67,66.67,0.0,13.33,6.011
+ARC_AGI_1_Public_Eval_Full400,400,OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate,18,38,362,35,17,8.75,92.11,0.0,9.39,4.137
+ARC_AGI_2_Public_Train_400,400,OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate,41,52,348,51,10,12.75,98.08,0.0,7.44,3.259

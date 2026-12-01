@@ -1,0 +1,5 @@
+host_label,board_metered,w35_cm11_neuralut_wm_med_dna_vault16_ns_per_op,w35b_unfactored_polylut_softrevcomp_pentaisse_ns_per_op,latency_speedup_x,w35_measured_nj_per_op_vdd_cpu,w35b_measured_nj_per_op_vdd_cpu,w35_reported_nj_per_op,w35b_reported_nj_per_op,energy_reduction_x
+NVIDIA_Jetson_AGX_Thor_Tegra_aarch64,True,20.4841,2739.6356,133.745,300.652886,30996.388018,,,103.097
+AMD_Ryzen_AI_Max_395_Zen5_Linux_x86_64,False,20.7141,1800.4463,86.919,,,2899.3455,251390.990667,86.706
+Apple_M3_Ultra_256GB_macOS_arm64,False,17.3434,1636.1692,94.34,,,75.343141,3626.904289,48.138
+Nordic_nRF52832_CortexM4F_64KB_SRAM_Live_USB,False,11417.11,1388962.53,121.656,,,,,121.656

@@ -31,6 +31,9 @@ pub mod cm9_codec;
 pub mod cm10_cascadelut_waios32;
 #[cfg(feature = "std")]
 pub mod cm10_codec;
+pub mod cm11_neuralut_wm_waios36;
+#[cfg(feature = "std")]
+pub mod cm11_codec;
 pub mod enigma_horizon;
 pub mod generated_proof_vectors;
 pub mod hadamard_bonsai;
@@ -366,6 +369,22 @@ impl CompactLut6Page {
         i = 0;
         while i < 256 {
             crc = crc32_update_u64(crc, self.init_masks[i]);
+            i += 1;
+        }
+        !crc
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    #[inline(never)]
+    pub fn compute_crc32_compact(&self) -> u32 {
+        let bytes =
+            unsafe { core::slice::from_raw_parts(self as *const Self as *const u8, 4096) };
+        let mut crc = 0xFFFF_FFFFu32;
+        let mut i = 0usize;
+        while i < core::hint::black_box(4096usize) {
+            if !(56..64).contains(&i) {
+                crc = crc32_update_byte(crc, bytes[i]);
+            }
             i += 1;
         }
         !crc

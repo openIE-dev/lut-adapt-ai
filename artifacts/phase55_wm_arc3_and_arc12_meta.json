@@ -1,0 +1,867 @@
+{
+  "claim_id": "LA-118",
+  "phase": 55,
+  "yosys_miter_144_lut6": {
+    "total_slices": 24,
+    "total_lut6_cells": 144,
+    "total_minterms_verified": 9216,
+    "total_yosys_miter_mismatches": 0
+  },
+  "live_three_arcprize_org_wm_bfws_receipt": {
+    "arc_base_url": "https://three.arcprize.org",
+    "operation_mode": "ONLINE",
+    "scorecard_id": "c3b4efda-1265-406c-a827-45e0e15870db",
+    "server_overall_score": 0.6623,
+    "phase54_baseline_scorecard_id": "ae3e6a55-7264-42d4-b936-8b6d6fbafddb",
+    "phase54_baseline_server_score": 0.4684,
+    "phase54_baseline_levels_completed": 9,
+    "phase54_baseline_games_entered": 8,
+    "games_evaluated": 25,
+    "games_with_level_solved": 11,
+    "full_game_wins": 0,
+    "levels_completed": 12,
+    "total_levels": 183,
+    "level_solve_pct": 6.56,
+    "budget_per_game": 480,
+    "total_actions_sent": 12000,
+    "wall_seconds": 647.58,
+    "zero_mechanic_solvers_imported": true,
+    "single_make_per_game_verified": true,
+    "per_game_local_telemetry": [
+      {
+        "game_id": "vc33-5430563c",
+        "levels_completed": 2,
+        "win_levels": 7,
+        "actions_taken": 480,
+        "resets_used": 16,
+        "won_full_game": false
+      },
+      {
+        "game_id": "ls20-9607627b",
+        "levels_completed": 0,
+        "win_levels": 7,
+        "actions_taken": 480,
+        "resets_used": 20,
+        "won_full_game": false
+      },
+      {
+        "game_id": "tn36-ef4dde99",
+        "levels_completed": 1,
+        "win_levels": 7,
+        "actions_taken": 480,
+        "resets_used": 27,
+        "won_full_game": false
+      },
+      {
+        "game_id": "wa30-ee6fef47",
+        "levels_completed": 0,
+        "win_levels": 9,
+        "actions_taken": 480,
+        "resets_used": 70,
+        "won_full_game": false
+      },
+      {
+        "game_id": "r11l-495a7899",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 11,
+        "won_full_game": false
+      },
+      {
+        "game_id": "sk48-d8078629",
+        "levels_completed": 0,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 29,
+        "won_full_game": false
+      },
+      {
+        "game_id": "cd82-fb555c5d",
+        "levels_completed": 1,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 85,
+        "won_full_game": false
+      },
+      {
+        "game_id": "s5i5-18d95033",
+        "levels_completed": 1,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 6,
+        "won_full_game": false
+      },
+      {
+        "game_id": "lf52-271a04aa",
+        "levels_completed": 1,
+        "win_levels": 10,
+        "actions_taken": 480,
+        "resets_used": 9,
+        "won_full_game": false
+      },
+      {
+        "game_id": "sb26-7fbdac44",
+        "levels_completed": 1,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 55,
+        "won_full_game": false
+      },
+      {
+        "game_id": "bp35-0a0ad940",
+        "levels_completed": 0,
+        "win_levels": 9,
+        "actions_taken": 480,
+        "resets_used": 12,
+        "won_full_game": false
+      },
+      {
+        "game_id": "ka59-38d34dbb",
+        "levels_completed": 1,
+        "win_levels": 7,
+        "actions_taken": 480,
+        "resets_used": 25,
+        "won_full_game": false
+      },
+      {
+        "game_id": "sp80-589a99af",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 99,
+        "won_full_game": false
+      },
+      {
+        "game_id": "dc22-fdcac232",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 26,
+        "won_full_game": false
+      },
+      {
+        "game_id": "g50t-5849a774",
+        "levels_completed": 1,
+        "win_levels": 7,
+        "actions_taken": 480,
+        "resets_used": 17,
+        "won_full_game": false
+      },
+      {
+        "game_id": "lp85-305b61c3",
+        "levels_completed": 1,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 4,
+        "won_full_game": false
+      },
+      {
+        "game_id": "tr87-cd924810",
+        "levels_completed": 1,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 10,
+        "won_full_game": false
+      },
+      {
+        "game_id": "sc25-635fd71a",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 29,
+        "won_full_game": false
+      },
+      {
+        "game_id": "ft09-0d8bbf25",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 11,
+        "won_full_game": false
+      },
+      {
+        "game_id": "cn04-2fe56bfb",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 102,
+        "won_full_game": false
+      },
+      {
+        "game_id": "m0r0-492f87ba",
+        "levels_completed": 0,
+        "win_levels": 6,
+        "actions_taken": 480,
+        "resets_used": 83,
+        "won_full_game": false
+      },
+      {
+        "game_id": "re86-8af5384d",
+        "levels_completed": 0,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 7,
+        "won_full_game": false
+      },
+      {
+        "game_id": "ar25-0c556536",
+        "levels_completed": 0,
+        "win_levels": 8,
+        "actions_taken": 480,
+        "resets_used": 16,
+        "won_full_game": false
+      },
+      {
+        "game_id": "su15-1944f8ab",
+        "levels_completed": 1,
+        "win_levels": 9,
+        "actions_taken": 480,
+        "resets_used": 19,
+        "won_full_game": false
+      },
+      {
+        "game_id": "tu93-0768757b",
+        "levels_completed": 0,
+        "win_levels": 9,
+        "actions_taken": 480,
+        "resets_used": 15,
+        "won_full_game": false
+      }
+    ],
+    "server_environments": [
+      {
+        "game_id": "vc33-5430563c",
+        "levels_completed": 2,
+        "number_of_levels": 7,
+        "actions": 480,
+        "resets": 16,
+        "completed": false
+      },
+      {
+        "game_id": "ls20-9607627b",
+        "levels_completed": 0,
+        "number_of_levels": 7,
+        "actions": 480,
+        "resets": 20,
+        "completed": false
+      },
+      {
+        "game_id": "tn36-ef4dde99",
+        "levels_completed": 1,
+        "number_of_levels": 7,
+        "actions": 480,
+        "resets": 27,
+        "completed": false
+      },
+      {
+        "game_id": "wa30-ee6fef47",
+        "levels_completed": 0,
+        "number_of_levels": 9,
+        "actions": 480,
+        "resets": 70,
+        "completed": false
+      },
+      {
+        "game_id": "r11l-495a7899",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 11,
+        "completed": false
+      },
+      {
+        "game_id": "sk48-d8078629",
+        "levels_completed": 0,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 29,
+        "completed": false
+      },
+      {
+        "game_id": "cd82-fb555c5d",
+        "levels_completed": 1,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 85,
+        "completed": false
+      },
+      {
+        "game_id": "s5i5-18d95033",
+        "levels_completed": 1,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 6,
+        "completed": false
+      },
+      {
+        "game_id": "lf52-271a04aa",
+        "levels_completed": 1,
+        "number_of_levels": 10,
+        "actions": 480,
+        "resets": 9,
+        "completed": false
+      },
+      {
+        "game_id": "sb26-7fbdac44",
+        "levels_completed": 1,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 55,
+        "completed": false
+      },
+      {
+        "game_id": "bp35-0a0ad940",
+        "levels_completed": 0,
+        "number_of_levels": 9,
+        "actions": 480,
+        "resets": 12,
+        "completed": false
+      },
+      {
+        "game_id": "ka59-38d34dbb",
+        "levels_completed": 1,
+        "number_of_levels": 7,
+        "actions": 480,
+        "resets": 25,
+        "completed": false
+      },
+      {
+        "game_id": "sp80-589a99af",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 99,
+        "completed": false
+      },
+      {
+        "game_id": "dc22-fdcac232",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 26,
+        "completed": false
+      },
+      {
+        "game_id": "g50t-5849a774",
+        "levels_completed": 1,
+        "number_of_levels": 7,
+        "actions": 480,
+        "resets": 17,
+        "completed": false
+      },
+      {
+        "game_id": "lp85-305b61c3",
+        "levels_completed": 1,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 4,
+        "completed": false
+      },
+      {
+        "game_id": "tr87-cd924810",
+        "levels_completed": 1,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 10,
+        "completed": false
+      },
+      {
+        "game_id": "sc25-635fd71a",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 29,
+        "completed": false
+      },
+      {
+        "game_id": "ft09-0d8bbf25",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 11,
+        "completed": false
+      },
+      {
+        "game_id": "cn04-2fe56bfb",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 102,
+        "completed": false
+      },
+      {
+        "game_id": "m0r0-492f87ba",
+        "levels_completed": 0,
+        "number_of_levels": 6,
+        "actions": 480,
+        "resets": 83,
+        "completed": false
+      },
+      {
+        "game_id": "re86-8af5384d",
+        "levels_completed": 0,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 7,
+        "completed": false
+      },
+      {
+        "game_id": "ar25-0c556536",
+        "levels_completed": 0,
+        "number_of_levels": 8,
+        "actions": 480,
+        "resets": 16,
+        "completed": false
+      },
+      {
+        "game_id": "su15-1944f8ab",
+        "levels_completed": 1,
+        "number_of_levels": 9,
+        "actions": 480,
+        "resets": 19,
+        "completed": false
+      },
+      {
+        "game_id": "tu93-0768757b",
+        "levels_completed": 0,
+        "number_of_levels": 9,
+        "actions": 480,
+        "resets": 15,
+        "completed": false
+      }
+    ]
+  },
+  "local_single_scorecard_tier1b_wm_bfws": {
+    "scorecard_id": "459b8e55-d57f-43bd-80b5-81a36abafec4",
+    "budget_per_game": 4400,
+    "single_make_per_game_verified": true,
+    "games_with_level_solved": 23,
+    "full_game_wins": 0,
+    "levels_completed": 28,
+    "total_levels": 183,
+    "level_solve_pct": 15.3,
+    "official_scorecard_rhae": 0.6708,
+    "phase54_tier1b_games": 18,
+    "phase54_tier1b_levels": 20,
+    "phase54_tier1b_score": 0.48,
+    "total_actions": 110000,
+    "wall_seconds": 137.54,
+    "per_game": [
+      {
+        "game_id": "tn36-ef4dde99",
+        "win_levels": 7,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 693,
+        "won_full_game": false,
+        "lut6_gate_evals": 147354,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "cd82-fb555c5d",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 319,
+        "won_full_game": false,
+        "lut6_gate_evals": 11810,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "ls20-9607627b",
+        "win_levels": 7,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 167,
+        "won_full_game": false,
+        "lut6_gate_evals": 4519,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "vc33-5430563c",
+        "win_levels": 7,
+        "levels_completed": 2,
+        "actions_taken": 4400,
+        "resets_used": 371,
+        "won_full_game": false,
+        "lut6_gate_evals": 71231,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "wa30-ee6fef47",
+        "win_levels": 9,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 412,
+        "won_full_game": false,
+        "lut6_gate_evals": 10897,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "sk48-d8078629",
+        "win_levels": 8,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 317,
+        "won_full_game": false,
+        "lut6_gate_evals": 18724,
+        "undo7_verified": true,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "r11l-495a7899",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 638,
+        "won_full_game": false,
+        "lut6_gate_evals": 342374,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "s5i5-18d95033",
+        "win_levels": 8,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 385,
+        "won_full_game": false,
+        "lut6_gate_evals": 126715,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "bp35-0a0ad940",
+        "win_levels": 9,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 165,
+        "won_full_game": false,
+        "lut6_gate_evals": 4400,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "lf52-271a04aa",
+        "win_levels": 10,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 77,
+        "won_full_game": false,
+        "lut6_gate_evals": 31108,
+        "undo7_verified": true,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "sb26-7fbdac44",
+        "win_levels": 8,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 626,
+        "won_full_game": false,
+        "lut6_gate_evals": 161859,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "g50t-5849a774",
+        "win_levels": 7,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 117,
+        "won_full_game": false,
+        "lut6_gate_evals": 5808,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "ka59-38d34dbb",
+        "win_levels": 7,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 149,
+        "won_full_game": false,
+        "lut6_gate_evals": 20032,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "sp80-589a99af",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 307,
+        "won_full_game": false,
+        "lut6_gate_evals": 13659,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "dc22-fdcac232",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 106,
+        "won_full_game": false,
+        "lut6_gate_evals": 15717,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "lp85-305b61c3",
+        "win_levels": 8,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 334,
+        "won_full_game": false,
+        "lut6_gate_evals": 272496,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "sc25-635fd71a",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 340,
+        "won_full_game": false,
+        "lut6_gate_evals": 19484,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "tr87-cd924810",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 99,
+        "won_full_game": false,
+        "lut6_gate_evals": 20718,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "ft09-0d8bbf25",
+        "win_levels": 6,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 136,
+        "won_full_game": false,
+        "lut6_gate_evals": 276204,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "cn04-2fe56bfb",
+        "win_levels": 6,
+        "levels_completed": 0,
+        "actions_taken": 4400,
+        "resets_used": 330,
+        "won_full_game": false,
+        "lut6_gate_evals": 19981,
+        "undo7_verified": false,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "m0r0-492f87ba",
+        "win_levels": 6,
+        "levels_completed": 2,
+        "actions_taken": 4400,
+        "resets_used": 314,
+        "won_full_game": false,
+        "lut6_gate_evals": 7591,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "su15-1944f8ab",
+        "win_levels": 9,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 288,
+        "won_full_game": false,
+        "lut6_gate_evals": 158049,
+        "undo7_verified": true,
+        "kinematic_learned": false
+      },
+      {
+        "game_id": "re86-8af5384d",
+        "win_levels": 8,
+        "levels_completed": 0,
+        "actions_taken": 4400,
+        "resets_used": 88,
+        "won_full_game": false,
+        "lut6_gate_evals": 18822,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "ar25-0c556536",
+        "win_levels": 8,
+        "levels_completed": 1,
+        "actions_taken": 4400,
+        "resets_used": 358,
+        "won_full_game": false,
+        "lut6_gate_evals": 107367,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      },
+      {
+        "game_id": "tu93-0768757b",
+        "win_levels": 9,
+        "levels_completed": 4,
+        "actions_taken": 4400,
+        "resets_used": 223,
+        "won_full_game": false,
+        "lut6_gate_evals": 5050,
+        "undo7_verified": false,
+        "kinematic_learned": true
+      }
+    ]
+  },
+  "benes_arc_lut6_v2_920_public_tasks": {
+    "total_tasks": 920,
+    "zero_test_output_peeking": true,
+    "zero_raw_grids_persisted_in_git": true,
+    "unsound_train_inconsistent_commits_pct": 0.0,
+    "v1_total_solved_phase54": 59,
+    "v2_total_solved_phase55": 88,
+    "v2_total_admitted": 93,
+    "v2_overall_selective_acc_pct": 94.62,
+    "splits": {
+      "ARC_AGI_2_Public_Eval_Full120": {
+        "split": "ARC_AGI_2_Public_Eval_Full120",
+        "n_tasks": 120,
+        "system": "OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate",
+        "v1_solved_phase54": 0,
+        "admitted_c_train_exact": 3,
+        "abstained_honestly": 117,
+        "test_exact_all_pairs": 2,
+        "delta_solved_vs_v1": 2,
+        "overall_solve_pct": 1.67,
+        "selective_committed_acc_pct": 66.67,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 13.33,
+        "mean_synth_ms": 6.011,
+        "program_family_counts": {
+          "L3:CropInpaintedPatch(sym_vote,c=8)": 1,
+          "L3:BorderedTable(row_odd_col_stack)": 1,
+          "L3:InpaintOccluded(sym_vote,c=0)+LUT6x12": 1
+        }
+      },
+      "ARC_AGI_1_Public_Eval_Full400": {
+        "split": "ARC_AGI_1_Public_Eval_Full400",
+        "n_tasks": 400,
+        "system": "OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate",
+        "v1_solved_phase54": 18,
+        "admitted_c_train_exact": 38,
+        "abstained_honestly": 362,
+        "test_exact_all_pairs": 35,
+        "delta_solved_vs_v1": 17,
+        "overall_solve_pct": 8.75,
+        "selective_committed_acc_pct": 92.11,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 9.39,
+        "mean_synth_ms": 4.137,
+        "program_family_counts": {
+          "L1:AlternatingFlipTile(3x3)+LUT6": 1,
+          "L2:CollinearRayBridge(hv)+LUT6x6": 1,
+          "L3:CropInpaintedPatch(sym_vote,c=8)": 1,
+          "L2:MirrorQuad2x2_FlipFirst": 2,
+          "L2:PanelSplit(h2)+BoolLUT6(0x1)": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0xe)": 3,
+          "L3:InpaintOccluded(periodic_2d,c=0)+LUT6x12": 4,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0x6)": 1,
+          "L1:SpatialParity6_LUT6x4": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x6)": 1,
+          "L3:InpaintOccluded(sym_vote,c=6)+LUT6x12": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0xe)": 1,
+          "L1:SelfKronecker_NonZero_LUT6x5": 1,
+          "L1:Upscale(2x2)+LUT6": 1,
+          "L2:PanelSplit(vhalf)+BoolLUT6(0x1)": 2,
+          "L3:CropInpaintedPatch(sym_vote,c=3)": 2,
+          "L2:BlockMaxPool(2x2)+LUT6x6": 1,
+          "L2:Moore9_PopcntTree_LUT6x8": 1,
+          "L3:InpaintOccluded(sym_vote,c=3)+LUT6x12": 1,
+          "L3:InpaintOccluded(sym_vote,c=2)+LUT6x12": 1,
+          "L3:InpaintOccluded(sym_vote,c=0)+LUT6x12": 2,
+          "L3:CropComponent(MostColors)": 1,
+          "L2:CollinearRayBridge(h,c=2)+LUT6x6": 1,
+          "L2:MirrorCheckerTile(1x5)": 1,
+          "L2:MirrorCheckerTile(3x3)+D4(rot180)": 1,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0xe)": 1,
+          "L3:CropInpaintedPatch(sym_vote,c=0)": 1,
+          "L3:CropInpaintedPatch(sym_vote,c=6)+D4(id)+ColorLUT6x4": 1,
+          "L3:InpaintOccluded(sym_vote,c=9)+LUT6x12": 1
+        }
+      },
+      "ARC_AGI_2_Public_Train_400": {
+        "split": "ARC_AGI_2_Public_Train_400",
+        "n_tasks": 400,
+        "system": "OpenIE_4Layer_Benes_ARC_LUT6_v2_CTrain_Gate",
+        "v1_solved_phase54": 41,
+        "admitted_c_train_exact": 52,
+        "abstained_honestly": 348,
+        "test_exact_all_pairs": 51,
+        "delta_solved_vs_v1": 10,
+        "overall_solve_pct": 12.75,
+        "selective_committed_acc_pct": 98.08,
+        "unsound_train_inconsistent_commits_pct": 0.0,
+        "mean_lut6_gates": 7.44,
+        "mean_synth_ms": 3.259,
+        "program_family_counts": {
+          "L1:AlternatingFlipTile(3x3)+LUT6": 1,
+          "L1:SelfKronecker_NonZero_LUT6x5": 2,
+          "L1:TopologicalEnclosedZeroFill(c=4)+LUT6": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x8)": 1,
+          "L2:CollinearRayBridge(hv)+LUT6x6": 1,
+          "L3:CropRarestColor+LUT6x12": 2,
+          "L2:MirrorQuad2x2_FlipFirst": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0x1)": 2,
+          "L1:D4(id)+ColorLUT6x4": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0xe)": 2,
+          "L2:PanelSplit(v2)+BoolLUT6(0x1)": 1,
+          "L3:CropDynamicHollowFrame": 1,
+          "L1:NonZeroBBox+D4(id)+LUT6": 1,
+          "L3:InpaintOccluded(periodic_2d,c=0)+LUT6x12": 2,
+          "L3:GravityCompact(down)+LUT6x12": 1,
+          "L3:CropLargestComponent+LUT6x14": 1,
+          "L2:CollinearRayBridge(h)+LUT6x6": 2,
+          "L2:CollinearRayBridge(hv,c=3)+LUT6x6": 1,
+          "L3:UniqueSubpanel(sep_2x2)": 1,
+          "L3:OverlayAllSubpanels(div_1x3)": 1,
+          "L2:PanelSplit(hhalf)+BoolLUT6(0x6)": 1,
+          "L1:SpatialParity6_LUT6x4": 2,
+          "L2:PanelSplit(h2)+BoolLUT6(0x6)": 1,
+          "L2:PanelSplit(v2)+BoolLUT6(0x6)": 1,
+          "L3:GravityCompact(up)+LUT6x12": 1,
+          "L2:Moore9_PopcntTree_LUT6x8": 7,
+          "L2:MirrorCheckerTile(2x2)": 3,
+          "L1:D4(rot180)+ColorLUT6x4": 2,
+          "L2:RotQuad2x2": 1,
+          "L2:SymmetryRepair(MirrorUD)+LUT6x6": 1,
+          "L2:PanelSplit(h2)+BoolLUT6(0xe)": 1,
+          "L1:Upscale(2x2)+LUT6": 1,
+          "L2:PanelSplit(vhalf)+BoolLUT6(0x1)": 1,
+          "L1:D4(flip_lr)+ColorLUT6x4": 1,
+          "L1:D4(flip_ud)+ColorLUT6x4": 1,
+          "L2:BlockMaxPool(2x2)+LUT6x6": 1
+        }
+      }
+    }
+  },
+  "kaggle_cloud_kernel_v3": {
+    "kernel_slug": "openie/arc-agi-3-zero-prior-lut6-width-bounded-agent",
+    "push_receipt": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/openie/arc-agi-3-zero-prior-lut6-width-bounded-agent",
+    "status": "openie/arc-agi-3-zero-prior-lut6-width-bounded-agent has status \"KernelWorkerStatus.COMPLETE\"",
+    "final_status": "openie/arc-agi-3-zero-prior-lut6-width-bounded-agent has status \"KernelWorkerStatus.COMPLETE\"",
+    "air_gapped_cpu_only": true,
+    "zero_mechanic_solvers": true
+  }
+}

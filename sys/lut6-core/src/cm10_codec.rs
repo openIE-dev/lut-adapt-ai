@@ -28,14 +28,14 @@ pub const MAGIC_CM10: [u8; 4] = *b"MLT0";
 /// negative arithmetic-shift bias (`(-1i32) >> 16 == -1` vs `(+65535i32) >> 16 == 0`) across
 /// all `73,728` dual `StateSMix9` weight rows and all `5` `ISSE256` stages!
 #[inline(always)]
-fn div_pow2_unbiased(x: i32, sh: u32) -> i32 {
+pub(crate) fn div_pow2_unbiased(x: i32, sh: u32) -> i32 {
     if x >= 0 {
         x >> sh
     } else {
         -((-x) >> sh)
     }
 }
-const PROB_INIT: u16 = 1024;
+pub(crate) const PROB_INIT: u16 = 1024;
 const TOP_VALUE: u32 = 0x0100_0000;
 
 const WRT8_FLAG_TITLE: u8 = 0x01;
@@ -46,7 +46,7 @@ const WRT8_ESC: u8 = 0xFF;
 
 /// Unified `1.00 GiB` single-block cap so `1,000,000,000 B` (`1.00 GB`) `enwik9` encodes as ONE
 /// continuous global stream (`0` block-boundary `LZ`/`MatchModel` resets!).
-const CM8_RAW_BLOCK_CAP: usize = 1_073_741_824;
+pub(crate) const CM8_RAW_BLOCK_CAP: usize = 1_073_741_824;
 
 const CM8_MAX_MATCH: usize = 69_902;
 
@@ -139,6 +139,65 @@ const WRT10_SUB_REVONLY_LAST: u8 = 0x0C;
 //   0x0E => 4-space page indent (`</username>\n          <id>{uid}</id>\n        </contributor>\n`)
 const WRT10_SUB_NEW_USER_END2: u8 = 0x0D;
 const WRT10_SUB_NEW_USER_END4: u8 = 0x0E;
+
+// WRT11 (`cm11_ext == true`) Chronological Year Side-Channel & 9 XML-Escaped Table/Attribute Macros:
+const WRT11_SUB_YEAR_BARE: u8 = 0x0F; // Bare `YYYY` in `1500..=2011` (`is_word = true`, `no_autospace = false`)
+const WRT11_SUB_YEAR_LINK: u8 = 0x19; // Wikilink `[[YYYY]]` in `1500..=2011` (`is_word = true`, `no_autospace = false`)
+const WRT11_EXTRA_MACROS: [(u8, &[u8]); 9] = [
+    (0x1A, b"align=&quot;"),
+    (0x1B, b"style=&quot;"),
+    (0x1C, b"&lt;td&gt;"),
+    (0x1D, b"&quot;&gt;"),
+    (0x1E, b"bgcolor=&quot;"),
+    (0x1F, b"color=&quot;"),
+    (0xED, b"colspan=&quot;"),
+    (0xEE, b"valign=&quot;"),
+    (0xFF, b"width=&quot;"),
+];
+
+#[inline(always)]
+fn wrt11_decode_extra_macro(sub: u8) -> Option<&'static [u8]> {
+    match sub {
+        0x1A => Some(b"align=&quot;"),
+        0x1B => Some(b"style=&quot;"),
+        0x1C => Some(b"&lt;td&gt;"),
+        0x1D => Some(b"&quot;&gt;"),
+        0x1E => Some(b"bgcolor=&quot;"),
+        0x1F => Some(b"color=&quot;"),
+        0xED => Some(b"colspan=&quot;"),
+        0xEE => Some(b"valign=&quot;"),
+        0xFF => Some(b"width=&quot;"),
+        _ => None,
+    }
+}
+
+#[inline(always)]
+fn wrt11_parse_year_4(s: &[u8]) -> Option<u32> {
+    if s.len() < 4 {
+        return None;
+    }
+    let d0 = s[0].wrapping_sub(b'0');
+    let d1 = s[1].wrapping_sub(b'0');
+    let d2 = s[2].wrapping_sub(b'0');
+    let d3 = s[3].wrapping_sub(b'0');
+    if d0 > 9 || d1 > 9 || d2 > 9 || d3 > 9 {
+        return None;
+    }
+    let y = (d0 as u32) * 1000 + (d1 as u32) * 100 + (d2 as u32) * 10 + (d3 as u32);
+    if (1500..=2011).contains(&y) {
+        Some(y)
+    } else {
+        None
+    }
+}
+
+#[inline(always)]
+fn wrt11_push_year_4(dst: &mut Vec<u8>, y: u32) {
+    dst.push(b'0' + ((y / 1000) % 10) as u8);
+    dst.push(b'0' + ((y / 100) % 10) as u8);
+    dst.push(b'0' + ((y / 10) % 10) as u8);
+    dst.push(b'0' + (y % 10) as u8);
+}
 
 const WRT10_TAG_USER_FLAG: u32 = 0;
 const WRT10_TAG_IPV4_FLAG: u32 = 1 << 30;
@@ -386,6 +445,19 @@ struct Wrt10MetaModels {
     last_pid: u32,
     last_rev_id: u32,
     last_user_cid: Option<u32>,
+    // WRT11 (`cm11_ext == true`) YearDeltaModel (`1500..=2011`):
+    yr_eq_last: [u16; 2],
+    yr_inc1: [u16; 2],
+    yr_in_mtf: [u16; 2],
+    yr_mtf3: [[u16; 8]; 2],
+    yr_small_d: [u16; 2],
+    yr_d_sign: [u16; 2],
+    yr_d_mag4: [[u16; 16]; 2],
+    yr_is_mod: [u16; 2],
+    yr_mod7: [u16; 128],
+    yr_all9: [u16; 512],
+    year_mtf: Vec<u16>,
+    last_year: u16,
 }
 
 impl Wrt10MetaModels {
@@ -426,7 +498,108 @@ impl Wrt10MetaModels {
             last_pid: 0,
             last_rev_id: 0,
             last_user_cid: None,
+            yr_eq_last: [PROB_INIT; 2],
+            yr_inc1: [PROB_INIT; 2],
+            yr_in_mtf: [PROB_INIT; 2],
+            yr_mtf3: [[PROB_INIT; 8]; 2],
+            yr_small_d: [PROB_INIT; 2],
+            yr_d_sign: [PROB_INIT; 2],
+            yr_d_mag4: [[PROB_INIT; 16]; 2],
+            yr_is_mod: [PROB_INIT; 2],
+            yr_mod7: [PROB_INIT; 128],
+            yr_all9: [PROB_INIT; 512],
+            year_mtf: Vec::with_capacity(8),
+            last_year: 2005,
         }
+    }
+
+    fn promote_year(&mut self, y: u16) {
+        if let Some(pos) = self.year_mtf.iter().position(|&x| x == y) {
+            self.year_mtf.remove(pos);
+        } else if self.year_mtf.len() >= 8 {
+            self.year_mtf.pop();
+        }
+        self.year_mtf.insert(0, y);
+        self.last_year = y;
+    }
+
+    fn encode_year(&mut self, rc: &mut RangeEncoder, year: u32, is_link: usize) {
+        let y = year as u16;
+        let lk = is_link & 1;
+        if y == self.last_year {
+            rc.encode_bit(&mut self.yr_eq_last[lk], 1);
+            self.promote_year(y);
+            return;
+        }
+        rc.encode_bit(&mut self.yr_eq_last[lk], 0);
+        if y == self.last_year + 1 {
+            rc.encode_bit(&mut self.yr_inc1[lk], 1);
+            self.promote_year(y);
+            return;
+        }
+        rc.encode_bit(&mut self.yr_inc1[lk], 0);
+        if let Some(rank) = self.year_mtf.iter().position(|&x| x == y) {
+            rc.encode_bit(&mut self.yr_in_mtf[lk], 1);
+            rc.encode_tree(&mut self.yr_mtf3[lk], 3, rank as u32);
+            self.promote_year(y);
+            return;
+        }
+        if !self.year_mtf.is_empty() {
+            rc.encode_bit(&mut self.yr_in_mtf[lk], 0);
+        }
+        let dy = (y as i32) - (self.last_year as i32);
+        let ady = dy.unsigned_abs();
+        if (1..=16).contains(&ady) {
+            rc.encode_bit(&mut self.yr_small_d[lk], 1);
+            rc.encode_bit(&mut self.yr_d_sign[lk], u8::from(dy < 0));
+            rc.encode_tree(&mut self.yr_d_mag4[lk], 4, ady - 1);
+        } else {
+            rc.encode_bit(&mut self.yr_small_d[lk], 0);
+            if (1884..=2011).contains(&year) {
+                rc.encode_bit(&mut self.yr_is_mod[lk], 1);
+                rc.encode_tree(&mut self.yr_mod7, 7, year - 1884);
+            } else {
+                rc.encode_bit(&mut self.yr_is_mod[lk], 0);
+                rc.encode_tree(&mut self.yr_all9, 9, year - 1500);
+            }
+        }
+        self.promote_year(y);
+    }
+
+    fn decode_year(&mut self, rc: &mut RangeDecoder<'_>, is_link: usize) -> u32 {
+        let lk = is_link & 1;
+        if rc.decode_bit(&mut self.yr_eq_last[lk]) == 1 {
+            let y = self.last_year;
+            self.promote_year(y);
+            return y as u32;
+        }
+        if rc.decode_bit(&mut self.yr_inc1[lk]) == 1 {
+            let y = self.last_year + 1;
+            self.promote_year(y);
+            return y as u32;
+        }
+        if !self.year_mtf.is_empty() && rc.decode_bit(&mut self.yr_in_mtf[lk]) == 1 {
+            let rank = rc.decode_tree(&mut self.yr_mtf3[lk], 3) as usize;
+            let y = self.year_mtf.get(rank).copied().unwrap_or(self.last_year);
+            self.promote_year(y);
+            return y as u32;
+        }
+        let y = if rc.decode_bit(&mut self.yr_small_d[lk]) == 1 {
+            let neg = rc.decode_bit(&mut self.yr_d_sign[lk]) == 1;
+            let mag = (rc.decode_tree(&mut self.yr_d_mag4[lk], 4) + 1) as i32;
+            let val = if neg {
+                (self.last_year as i32) - mag
+            } else {
+                (self.last_year as i32) + mag
+            };
+            val.clamp(1500, 2011) as u16
+        } else if rc.decode_bit(&mut self.yr_is_mod[lk]) == 1 {
+            (1884 + rc.decode_tree(&mut self.yr_mod7, 7)).clamp(1500, 2011) as u16
+        } else {
+            (1500 + rc.decode_tree(&mut self.yr_all9, 9)).clamp(1500, 2011) as u16
+        };
+        self.promote_year(y);
+        y as u32
     }
 
     fn promote_user(&mut self, cid: u32) {
@@ -1122,7 +1295,7 @@ const WRT8_WIKI_PHRASES: [&[u8]; 180] = [
     b"&lt;/includeonly&gt;",
 ];
 
-static CM8_STRETCH_LUT: [i16; 2048] = {
+pub(crate) static CM8_STRETCH_LUT: [i16; 2048] = {
     let mut tbl = [0i16; 2048];
     let mut p = 0usize;
     while p < 2048 {
@@ -1139,7 +1312,7 @@ static CM8_STRETCH_LUT: [i16; 2048] = {
     tbl
 };
 
-static CM8_SQUASH_LUT: [u16; 4097] = {
+pub(crate) static CM8_SQUASH_LUT: [u16; 4097] = {
     let mut tbl = [1024u16; 4097];
     let mut i = 0usize;
     while i <= 4096 {
@@ -1150,7 +1323,7 @@ static CM8_SQUASH_LUT: [u16; 4097] = {
     tbl
 };
 
-struct RangeEncoder {
+pub(crate) struct RangeEncoder {
     low: u64,
     range: u32,
     cache: u8,
@@ -1159,7 +1332,7 @@ struct RangeEncoder {
 }
 
 impl RangeEncoder {
-    fn with_capacity(cap: usize) -> Self {
+    pub(crate) fn with_capacity(cap: usize) -> Self {
         Self {
             low: 0,
             range: 0xFFFF_FFFF,
@@ -1189,7 +1362,7 @@ impl RangeEncoder {
     }
 
     #[inline(always)]
-    fn encode_bit(&mut self, prob: &mut u16, bit: u8) {
+    pub(crate) fn encode_bit(&mut self, prob: &mut u16, bit: u8) {
         let p = *prob as u32;
         let bound = (self.range >> 11) * p;
         if bit == 0 {
@@ -1207,7 +1380,7 @@ impl RangeEncoder {
     }
 
     #[inline(always)]
-    fn encode_bit_prob(&mut self, p_q11: u32, bit: u8) {
+    pub(crate) fn encode_bit_prob(&mut self, p_q11: u32, bit: u8) {
         let p = p_q11.clamp(1, 2047);
         let bound = (self.range >> 11) * p;
         if bit == 0 {
@@ -1223,7 +1396,7 @@ impl RangeEncoder {
     }
 
     #[inline(always)]
-    fn encode_direct(&mut self, mut val: u32, mut num_bits: u32) {
+    pub(crate) fn encode_direct(&mut self, mut val: u32, mut num_bits: u32) {
         while num_bits > 0 {
             num_bits -= 1;
             self.range >>= 1;
@@ -1238,7 +1411,7 @@ impl RangeEncoder {
         }
     }
 
-    fn encode_tree(&mut self, probs: &mut [u16], bits: u32, sym: u32) {
+    pub(crate) fn encode_tree(&mut self, probs: &mut [u16], bits: u32, sym: u32) {
         let mut m = 1usize;
         let mut b = bits;
         while b > 0 {
@@ -1249,7 +1422,7 @@ impl RangeEncoder {
         }
     }
 
-    fn finish(mut self) -> Vec<u8> {
+    pub(crate) fn finish(mut self) -> Vec<u8> {
         for _ in 0..5 {
             self.shift_low();
         }
@@ -1257,7 +1430,7 @@ impl RangeEncoder {
     }
 }
 
-struct RangeDecoder<'a> {
+pub(crate) struct RangeDecoder<'a> {
     data: &'a [u8],
     pos: usize,
     code: u32,
@@ -1265,7 +1438,7 @@ struct RangeDecoder<'a> {
 }
 
 impl<'a> RangeDecoder<'a> {
-    fn new(data: &'a [u8]) -> Self {
+    pub(crate) fn new(data: &'a [u8]) -> Self {
         let mut dec = Self {
             data,
             pos: 0,
@@ -1291,7 +1464,7 @@ impl<'a> RangeDecoder<'a> {
     }
 
     #[inline(always)]
-    fn decode_bit(&mut self, prob: &mut u16) -> u8 {
+    pub(crate) fn decode_bit(&mut self, prob: &mut u16) -> u8 {
         let p = *prob as u32;
         let bound = (self.range >> 11) * p;
         let bit = if self.code < bound {
@@ -1312,7 +1485,7 @@ impl<'a> RangeDecoder<'a> {
     }
 
     #[inline(always)]
-    fn decode_bit_prob(&mut self, p_q11: u32) -> u8 {
+    pub(crate) fn decode_bit_prob(&mut self, p_q11: u32) -> u8 {
         let p = p_q11.clamp(1, 2047);
         let bound = (self.range >> 11) * p;
         let bit = if self.code < bound {
@@ -1331,7 +1504,7 @@ impl<'a> RangeDecoder<'a> {
     }
 
     #[inline(always)]
-    fn decode_direct(&mut self, mut num_bits: u32) -> u32 {
+    pub(crate) fn decode_direct(&mut self, mut num_bits: u32) -> u32 {
         let mut res = 0u32;
         while num_bits > 0 {
             num_bits -= 1;
@@ -1347,7 +1520,7 @@ impl<'a> RangeDecoder<'a> {
         res
     }
 
-    fn decode_tree(&mut self, probs: &mut [u16], bits: u32) -> u32 {
+    pub(crate) fn decode_tree(&mut self, probs: &mut [u16], bits: u32) -> u32 {
         let mut m = 1usize;
         for _ in 0..bits {
             let bit = self.decode_bit(&mut probs[m]) as usize;
@@ -1723,10 +1896,10 @@ enum Wrt8MacroEmit {
     Wiki2(u8),
 }
 
-struct Wrt8Dict {
-    t1_cap: usize,
-    t2_base: u8,
-    t3_base: u8,
+pub(crate) struct Wrt8Dict {
+    pub(crate) t1_cap: usize,
+    pub(crate) t2_base: u8,
+    pub(crate) t3_base: u8,
     tier1: Vec<(Vec<u8>, u8)>,
     tier2: Vec<(Vec<u8>, u8)>,
     tier3: Vec<(Vec<u8>, u8)>,
@@ -1807,14 +1980,15 @@ struct Wrt8WordCounter {
     used_slots: Vec<usize>,
     total_ingested: usize,
     macros_by_first: Vec<Vec<(&'static [u8], Wrt8MacroEmit)>>,
+    cm11_ext: bool,
 }
 
 impl Wrt8WordCounter {
     const CAP: usize = 1 << 23;
     const MASK: usize = Self::CAP - 1;
 
-    fn new() -> Self {
-        let (macros_by_first, _) = Wrt8Dict::macro_tables();
+    fn new_ext(cm11_ext: bool) -> Self {
+        let (macros_by_first, _) = Wrt8Dict::macro_tables_ext(cm11_ext);
         Self {
             hashes: vec![0u64; Self::CAP],
             offs: vec![0u32; Self::CAP],
@@ -1825,6 +1999,7 @@ impl Wrt8WordCounter {
             used_slots: Vec::with_capacity(800_000),
             total_ingested: 0,
             macros_by_first,
+            cm11_ext,
         }
     }
 
@@ -2015,12 +2190,14 @@ impl Wrt8WordCounter {
             .collect();
         tier3.sort_by(|a, b| a.0.cmp(&b.0));
 
-        Wrt8Dict::from_tiers_with_layout(t1_cap, t2_banks, tier1, tier2, tier3)
+        Wrt8Dict::from_tiers_with_layout_ext(t1_cap, t2_banks, tier1, tier2, tier3, self.cm11_ext)
     }
 }
 
 impl Wrt8Dict {
-    fn macro_tables() -> (
+    fn macro_tables_ext(
+        cm11_ext: bool,
+    ) -> (
         Vec<Vec<(&'static [u8], Wrt8MacroEmit)>>,
         [Option<&'static [u8]>; 32],
     ) {
@@ -2038,18 +2215,24 @@ impl Wrt8Dict {
         for (idx, &ph) in WRT8_WIKI_PHRASES.iter().enumerate() {
             by_first[ph[0] as usize].push((ph, Wrt8MacroEmit::Wiki2(0x20 + (idx as u8))));
         }
+        if cm11_ext {
+            for &(sub, ph) in &WRT11_EXTRA_MACROS {
+                by_first[ph[0] as usize].push((ph, Wrt8MacroEmit::Wiki2(sub)));
+            }
+        }
         for bkt in &mut by_first {
             bkt.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
         }
         (by_first, dec)
     }
 
-    fn from_tiers_with_layout(
+    fn from_tiers_with_layout_ext(
         t1_cap: usize,
         t2_banks: usize,
         tier1: Vec<(Vec<u8>, u8)>,
         tier2: Vec<(Vec<u8>, u8)>,
         tier3: Vec<(Vec<u8>, u8)>,
+        cm11_ext: bool,
     ) -> Self {
         let t2_base = 0x80u8.wrapping_add(t1_cap as u8);
         let t3_base = t2_base.wrapping_add(t2_banks as u8);
@@ -2097,7 +2280,7 @@ impl Wrt8Dict {
                 Wrt8WordCode::Tier3(bank, ((i >> 8) & 0xFF) as u8, (i & 0xFF) as u8),
             );
         }
-        let (macros_by_first, xml_dec) = Self::macro_tables();
+        let (macros_by_first, xml_dec) = Self::macro_tables_ext(cm11_ext);
         Self {
             t1_cap,
             t2_base,
@@ -2113,33 +2296,44 @@ impl Wrt8Dict {
         }
     }
 
-    fn build_from_slice(src: &[u8]) -> Self {
+    pub(crate) fn build_from_slice_ext(src: &[u8], cm11_ext: bool) -> Self {
         if src.len() < 4096 {
-            return Self::from_tiers_with_layout(
+            return Self::from_tiers_with_layout_ext(
                 WRT8_TIER1_WORDS,
                 WRT8_TIER2_BANKS,
                 Vec::new(),
                 Vec::new(),
                 Vec::new(),
+                cm11_ext,
             );
         }
-        let mut ctr = Wrt8WordCounter::new();
+        let mut ctr = Wrt8WordCounter::new_ext(cm11_ext);
         ctr.ingest(src);
         ctr.finalize_dict()
     }
 
-    fn build_from_file_full(path: &Path, target_len: usize) -> Self {
+    fn build_from_slice(src: &[u8]) -> Self {
+        Self::build_from_slice_ext(src, false)
+    }
+
+    pub(crate) fn build_from_reader_full_ext(
+        f: &mut File,
+        target_len: usize,
+        cm11_ext: bool,
+    ) -> Self {
         if target_len < 4096 {
-            return Self::from_tiers_with_layout(
+            return Self::from_tiers_with_layout_ext(
                 WRT8_TIER1_WORDS,
                 WRT8_TIER2_BANKS,
                 Vec::new(),
                 Vec::new(),
                 Vec::new(),
+                cm11_ext,
             );
         }
-        let mut f = File::open(path).expect("Failed to open --input for WRT8 global dict");
-        let mut ctr = Wrt8WordCounter::new();
+        std::io::Seek::seek(f, std::io::SeekFrom::Start(0))
+            .expect("Failed to rewind input stream for WRT8/WRT11 global dict");
+        let mut ctr = Wrt8WordCounter::new_ext(cm11_ext);
         const CHUNK: usize = 16 * 1024 * 1024;
         let mut buf = vec![0u8; CHUNK.min(target_len)];
         let mut rem = target_len;
@@ -2151,6 +2345,15 @@ impl Wrt8Dict {
             rem -= take;
         }
         ctr.finalize_dict()
+    }
+
+    pub(crate) fn build_from_file_full_ext(path: &Path, target_len: usize, cm11_ext: bool) -> Self {
+        let mut f = File::open(path).expect("Failed to open --input for WRT8 global dict");
+        Self::build_from_reader_full_ext(&mut f, target_len, cm11_ext)
+    }
+
+    fn build_from_file_full(path: &Path, target_len: usize) -> Self {
+        Self::build_from_file_full_ext(path, target_len, false)
     }
 
     #[inline(always)]
@@ -2173,7 +2376,7 @@ impl Wrt8Dict {
         None
     }
 
-    fn serialize_front_coded(&self) -> Vec<u8> {
+    pub(crate) fn serialize_front_coded(&self) -> Vec<u8> {
         let total = self.tier1.len() + self.tier2.len() + self.tier3.len();
         let mut raw = Vec::with_capacity(18 + total * 6);
         let t2_banks = (self.t3_base - self.t2_base) as u8;
@@ -2217,7 +2420,10 @@ impl Wrt8Dict {
         compress_dict_blob_ord2(&raw)
     }
 
-    fn deserialize_front_coded(comp_dict: &[u8]) -> Result<Self, &'static str> {
+    pub(crate) fn deserialize_front_coded_ext(
+        comp_dict: &[u8],
+        cm11_ext: bool,
+    ) -> Result<Self, &'static str> {
         let raw = decompress_dict_blob_ord2(comp_dict)?;
         if raw.len() < 14 {
             return Err("Invalid WRT8 dictionary header");
@@ -2283,7 +2489,36 @@ impl Wrt8Dict {
             .enumerate()
             .map(|(i, w)| (w, get_dc(n1 + n2 + i)))
             .collect();
-        Ok(Self::from_tiers_with_layout(t1_cap, t2_banks, t1, t2, t3))
+        Ok(Self::from_tiers_with_layout_ext(
+            t1_cap, t2_banks, t1, t2, t3, cm11_ext,
+        ))
+    }
+
+    fn deserialize_front_coded(comp_dict: &[u8]) -> Result<Self, &'static str> {
+        Self::deserialize_front_coded_ext(comp_dict, false)
+    }
+}
+
+#[inline(always)]
+fn is_wrt8_no_autospace_at(wrt: &[u8], k: usize, cm11_ext: bool) -> bool {
+    let tok0 = wrt[k];
+    if cm11_ext
+        && tok0 == WRT8_WIKI_PREFIX
+        && k + 1 < wrt.len()
+        && matches!(wrt[k + 1], WRT11_SUB_YEAR_BARE | WRT11_SUB_YEAR_LINK)
+    {
+        return false;
+    }
+    is_wrt8_no_autospace_token(tok0)
+}
+
+#[inline(always)]
+fn wrt8_flush_before_year(out: &mut Vec<u8>, pending_after_word: &mut Option<bool>) {
+    if let Some(had_space) = *pending_after_word {
+        if !had_space {
+            out.push(WRT8_FLAG_GLUE);
+        }
+        *pending_after_word = None;
     }
 }
 
@@ -2357,6 +2592,14 @@ fn extract_open_wikilink_target(prefix: &[u8]) -> Option<&[u8]> {
 }
 
 fn encode_wrt8_dynamic(src: &[u8], dict: &Wrt8Dict) -> (Vec<u8>, Vec<u8>, usize) {
+    encode_wrt8_dynamic_ext(src, dict, false)
+}
+
+pub(crate) fn encode_wrt8_dynamic_ext(
+    src: &[u8],
+    dict: &Wrt8Dict,
+    cm11_ext: bool,
+) -> (Vec<u8>, Vec<u8>, usize) {
     let n = src.len();
     let mut out = Vec::with_capacity((n * 3) / 5 + 64);
     let mut pending_after_word: Option<bool> = None;
@@ -2378,6 +2621,7 @@ fn encode_wrt8_dynamic(src: &[u8], dict: &Wrt8Dict) -> (Vec<u8>, Vec<u8>, usize)
 
     while i < n {
         let b = src[i];
+        let was_expect_id = expect_page_id || expect_user_id;
 
         // 00. WRT10 pending new-user `</username>\n        <id>{uid}</id>\n      </contributor>\n` terminator:
         if let Some((closer_off, _ind4, _, _, _, _)) = pending_new_user_close.as_ref()
@@ -2708,6 +2952,30 @@ fn encode_wrt8_dynamic(src: &[u8], dict: &Wrt8Dict) -> (Vec<u8>, Vec<u8>, usize)
             }
         }
 
+        // 2b. WRT11 (`cm11_ext == true`) wikilinked year `[[YYYY]]` in `1500..=2011` (`8B -> 2B + YearDeltaModel`)
+        if cm11_ext
+            && !was_expect_id
+            && pending_new_user_close.is_none()
+            && b == b'['
+            && i + 8 <= n
+            && src[i + 1] == b'['
+            && src[i + 6] == b']'
+            && src[i + 7] == b']'
+            && let Some(year) = wrt11_parse_year_4(&src[i + 2..i + 6])
+        {
+            wrt8_flush_before_year(&mut out, &mut pending_after_word);
+            out.push(WRT8_WIKI_PREFIX);
+            out.push(WRT11_SUB_YEAR_LINK);
+            wrt10_meta.encode_year(&mut wrt10_rc, year, 1);
+            wrt10_count += 1;
+            let has_trailing_space = i + 8 < n && src[i + 8] == b' ';
+            pending_after_word = Some(has_trailing_space);
+            let consumed = 8 + usize::from(has_trailing_space);
+            wrt8_hits += consumed;
+            i += consumed;
+            continue;
+        }
+
         // 3. Static delimiter-anchored XML / MediaWiki / Interwiki macros (`1B` or `2B`)
         let mut matched_macro: Option<(Wrt8MacroEmit, usize)> = None;
         for &(ph, emit) in &dict.macros_by_first[b as usize] {
@@ -2802,6 +3070,29 @@ fn encode_wrt8_dynamic(src: &[u8], dict: &Wrt8Dict) -> (Vec<u8>, Vec<u8>, usize)
             }
         }
 
+        // 3c. WRT11 (`cm11_ext == true`) bare year `YYYY` in `1500..=2011` (`4-5B -> 2B + YearDeltaModel`)
+        if cm11_ext
+            && !was_expect_id
+            && pending_new_user_close.is_none()
+            && (b == b'1' || b == b'2')
+            && i + 4 <= n
+            && (i == 0 || !src[i - 1].is_ascii_alphanumeric())
+            && (i + 4 == n || !src[i + 4].is_ascii_alphanumeric())
+            && let Some(year) = wrt11_parse_year_4(&src[i..i + 4])
+        {
+            wrt8_flush_before_year(&mut out, &mut pending_after_word);
+            out.push(WRT8_WIKI_PREFIX);
+            out.push(WRT11_SUB_YEAR_BARE);
+            wrt10_meta.encode_year(&mut wrt10_rc, year, 0);
+            wrt10_count += 1;
+            let has_trailing_space = i + 4 < n && src[i + 4] == b' ';
+            pending_after_word = Some(has_trailing_space);
+            let consumed = 4 + usize::from(has_trailing_space);
+            wrt8_hits += consumed;
+            i += consumed;
+            continue;
+        }
+
         // 4. Global 399,712-word dominant-case involution lookup
         if let Some((wlen, case_kind, low_buf)) = scan_wrt8_alpha_subrun(src, i)
             && let Some((wcode, def_case)) = dict.find_word(&low_buf[..wlen])
@@ -2872,6 +3163,16 @@ fn decode_wrt8_dynamic(
     wrt10_meta_buf: &[u8],
     dict: &Wrt8Dict,
     raw_cap: usize,
+) -> Result<Vec<u8>, &'static str> {
+    decode_wrt8_dynamic_ext(wrt, wrt10_meta_buf, dict, raw_cap, false)
+}
+
+pub(crate) fn decode_wrt8_dynamic_ext(
+    wrt: &[u8],
+    wrt10_meta_buf: &[u8],
+    dict: &Wrt8Dict,
+    raw_cap: usize,
+    cm11_ext: bool,
 ) -> Result<Vec<u8>, &'static str> {
     let mut out = Vec::with_capacity(raw_cap);
     let mut active_title: Vec<u8> = Vec::new();
@@ -3217,13 +3518,31 @@ fn decode_wrt8_dynamic(
                     if is_word && k < n {
                         if wrt[k] == WRT8_FLAG_GLUE {
                             k += 1;
-                        } else if !is_wrt8_no_autospace_token(wrt[k]) {
+                        } else if !is_wrt8_no_autospace_at(wrt, k, cm11_ext) {
                             out.push(b' ');
                         }
                     }
                     continue;
                 }
                 out.extend_from_slice(WRT10_LEGACY_XML_PHRASES[idx]);
+            } else if cm11_ext && (sub == WRT11_SUB_YEAR_BARE || sub == WRT11_SUB_YEAR_LINK) {
+                let mrc = wrt10_rc_opt
+                    .as_mut()
+                    .ok_or("Missing WRT11 year metadata stream")?;
+                let is_link = usize::from(sub == WRT11_SUB_YEAR_LINK);
+                let year = wrt10_meta.decode_year(mrc, is_link);
+                if is_link != 0 {
+                    out.extend_from_slice(b"[[");
+                }
+                wrt11_push_year_4(&mut out, year);
+                if is_link != 0 {
+                    out.extend_from_slice(b"]]");
+                }
+                is_word = true;
+            } else if cm11_ext
+                && let Some(ext_ph) = wrt11_decode_extra_macro(sub)
+            {
+                out.extend_from_slice(ext_ph);
             } else {
                 let idx = sub
                     .checked_sub(0x20)
@@ -3351,7 +3670,7 @@ fn decode_wrt8_dynamic(
         if is_word && k < n {
             if wrt[k] == WRT8_FLAG_GLUE {
                 k += 1;
-            } else if !is_wrt8_no_autospace_token(wrt[k]) {
+            } else if !is_wrt8_no_autospace_at(wrt, k, cm11_ext) {
                 out.push(b' ');
             }
         }
@@ -3396,13 +3715,13 @@ struct IcmSet2Way {
     states: [[u8; 15]; 4],
 }
 
-struct IcmTable2Way {
+pub(crate) struct IcmTable2Way {
     ways: Vec<IcmSet2Way>,
     mask: usize,
 }
 
 impl IcmTable2Way {
-    fn new(sets_pow2: usize) -> Self {
+    pub(crate) fn new(sets_pow2: usize) -> Self {
         let eff_pow2 = sets_pow2.saturating_sub(1).max(1);
         let n_sets = 1usize << eff_pow2;
         let zero_s = IcmSet2Way {
@@ -3441,7 +3760,7 @@ impl IcmTable2Way {
     }
 
     #[inline(always)]
-    fn lookup_or_alloc(&mut self, raw_ctx: u64) -> (usize, usize) {
+    pub(crate) fn lookup_or_alloc(&mut self, raw_ctx: u64) -> (usize, usize) {
         let h = Self::mix64(raw_ctx);
         let set_idx = (h as usize) & self.mask;
         let raw_tag = (h >> 32) as u16;
@@ -3479,12 +3798,12 @@ impl IcmTable2Way {
     }
 
     #[inline(always)]
-    fn get_state(&self, loc: (usize, usize), node0_14: usize) -> u8 {
+    pub(crate) fn get_state(&self, loc: (usize, usize), node0_14: usize) -> u8 {
         self.ways[loc.0].states[loc.1][node0_14]
     }
 
     #[inline(always)]
-    fn set_state(&mut self, loc: (usize, usize), node0_14: usize, st: u8) {
+    pub(crate) fn set_state(&mut self, loc: (usize, usize), node0_14: usize, st: u8) {
         self.ways[loc.0].states[loc.1][node0_14] = st;
     }
 }
@@ -3522,7 +3841,8 @@ struct Cm8ScalarSnap {
     digit_run: u8,
 }
 
-struct Cm8StreamCtx {
+pub(crate) struct Cm8StreamCtx {
+    raw_mode: bool,
     t2_base: u8,
     t3_base: u8,
     prev: [u8; 26],
@@ -3569,7 +3889,15 @@ struct Cm8StreamCtx {
 }
 
 impl Cm8StreamCtx {
-    fn new_for_raw_len(total_raw: usize, t2_base: u8, t3_base: u8) -> Self {
+    pub(crate) fn new_for_raw_len(total_raw: usize, t2_base: u8, t3_base: u8) -> Self {
+        Self::new_inner(total_raw, t2_base, t3_base, false)
+    }
+
+    pub(crate) fn new_raw_bytes_for_len(total_raw: usize) -> Self {
+        Self::new_inner(total_raw, 0xFF, 0xFF, true)
+    }
+
+    fn new_inner(total_raw: usize, t2_base: u8, t3_base: u8, raw_mode: bool) -> Self {
         let (mm24_bits, mm16_bits, mm12_bits, mm8_bits, mm6_bits) = if total_raw > 150_000_000 {
             (26usize, 26usize, 26usize, 25usize, 25usize)
         } else if total_raw > 20_000_000 {
@@ -3580,6 +3908,7 @@ impl Cm8StreamCtx {
             (18usize, 18usize, 18usize, 19usize, 19usize)
         };
         Self {
+            raw_mode,
             t2_base,
             t3_base,
             prev: [0u8; 26],
@@ -4009,7 +4338,25 @@ impl Cm8StreamCtx {
             ^ ((self.prev[24] as u64) << 13).wrapping_mul(0x8EBC_6AF1)
             ^ ((self.prev[25] as u64) << 39).wrapping_mul(0x5899_65CD);
 
-        let role_b: u8 = if self.pend_multi > 0 {
+        let role_b: u8 = if self.raw_mode {
+            match b {
+                0x00 => 0,
+                0xFF => 1,
+                0x01..=0x08 | 0x0B..=0x0C | 0x0E..=0x1F => 2,
+                0x7F => 3,
+                0x80..=0xBF => 4,
+                0xC0..=0xFE => 5,
+                b'a'..=b'z' => 6,
+                b'A'..=b'Z' => 7,
+                b'0'..=b'9' => 8,
+                b' ' | b'\n' | b'\r' | b'\t' => 9,
+                b'<' | b'>' | b'/' | b'=' | b'"' => 10,
+                b'[' | b']' | b'{' | b'}' | b'|' => 11,
+                b'.' | b',' | b';' | b':' => 13,
+                b'(' | b')' | b'\'' | b'-' | b'_' => 14,
+                _ => 12,
+            }
+        } else if self.pend_multi > 0 {
             if self.multi_kind == 2 && self.pend_multi == 2 {
                 4
             } else if self.multi_kind <= 2 {
@@ -4033,6 +4380,47 @@ impl Cm8StreamCtx {
             } else {
                 self.digit_run = 0;
             }
+        }
+
+        if self.raw_mode {
+            match b {
+                b'<' => {
+                    self.xml_mode = 1;
+                    self.in_xml_tag_name = true;
+                    self.cur_xml_tag_acc = 0x811C_9DC5;
+                }
+                b'>' => {
+                    if self.in_xml_tag_name {
+                        self.active_xml_tag_h = self.cur_xml_tag_acc;
+                        self.in_xml_tag_name = false;
+                    }
+                    self.xml_mode = 0;
+                }
+                b' ' | b'/' if self.in_xml_tag_name => {
+                    self.active_xml_tag_h = self.cur_xml_tag_acc;
+                    self.in_xml_tag_name = false;
+                }
+                _ => {
+                    if self.in_xml_tag_name {
+                        self.cur_xml_tag_acc = self
+                            .cur_xml_tag_acc
+                            .wrapping_mul(16_777_619)
+                            ^ (b.to_ascii_lowercase() as u32);
+                    }
+                }
+            }
+            if b.is_ascii_alphabetic() || b == b'_' {
+                let fl = b.to_ascii_lowercase() as u32;
+                self.cur_tok_acc = self.cur_tok_acc.wrapping_mul(131).wrapping_add(fl);
+            } else if self.cur_tok_acc != 0 {
+                self.prev4_word_h = self.prev3_word_h;
+                self.prev3_word_h = self.prev2_word_h;
+                self.prev2_word_h = self.prev_word_h;
+                self.prev_word_h = self.last_word_h;
+                self.last_word_h = self.cur_tok_acc | 1;
+                self.cur_tok_acc = 0;
+            }
+            return;
         }
 
         if self.pend_multi == 0 {
@@ -4191,7 +4579,9 @@ impl Cm8StreamCtx {
     }
 }
 
-struct MolCm8Models {
+pub(crate) struct MolCm8Models {
+    cm11_ext: bool,
+    postmix5_w_q16: Vec<[i32; 5]>,
     is_match: [u16; 2048],
     is_rep: [u16; 64],
     is_rep0: [u16; 64],
@@ -4262,6 +4652,10 @@ struct MolCm8Models {
 
 impl MolCm8Models {
     fn new_for_raw_len(total_raw: usize) -> Self {
+        Self::new_for_raw_len_ext(total_raw, false)
+    }
+
+    pub(crate) fn new_for_raw_len_ext(total_raw: usize, cm11_ext: bool) -> Self {
         let (
             s_o3,
             s_o4,
@@ -4355,6 +4749,12 @@ impl MolCm8Models {
         }
 
         Self {
+            cm11_ext,
+            postmix5_w_q16: if cm11_ext {
+                vec![[20_160i32, 12_096, 10_752, 14_336, 8_192]; 2048]
+            } else {
+                Vec::new()
+            },
             is_match: [PROB_INIT; 2048],
             is_rep: [PROB_INIT; 64],
             is_rep0: [PROB_INIT; 64],
@@ -4459,7 +4859,7 @@ impl MolCm8Models {
     }
 
     #[inline(always)]
-    fn update_prob(p: &mut u16, bit: u8, shift: u32) {
+    pub(crate) fn update_prob(p: &mut u16, bit: u8, shift: u32) {
         let cur = *p as u32;
         if bit == 0 {
             *p = (cur + ((2048 - cur) >> shift)) as u16;
@@ -4743,6 +5143,7 @@ impl MolCm8Models {
         u32,
         [i16; 16],
         [i32; 5],
+        [i16; 5],
         usize,
         u32,
         usize,
@@ -4885,13 +5286,28 @@ impl MolCm8Models {
             >> 7)
             .clamp(1, 2047);
         let l_apm3 = CM8_STRETCH_LUT[p_apm3 as usize] as i32;
-        let l_fin = ((7 * lm3 + l_apm3 + 4) >> 3).clamp(-2048, 2048);
+        let pm_logits = [l5 as i16, l_sse as i16, l_apm1 as i16, l_apm2 as i16, l_apm3 as i16];
+        let l_fin = if self.cm11_ext {
+            let pm_ctx = (((w_cls >> 6) & 127) << 4)
+                | ((w_cls & 7) << 1)
+                | usize::from(s4 != 0 || s5 != 0);
+            let pw = &self.postmix5_w_q16[pm_ctx];
+            let acc_pm = (pw[0] as i64) * (l5 as i64)
+                + (pw[1] as i64) * (l_sse as i64)
+                + (pw[2] as i64) * (l_apm1 as i64)
+                + (pw[3] as i64) * (l_apm2 as i64)
+                + (pw[4] as i64) * (l_apm3 as i64);
+            ((acc_pm + 32_768) >> 16).clamp(-2048, 2048) as i32
+        } else {
+            ((7 * lm3 + l_apm3 + 4) >> 3).clamp(-2048, 2048)
+        };
         let p_final = (CM8_SQUASH_LUT[(l_fin + 2048) as usize] as u32).clamp(1, 2047);
 
         (
             p_final,
             stretches,
             [logit_mix, l1, l2, l3, l4],
+            pm_logits,
             k1,
             f1,
             k2,
@@ -4936,12 +5352,23 @@ impl MolCm8Models {
         p_pred_q11: u32,
         stretches: [i16; 16],
         isse_in_logits: [i32; 5],
+        pm_logits: [i16; 5],
         bit: u8,
     ) {
         let [logit_mix, l1, l2, l3, l4] = isse_in_logits;
         let [s1, s2, s3, s4, s5] = *isse_sts;
         let target_q11: i32 = if bit == 0 { 2048 } else { 0 };
         let err_final: i32 = target_q11 - (p_pred_q11 as i32);
+        if self.cm11_ext {
+            let pm_ctx = (((w_cls >> 6) & 127) << 4)
+                | ((w_cls & 7) << 1)
+                | usize::from(s4 != 0 || s5 != 0);
+            let pw = &mut self.postmix5_w_q16[pm_ctx];
+            for j in 0..5 {
+                let d = div_pow2_unbiased(err_final * (pm_logits[j] as i32), 14);
+                pw[j] = (pw[j] + d).clamp(-8_192, 57_344);
+            }
+        }
         let sq_err = |lg: i32| -> i32 {
             let idx = (lg + 2048).clamp(0, 4096) as usize;
             target_q11 - (CM8_SQUASH_LUT[idx] as i32)
@@ -5939,12 +6366,22 @@ fn encode_cm8_wrt8_block(
     mdl_opt: &mut Option<MolCm8Models>,
     sctx: &mut Cm8StreamCtx,
 ) -> (Vec<u8>, usize) {
+    encode_cm8_wrt8_block_ext(s, total_raw, mdl_opt, sctx, false)
+}
+
+pub(crate) fn encode_cm8_wrt8_block_ext(
+    s: &[u8],
+    total_raw: usize,
+    mdl_opt: &mut Option<MolCm8Models>,
+    sctx: &mut Cm8StreamCtx,
+    cm11_ext: bool,
+) -> (Vec<u8>, usize) {
     let snap = sctx.snapshot_scalars();
     let (matches, skip_bytes) = parse_cm8_lz_matches(s, sctx);
     sctx.restore_scalars(snap);
     sctx.reset_block_match_tables();
 
-    let mdl = mdl_opt.get_or_insert_with(|| MolCm8Models::new_for_raw_len(total_raw));
+    let mdl = mdl_opt.get_or_insert_with(|| MolCm8Models::new_for_raw_len_ext(total_raw, cm11_ext));
     let n = s.len();
     let mut rc = RangeEncoder::with_capacity((n / 3).max(64));
     let mut reps: [usize; 8] = [1; 8];
@@ -6214,7 +6651,7 @@ fn encode_cm8_wrt8_block(
                     m
                 };
                 let bit = (sym >> b) & 1;
-                let (p_q11, stretches, isse_logits, k1, f1, k2, f2, k3, f3, k4, f4) = mdl.predict_cm10_bit(
+                let (p_q11, stretches, isse_logits, pm_logits, k1, f1, k2, f2, k3, f3, k4, f4) = mdl.predict_cm10_bit(
                     o1_ctx,
                     o2_ctx,
                     o1_idx,
@@ -6265,6 +6702,7 @@ fn encode_cm8_wrt8_block(
                     p_q11,
                     stretches,
                     isse_logits,
+                    pm_logits,
                     bit,
                 );
                 if mm_active {
@@ -6310,7 +6748,7 @@ fn encode_cm8_wrt8_block(
     (rc.finish(), skip_bytes)
 }
 
-fn decode_cm8_wrt8_block(
+pub(crate) fn decode_cm8_wrt8_block(
     payload: &[u8],
     wrt_len: usize,
     mdl: &mut MolCm8Models,
@@ -6568,7 +7006,7 @@ fn decode_cm8_wrt8_block(
                 } else {
                     m
                 };
-                let (p_q11, stretches, isse_logits, k1, f1, k2, f2, k3, f3, k4, f4) = mdl.predict_cm10_bit(
+                let (p_q11, stretches, isse_logits, pm_logits, k1, f1, k2, f2, k3, f3, k4, f4) = mdl.predict_cm10_bit(
                     o1_ctx,
                     o2_ctx,
                     o1_idx,
@@ -6621,6 +7059,7 @@ fn decode_cm8_wrt8_block(
                     p_q11,
                     stretches,
                     isse_logits,
+                    pm_logits,
                     bit,
                 );
                 if mm_active {

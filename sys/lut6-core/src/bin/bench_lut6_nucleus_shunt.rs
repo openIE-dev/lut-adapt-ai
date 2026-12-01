@@ -2408,8 +2408,71 @@ fn main() {
         },
     );
 
+    // Window 35 (Phase 55, Claim LA-119): `CM11` (`MED + DNA RevComp`) + `NeuraLUT-Assemble`
+    // Skip-Connected `6`-`LUT6` `WM-BFWS` Tree + `CascadeLUT` + `SingularBit` + `VAULT16` vs.
+    // Unfactored `PolyLUT-Add` + Software `RevComp` + `5`-Stage `ISSE` Reference
+    let w35_iters = scale_iters.max(2_000_000);
+    let w35b_iters = (w35_iters / 8).max(250_000);
+    let w35 = measure_window(
+        "Window35_CM11_NeuraLUT_Assemble_WM_MED_DNA_VAULT16_LUT6",
+        w35_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w35_iters {
+                let cm11_addr = ((step & 0x3F) as u8) ^ 0x25;
+                let wm_la = ((step >> 2) & 0x3F) as u8;
+                let wm_lb = (((step >> 4) & 0x1F) as u8) | 1;
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm11_neuralut_wm_waios36::eval_window35_step(
+                    black_box(&w32_vault_words),
+                    black_box(&w34_kv_ring),
+                    black_box((step as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15u64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm11_addr),
+                    black_box(wm_la),
+                    black_box(wm_lb),
+                    black_box(true),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
+    let w35b = measure_window(
+        "Window35b_UnfactoredPolyLUT_SoftRevComp_PentaISSE_Ref",
+        w35b_iters,
+        &shunts,
+        &rapl,
+        || {
+            let mut acc = 0u64;
+            for step in 0..w35b_iters {
+                let cm11_addr = ((step & 0x3F) as u8) ^ 0x25;
+                let wm_la = ((step >> 2) & 0x3F) as u8;
+                let wm_lb = (((step >> 4) & 0x1F) as u8) | 1;
+                let d4_g = ((step >> 3) & 7) as u8;
+                let r = lut6_core::cm11_neuralut_wm_waios36::eval_window35_step(
+                    black_box(&w32_vault_words),
+                    black_box(&w34_kv_ring),
+                    black_box((step as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15u64)),
+                    black_box((step & 15) as u8),
+                    black_box(d4_g),
+                    black_box(cm11_addr),
+                    black_box(wm_la),
+                    black_box(wm_lb),
+                    black_box(false),
+                );
+                acc ^= r;
+            }
+            black_box(acc);
+        },
+    );
+
     let windows = [
-        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b, w33, w33b, w34, w34b,
+        w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w17b, w18, w18b, w19, w19b, w20, w20b, w21, w21b, w22, w22b, w23, w23b, w24, w24b, w25, w25b, w26, w26b, w27, w27b, w28, w28b, w29, w29b, w30, w30b, w31, w31b, w32, w32b, w33, w33b, w34, w34b, w35, w35b,
     ];
     let mut json_rows = Vec::new();
     for w in &windows {
